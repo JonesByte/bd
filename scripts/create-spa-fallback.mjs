@@ -54,42 +54,43 @@ const ptPtHtml = applySeo(baseHtml, {
   image: 'https://jonesbyte.github.io/bd/preview-bd-v11.jpg',
 });
 
-const setRouteUrl = (html, routeName) =>
-  html
-    .replace(/<link rel="canonical" href="https:\/\/jonesbyte\.github\.io\/bd\/(?:\?[^"']*)?">/, `<link rel="canonical" href="https://jonesbyte.github.io/bd/${routeName}">`)
-    .replace(/<meta property="og:url" content="https:\/\/jonesbyte\.github\.io\/bd\/(?:\?[^"']*)?">/, `<meta property="og:url" content="https://jonesbyte.github.io/bd/${routeName}">`)
-    .replace(/<meta name="twitter:url" content="https:\/\/jonesbyte\.github\.io\/bd\/(?:\?[^"']*)?">/, `<meta name="twitter:url" content="https://jonesbyte.github.io/bd/${routeName}">`);
+const setRouteUrl = (html, canonicalPath, { noindex = false } = {}) => {
+  const fullUrl = canonicalPath
+    ? `https://jonesbyte.github.io/bd/${canonicalPath}/`
+    : 'https://jonesbyte.github.io/bd/';
+  let out = html
+    .replace(/<link rel="canonical" href="https:\/\/jonesbyte\.github\.io\/bd\/[^"']*">/, `<link rel="canonical" href="${fullUrl}">`)
+    .replace(/<meta property="og:url" content="https:\/\/jonesbyte\.github\.io\/bd\/[^"']*">/, `<meta property="og:url" content="${fullUrl}">`)
+    .replace(/<meta name="twitter:url" content="https:\/\/jonesbyte\.github\.io\/bd\/[^"']*">/, `<meta name="twitter:url" content="${fullUrl}">`);
+  if (noindex && !out.includes('name="robots"')) {
+    out = out.replace('<head>', '<head>\n    <meta name="robots" content="noindex, follow" />');
+  }
+  return out;
+};
+
+// 404.html não deve ser indexado como cópia da home
+const fallbackHtml = baseHtml.includes('name="robots"')
+  ? baseHtml
+  : baseHtml.replace('<head>', '<head>\n    <meta name="robots" content="noindex, follow" />');
+writeFileSync(fallbackPath, fallbackHtml, 'utf-8');
 
 const routes = [
-  { name: 'mercadopago', html: baseHtml },
-  { name: 'us', html: setRouteUrl(enHtml, 'us') },
+  // Rotas canônicas indexáveis (presentes nos sitemaps com barra final)
   { name: 'en', html: setRouteUrl(enHtml, 'en') },
-  { name: 'en-us', html: setRouteUrl(enHtml, 'en-us') },
   { name: 'es', html: setRouteUrl(esHtml, 'es') },
-  { name: 'pt', html: setRouteUrl(ptPtHtml, 'pt') },
   { name: 'pt-pt', html: setRouteUrl(ptPtHtml, 'pt-pt') },
-  { name: 'pt-br', html: setRouteUrl(baseHtml, 'pt-br') },
+  // Aliases de compatibilidade (continuam funcionando, mas com canonical oficial + noindex)
+  { name: 'mercadopago', html: setRouteUrl(baseHtml, '', { noindex: true }) },
+  { name: 'us', html: setRouteUrl(enHtml, 'en', { noindex: true }) },
+  { name: 'en-us', html: setRouteUrl(enHtml, 'en', { noindex: true }) },
+  { name: 'pt', html: setRouteUrl(ptPtHtml, 'pt-pt', { noindex: true }) },
+  { name: 'pt-br', html: setRouteUrl(baseHtml, '', { noindex: true }) },
 ];
 
 for (const { name, html } of routes) {
   const dir = resolve(`dist/${name}`);
   mkdirSync(dir, { recursive: true });
   writeFileSync(resolve(`dist/${name}/index.html`), html, 'utf-8');
-  writeFileSync(resolve(`dist/${name}.html`), html, 'utf-8');
 
-  const bdDir = resolve(`dist/bd/${name}`);
-  mkdirSync(bdDir, { recursive: true });
-  writeFileSync(resolve(`dist/bd/${name}/index.html`), html, 'utf-8');
-  writeFileSync(resolve(`dist/bd/${name}.html`), html, 'utf-8');
-
-  console.log(`Created static route fallbacks with custom OG tags for /${name} and /bd/${name}`);
-}
-
-for (const staticFile of ['sitemap.xml', 'sitemap-pages.xml', 'sitemap.txt', 'robots.txt', 'llms.txt', 'llms-full.txt']) {
-  if (existsSync(resolve(`dist/${staticFile}`))) {
-    const bdDir = resolve('dist/bd');
-    mkdirSync(bdDir, { recursive: true });
-    copyFileSync(resolve(`dist/${staticFile}`), resolve(`dist/bd/${staticFile}`));
-    console.log(`Copied ${staticFile} to dist/bd/${staticFile}`);
-  }
+  console.log(`Created static route /${name}/ with clean canonical & OG tags`);
 }

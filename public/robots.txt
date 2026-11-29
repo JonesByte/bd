@@ -46,6 +46,8 @@ Allow: /
 
 User-agent: *
 Allow: /
+Disallow: /bd/teste/
+Disallow: /bd/seo-preview.html
 
 Sitemap: https://jonesbyte.github.io/bd/sitemap.xml
 Sitemap: https://jonesbyte.github.io/bd/sitemap-pages.xml

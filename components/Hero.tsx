@@ -1103,8 +1103,8 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
           aria-label={tr('Visualizador com zoom da interface do Byte Downloader')}
           className="fixed inset-0 z-[140] w-[100vw] h-[100dvh] bg-[#030712] overflow-hidden select-none touch-none overscroll-none"
         >
-          {/* Barra no canto superior direito (alvos 44-48px WCAG AAA sem cobrir as abas clicáveis do centro) */}
-          <div className="pointer-events-none absolute top-3 sm:top-4 inset-x-3 sm:inset-x-5 z-30 flex justify-end">
+          {/* Barra de controles de zoom: embaixo no celular e no canto superior direito no PC */}
+          <div className="pointer-events-none absolute bottom-4 sm:bottom-auto sm:top-4 inset-x-3 sm:inset-x-5 z-30 flex justify-center sm:justify-end">
             <div className="pointer-events-auto inline-flex items-center gap-1.5 sm:gap-2 p-1.5 sm:p-2 rounded-full bg-[#060E1F] border-2 border-white/25">
               <button
                 type="button"
@@ -1249,7 +1249,7 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
             </div>
           </div>
 
-          <div className="pointer-events-none absolute bottom-3 sm:bottom-4 inset-x-3 z-30 flex justify-center">
+          <div className="pointer-events-none absolute bottom-[82px] sm:bottom-4 inset-x-3 z-30 flex justify-center">
             <p className="px-3.5 py-1.5 rounded-full bg-[#050C16]/85 border border-white/10 text-[11px] sm:text-xs text-gray-200 text-center">
               {zoomLevel > 1
                 ? tr('Arraste para os lados para ler os detalhes · Clique para voltar ao normal')
