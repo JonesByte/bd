@@ -3,13 +3,13 @@ import {
   ChevronDown, Minus, Plus, RotateCcw, Search, ShieldCheck, Sparkles, Star, Play, Volume2, X
 } from 'lucide-react';
 import { motion, useScroll, useTransform, useInView } from 'framer-motion';
-import { THEMES, VIDEO_CHAPTERS, DEMO_VIDEO_DURATION } from '../constants';
+import { THEMES, VIDEO_CHAPTERS, DEMO_VIDEO_DURATION, localizeScreenshotUrl } from '../constants';
 import { useLanguage } from '../i18n/LanguageContext';
 
 // Altere para true assim que o novo vídeo demonstrativo estiver gravado
 const SHOW_DEMO_VIDEO = false;
 
-const HERO_SHOT_V = '20261125-v508-pro2';
+const HERO_SHOT_V = '20261201-v511-i18n';
 const VW_BASE = '/bd/screenshots/v508/programa/vice-week';
 
 type HeroAppMode = 'baixar' | 'ia' | 'estudio';
@@ -24,30 +24,90 @@ interface HeroHotspotTab {
   width: string;
 }
 
-const HERO_MODE_HOTSPOTS: Array<{ id: HeroAppMode; label: string; defaultTab: string; left: string; width: string }> = [
-  { id: 'baixar', label: 'Baixar', defaultTab: 'videos', left: '17.15%', width: '4.45%' },
-  { id: 'ia', label: 'Byte IA', defaultTab: 'chat', left: '21.75%', width: '5.18%' },
-  { id: 'estudio', label: 'Estúdio', defaultTab: 'plugin', left: '27.05%', width: '5.45%' },
-];
+type HeroLangKey = 'pt' | 'en' | 'es';
 
-const HERO_SUBTAB_HOTSPOTS: Record<HeroAppMode, HeroHotspotTab[]> = {
-  baixar: [
-    { id: 'videos', mode: 'baixar', label: 'Vídeos', url: `${VW_BASE}/01_videos.webp?v=${HERO_SHOT_V}`, left: '53.30%', width: '2.85%' },
-    { id: 'fotos', mode: 'baixar', label: 'Fotos', url: `${VW_BASE}/02_fotos.webp?v=${HERO_SHOT_V}`, left: '56.15%', width: '2.48%' },
-    { id: 'thumbnails', mode: 'baixar', label: 'Thumbnails', url: `${VW_BASE}/03_thumbnails.webp?v=${HERO_SHOT_V}`, left: '58.63%', width: '4.28%' },
+const resolveHeroLangKey = (lang: string): HeroLangKey =>
+  lang === 'en' ? 'en' : lang === 'es' ? 'es' : 'pt';
+
+const HERO_MODE_HOTSPOTS_BY_LANG: Record<
+  HeroLangKey,
+  Array<{ id: HeroAppMode; label: string; defaultTab: string; left: string; width: string }>
+> = {
+  pt: [
+    { id: 'baixar', label: 'Baixar', defaultTab: 'videos', left: '17.292%', width: '4.271%' },
+    { id: 'ia', label: 'Byte IA', defaultTab: 'chat', left: '21.823%', width: '5.104%' },
+    { id: 'estudio', label: 'Estúdio', defaultTab: 'plugin', left: '27.135%', width: '5.312%' },
   ],
-  ia: [
-    { id: 'chat', mode: 'ia', label: 'Chat', url: `${VW_BASE}/04_chat.webp?v=${HERO_SHOT_V}`, left: '51.55%', width: '2.22%' },
-    { id: 'upscaling', mode: 'ia', label: 'Upscaling', url: `${VW_BASE}/05_upscaling_imagem.webp?v=${HERO_SHOT_V}`, left: '53.77%', width: '3.66%' },
-    { id: 'separar', mode: 'ia', label: 'Separar Áudio', url: `${VW_BASE}/07_separar_audio.webp?v=${HERO_SHOT_V}`, left: '57.43%', width: '4.82%' },
-    { id: 'texto', mode: 'ia', label: 'Texto', url: `${VW_BASE}/08_texto.webp?v=${HERO_SHOT_V}`, left: '62.25%', width: '2.48%' },
+  en: [
+    { id: 'baixar', label: 'Baixar', defaultTab: 'videos', left: '17.292%', width: '5.417%' },
+    { id: 'ia', label: 'Byte IA', defaultTab: 'chat', left: '22.969%', width: '5.104%' },
+    { id: 'estudio', label: 'Estúdio', defaultTab: 'plugin', left: '28.281%', width: '5.312%' },
   ],
-  estudio: [
-    { id: 'plugin', mode: 'estudio', label: 'Plugin', url: `${VW_BASE}/09_plugin.webp?v=${HERO_SHOT_V}`, left: '53.65%', width: '2.68%' },
-    { id: 'conversao', mode: 'estudio', label: 'Conversão', url: `${VW_BASE}/10_conversao_video_audio.webp?v=${HERO_SHOT_V}`, left: '56.33%', width: '3.85%' },
-    { id: 'mixer', mode: 'estudio', label: 'Mixer', url: `${VW_BASE}/13_mixer.webp?v=${HERO_SHOT_V}`, left: '60.18%', width: '2.48%' },
+  es: [
+    { id: 'baixar', label: 'Baixar', defaultTab: 'videos', left: '17.292%', width: '5.312%' },
+    { id: 'ia', label: 'Byte IA', defaultTab: 'chat', left: '22.812%', width: '5.104%' },
+    { id: 'estudio', label: 'Estúdio', defaultTab: 'plugin', left: '28.125%', width: '5.312%' },
   ],
 };
+
+const HERO_SUBTAB_HOTSPOTS_BY_LANG: Record<HeroLangKey, Record<HeroAppMode, HeroHotspotTab[]>> = {
+  pt: {
+    baixar: [
+      { id: 'videos', mode: 'baixar', label: 'Vídeos', url: `${VW_BASE}/01_videos.webp?v=${HERO_SHOT_V}`, left: '53.438%', width: '2.760%' },
+      { id: 'fotos', mode: 'baixar', label: 'Fotos', url: `${VW_BASE}/02_fotos.webp?v=${HERO_SHOT_V}`, left: '56.198%', width: '2.396%' },
+      { id: 'thumbnails', mode: 'baixar', label: 'Thumbnails', url: `${VW_BASE}/03_thumbnails.webp?v=${HERO_SHOT_V}`, left: '58.594%', width: '4.219%' },
+    ],
+    ia: [
+      { id: 'chat', mode: 'ia', label: 'Chat', url: `${VW_BASE}/04_chat.webp?v=${HERO_SHOT_V}`, left: '51.667%', width: '2.083%' },
+      { id: 'upscaling', mode: 'ia', label: 'Upscaling', url: `${VW_BASE}/05_upscaling_imagem.webp?v=${HERO_SHOT_V}`, left: '53.750%', width: '3.646%' },
+      { id: 'separar', mode: 'ia', label: 'Separar Áudio', url: `${VW_BASE}/07_separar_audio.webp?v=${HERO_SHOT_V}`, left: '57.396%', width: '4.844%' },
+      { id: 'texto', mode: 'ia', label: 'Texto', url: `${VW_BASE}/08_texto.webp?v=${HERO_SHOT_V}`, left: '62.240%', width: '2.396%' },
+    ],
+    estudio: [
+      { id: 'plugin', mode: 'estudio', label: 'Plugin', url: `${VW_BASE}/09_plugin.webp?v=${HERO_SHOT_V}`, left: '53.750%', width: '2.552%' },
+      { id: 'conversao', mode: 'estudio', label: 'Conversão', url: `${VW_BASE}/10_conversao_video_audio.webp?v=${HERO_SHOT_V}`, left: '56.302%', width: '3.854%' },
+      { id: 'mixer', mode: 'estudio', label: 'Mixer', url: `${VW_BASE}/13_mixer.webp?v=${HERO_SHOT_V}`, left: '60.156%', width: '2.344%' },
+    ],
+  },
+  en: {
+    baixar: [
+      { id: 'videos', mode: 'baixar', label: 'Vídeos', url: `${VW_BASE}/01_videos.webp?v=${HERO_SHOT_V}`, left: '53.229%', width: '2.760%' },
+      { id: 'fotos', mode: 'baixar', label: 'Fotos', url: `${VW_BASE}/02_fotos.webp?v=${HERO_SHOT_V}`, left: '55.990%', width: '2.812%' },
+      { id: 'thumbnails', mode: 'baixar', label: 'Thumbnails', url: `${VW_BASE}/03_thumbnails.webp?v=${HERO_SHOT_V}`, left: '58.802%', width: '4.219%' },
+    ],
+    ia: [
+      { id: 'chat', mode: 'ia', label: 'Chat', url: `${VW_BASE}/04_chat.webp?v=${HERO_SHOT_V}`, left: '51.667%', width: '2.083%' },
+      { id: 'upscaling', mode: 'ia', label: 'Upscaling', url: `${VW_BASE}/05_upscaling_imagem.webp?v=${HERO_SHOT_V}`, left: '53.750%', width: '3.646%' },
+      { id: 'separar', mode: 'ia', label: 'Separar Áudio', url: `${VW_BASE}/07_separar_audio.webp?v=${HERO_SHOT_V}`, left: '57.396%', width: '5.208%' },
+      { id: 'texto', mode: 'ia', label: 'Texto', url: `${VW_BASE}/08_texto.webp?v=${HERO_SHOT_V}`, left: '62.604%', width: '2.031%' },
+    ],
+    estudio: [
+      { id: 'plugin', mode: 'estudio', label: 'Plugin', url: `${VW_BASE}/09_plugin.webp?v=${HERO_SHOT_V}`, left: '53.698%', width: '2.552%' },
+      { id: 'conversao', mode: 'estudio', label: 'Conversão', url: `${VW_BASE}/10_conversao_video_audio.webp?v=${HERO_SHOT_V}`, left: '56.250%', width: '4.010%' },
+      { id: 'mixer', mode: 'estudio', label: 'Mixer', url: `${VW_BASE}/13_mixer.webp?v=${HERO_SHOT_V}`, left: '60.260%', width: '2.344%' },
+    ],
+  },
+  es: {
+    baixar: [
+      { id: 'videos', mode: 'baixar', label: 'Vídeos', url: `${VW_BASE}/01_videos.webp?v=${HERO_SHOT_V}`, left: '53.646%', width: '2.760%' },
+      { id: 'fotos', mode: 'baixar', label: 'Fotos', url: `${VW_BASE}/02_fotos.webp?v=${HERO_SHOT_V}`, left: '56.406%', width: '2.396%' },
+      { id: 'thumbnails', mode: 'baixar', label: 'Thumbnails', url: `${VW_BASE}/03_thumbnails.webp?v=${HERO_SHOT_V}`, left: '58.802%', width: '3.854%' },
+    ],
+    ia: [
+      { id: 'chat', mode: 'ia', label: 'Chat', url: `${VW_BASE}/04_chat.webp?v=${HERO_SHOT_V}`, left: '51.771%', width: '2.083%' },
+      { id: 'upscaling', mode: 'ia', label: 'Upscaling', url: `${VW_BASE}/05_upscaling_imagem.webp?v=${HERO_SHOT_V}`, left: '53.854%', width: '3.438%' },
+      { id: 'separar', mode: 'ia', label: 'Separar Áudio', url: `${VW_BASE}/07_separar_audio.webp?v=${HERO_SHOT_V}`, left: '57.292%', width: '4.792%' },
+      { id: 'texto', mode: 'ia', label: 'Texto', url: `${VW_BASE}/08_texto.webp?v=${HERO_SHOT_V}`, left: '62.083%', width: '2.396%' },
+    ],
+    estudio: [
+      { id: 'plugin', mode: 'estudio', label: 'Plugin', url: `${VW_BASE}/09_plugin.webp?v=${HERO_SHOT_V}`, left: '52.969%', width: '2.552%' },
+      { id: 'conversao', mode: 'estudio', label: 'Conversão', url: `${VW_BASE}/10_conversao_video_audio.webp?v=${HERO_SHOT_V}`, left: '55.521%', width: '4.010%' },
+      { id: 'mixer', mode: 'estudio', label: 'Mixer', url: `${VW_BASE}/13_mixer.webp?v=${HERO_SHOT_V}`, left: '59.531%', width: '3.802%' },
+    ],
+  },
+};
+
+const HERO_SUBTAB_HOTSPOTS = HERO_SUBTAB_HOTSPOTS_BY_LANG.pt;
 
 interface HeroInnerHotspot {
   id: string;
@@ -63,13 +123,13 @@ interface HeroInnerHotspot {
 
 const HERO_INNER_HOTSPOTS: Record<string, HeroInnerHotspot[]> = {
   upscaling: [
-    { id: 'upscaling', mode: 'ia', parentSubTab: 'upscaling', label: 'Upscaling Imagem', url: `${VW_BASE}/05_upscaling_imagem.webp?v=${HERO_SHOT_V}`, left: '18.750%', top: '11.667%', width: '6.250%', height: '2.407%' },
-    { id: 'upscaling_video', mode: 'ia', parentSubTab: 'upscaling', label: 'Upscaling Vídeo', url: `${VW_BASE}/06_upscaling_video.webp?v=${HERO_SHOT_V}`, left: '25.417%', top: '11.667%', width: '6.354%', height: '2.407%' },
+    { id: 'upscaling', mode: 'ia', parentSubTab: 'upscaling', label: 'Upscaling Imagem', url: `${VW_BASE}/05_upscaling_imagem.webp?v=${HERO_SHOT_V}`, left: '18.750%', top: '12.778%', width: '6.302%', height: '2.407%' },
+    { id: 'upscaling_video', mode: 'ia', parentSubTab: 'upscaling', label: 'Upscaling Vídeo', url: `${VW_BASE}/06_upscaling_video.webp?v=${HERO_SHOT_V}`, left: '25.417%', top: '12.778%', width: '6.354%', height: '2.407%' },
   ],
   conversao: [
-    { id: 'conversao', mode: 'estudio', parentSubTab: 'conversao', label: 'Vídeo/Áudio', url: `${VW_BASE}/10_conversao_video_audio.webp?v=${HERO_SHOT_V}`, left: '46.979%', top: '16.852%', width: '7.187%', height: '3.148%' },
-    { id: 'conversao_foto', mode: 'estudio', parentSubTab: 'conversao', label: 'Foto', url: `${VW_BASE}/11_conversao_foto.webp?v=${HERO_SHOT_V}`, left: '54.479%', top: '16.852%', width: '7.292%', height: '3.148%' },
-    { id: 'conversao_3d', mode: 'estudio', parentSubTab: 'conversao', label: 'Modelo 3D', url: `${VW_BASE}/12_conversao_modelo_3d.webp?v=${HERO_SHOT_V}`, left: '62.083%', top: '16.852%', width: '7.187%', height: '3.148%' },
+    { id: 'conversao', mode: 'estudio', parentSubTab: 'conversao', label: 'Vídeo/Áudio', url: `${VW_BASE}/10_conversao_video_audio.webp?v=${HERO_SHOT_V}`, left: '46.927%', top: '17.963%', width: '7.292%', height: '3.148%' },
+    { id: 'conversao_foto', mode: 'estudio', parentSubTab: 'conversao', label: 'Foto', url: `${VW_BASE}/11_conversao_foto.webp?v=${HERO_SHOT_V}`, left: '54.479%', top: '17.963%', width: '7.292%', height: '3.148%' },
+    { id: 'conversao_3d', mode: 'estudio', parentSubTab: 'conversao', label: 'Modelo 3D', url: `${VW_BASE}/12_conversao_modelo_3d.webp?v=${HERO_SHOT_V}`, left: '62.031%', top: '17.963%', width: '7.292%', height: '3.148%' },
   ],
 };
 
@@ -82,8 +142,7 @@ const ALL_HERO_TABS: Array<{ id: string; mode: HeroAppMode; parentSubTab?: strin
 ];
 
 export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeIndex }) => {
-  const { tr } = useLanguage();
-  const { t } = useLanguage();
+  const { lang, tr, t } = useLanguage();
   const containerRef = useRef<HTMLDivElement>(null);
   const isHeroInView = useInView(containerRef, { margin: '100px' });
   const { scrollYProgress } = useScroll({
@@ -95,22 +154,24 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
   const arrowOpacity = useTransform(scrollYProgress, [0, 0.12], [1, 0]);
 
   const viceTheme = THEMES.find((th) => /vice/i.test(th.name));
-  const defaultPreview = (viceTheme || THEMES[currentThemeIndex]).screenshots[0].url;
+  const defaultPreview = localizeScreenshotUrl((viceTheme || THEMES[currentThemeIndex]).screenshots[0].url, lang);
   const [activeHeroTabId, setActiveHeroTabId] = useState<string>('videos');
   const [lastHeroLoadedUrl, setLastHeroLoadedUrl] = useState<string>(defaultPreview);
   const activeHeroTab = ALL_HERO_TABS.find((tab) => tab.id === activeHeroTabId) || HERO_SUBTAB_HOTSPOTS.baixar[0];
-  const mainPreview = SHOW_DEMO_VIDEO ? defaultPreview : activeHeroTab.url;
+  const mainPreview = SHOW_DEMO_VIDEO ? defaultPreview : localizeScreenshotUrl(activeHeroTab.url, lang);
 
   const selectHeroTab = (tabId: string) => {
     setActiveHeroTabId(tabId);
   };
 
   const renderAppHotspots = (inFullscreen = false) => {
-    const isSepararShot = activeHeroTab.id === 'separar';
+    const heroLangKey = resolveHeroLangKey(lang);
+    const modeHotspots = HERO_MODE_HOTSPOTS_BY_LANG[heroLangKey];
+    const subtabHotspots = HERO_SUBTAB_HOTSPOTS_BY_LANG[heroLangKey][activeHeroTab.mode];
     const activeParentSubTab = activeHeroTab.parentSubTab || activeHeroTab.id;
     const innerGroup = HERO_INNER_HOTSPOTS[activeParentSubTab];
-    const modeTop = isSepararShot ? '3.889%' : '4.630%';
-    const subTop = isSepararShot ? '7.130%' : '4.722%';
+    const modeTop = '3.889%';
+    const subTop = '7.130%';
     const stopAll = (e: React.SyntheticEvent) => {
       e.stopPropagation();
     };
@@ -133,7 +194,7 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
 
     return (
       <>
-        {HERO_MODE_HOTSPOTS.map((modeBtn, idx) => {
+        {modeHotspots.map((modeBtn, idx) => {
           const isActive = activeHeroTab.mode === modeBtn.id;
           return (
             <button
@@ -165,7 +226,7 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
           );
         })}
 
-        {HERO_SUBTAB_HOTSPOTS[activeHeroTab.mode].map((subTab, idx) => {
+        {subtabHotspots.map((subTab, idx) => {
           const isActive = activeParentSubTab === subTab.id;
           return (
             <button

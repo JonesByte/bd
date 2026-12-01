@@ -3,12 +3,11 @@ import {
   ShieldCheck, Sparkles, Star, Play, Volume2, VolumeX
 } from 'lucide-react';
 import { motion, useScroll, useTransform, useInView } from 'framer-motion';
-import { THEMES, VIDEO_CHAPTERS, DEMO_VIDEO_DURATION } from '../constants';
+import { THEMES, VIDEO_CHAPTERS, DEMO_VIDEO_DURATION, localizeScreenshotUrl } from '../constants';
 import { useLanguage } from '../i18n/LanguageContext';
 
 export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeIndex }) => {
-  const { tr } = useLanguage();
-  const { t } = useLanguage();
+  const { lang, tr, t } = useLanguage();
   const containerRef = useRef<HTMLDivElement>(null);
   const isHeroInView = useInView(containerRef, { margin: '100px' });
   const { scrollYProgress } = useScroll({
@@ -19,7 +18,7 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
   const rotate = useTransform(scrollYProgress, [0, 1], [0, 10]);
   const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
 
-  const mainPreview = THEMES[currentThemeIndex].screenshots[0].url;
+  const mainPreview = localizeScreenshotUrl(THEMES[currentThemeIndex].screenshots[0].url, lang);
 
   // Playback starts only after an explicit click/tap or chapter selection.
   const videoRef = useRef<HTMLVideoElement>(null);

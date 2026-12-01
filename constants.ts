@@ -153,7 +153,25 @@ export const FEATURES: Feature[] = [
     icon: 'box'
   }
 ];
-const SCREENSHOT_ASSET_VERSION = '20261127-v509-audio';
+const SCREENSHOT_ASSET_VERSION = '20261201-v511-i18n';
+
+export const localizeScreenshotUrl = (url: string, lang?: string): string => {
+  if (lang === 'en' || lang === 'es') {
+    return url.replace(
+      /\/bd\/screenshots\/v508\/(programa|plugin)\//,
+      `/bd/screenshots/v508/${lang}/$1/`
+    );
+  }
+  return url;
+};
+
+export const localizeScreenshots = (shots: Screenshot[], lang?: string): Screenshot[] => {
+  if (lang !== 'en' && lang !== 'es') return shots;
+  return shots.map((shot) => ({
+    ...shot,
+    url: localizeScreenshotUrl(shot.url, lang),
+  }));
+};
 
 const PROGRAM_SCREENS: ReadonlyArray<{ file: string; label: string; caption: string }> = [
   { file: '01_videos', label: 'Vídeos', caption: 'Vídeos: baixe em até 8K, vários links de uma vez e recortes de lives.' },

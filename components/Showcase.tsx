@@ -1,7 +1,7 @@
 import { useLanguage } from '../i18n/LanguageContext';
 import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { THEMES, PLUGIN_NATIVE_THEME } from '../constants';
+import { THEMES, PLUGIN_NATIVE_THEME, localizeScreenshots } from '../constants';
 import { ChevronLeft, ChevronRight, Maximize2, Monitor, Download, Play, Image as ImageIcon, Cpu, Settings, Search, CheckCircle2, X, Layers, Clapperboard, Palette } from 'lucide-react';
 import { motion, AnimatePresence, useInView } from 'framer-motion';
 import { useAppVersion } from '../hooks/useAppVersion';
@@ -188,7 +188,7 @@ const UISimulation: React.FC<{ index: number }> = ({ index }) => {
 };
 
 export const Showcase: React.FC<{ currentThemeIndex: number, setCurrentThemeIndex: (index: number) => void }> = ({ currentThemeIndex, setCurrentThemeIndex }) => {
-  const { tr } = useLanguage();
+  const { lang, tr } = useLanguage();
   const [viewMode, setViewMode] = useState<'programa' | 'plugin'>('programa');
   const [useNativePluginTheme, setUseNativePluginTheme] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -204,12 +204,14 @@ export const Showcase: React.FC<{ currentThemeIndex: number, setCurrentThemeInde
   const desktopTheme = THEMES[safeThemeIndex];
   const isNativeActive = viewMode === 'plugin' && useNativePluginTheme;
   const activeAccent = isNativeActive ? PLUGIN_NATIVE_THEME.accent : desktopTheme.accent;
-  const currentScreenshots =
+  const currentScreenshots = localizeScreenshots(
     viewMode === 'programa'
       ? desktopTheme.screenshots
       : isNativeActive
         ? PLUGIN_NATIVE_THEME.pluginScreenshots
-        : desktopTheme.pluginScreenshots;
+        : desktopTheme.pluginScreenshots,
+    lang
+  );
   const safeIndex = currentIndex < currentScreenshots.length ? currentIndex : 0;
   const activeShot = currentScreenshots[safeIndex];
 

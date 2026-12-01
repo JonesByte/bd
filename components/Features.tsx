@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 import {
@@ -12,8 +12,9 @@ import {
   X,
 } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
+import { localizeScreenshotUrl } from '../constants';
 
-const BENTO_V = '20261127-v509-audio';
+const BENTO_V = '20261201-v511-i18n';
 
 interface PreviewTab {
   id: string;
@@ -261,14 +262,24 @@ const SectionAccent: React.FC<{ accent: string; minimal?: boolean }> = ({ accent
 );
 
 export const Features: React.FC = () => {
-  const { tr } = useLanguage();
+  const { lang, tr } = useLanguage();
   const panoramaRef = useRef<HTMLDivElement>(null);
   const [activePluginIdx, setActivePluginIdx] = useState(0);
   const [activeStudioIdx, setActiveStudioIdx] = useState(0);
   const [lightbox, setLightbox] = useState<LightboxState>(null);
 
-  const activePlugin = PLUGIN_MODES[activePluginIdx];
-  const activeStudio = STUDIO_MODES[activeStudioIdx];
+  const pluginModes = useMemo(
+    () => PLUGIN_MODES.map((m) => ({ ...m, img: localizeScreenshotUrl(m.img, lang) })),
+    [lang]
+  );
+  const studioModes = useMemo(
+    () => STUDIO_MODES.map((m) => ({ ...m, img: localizeScreenshotUrl(m.img, lang) })),
+    [lang]
+  );
+  const videos8kImg = localizeScreenshotUrl(`/bd/screenshots/v508/programa/byte/01_videos.webp?v=${BENTO_V}`, lang);
+
+  const activePlugin = pluginModes[activePluginIdx];
+  const activeStudio = studioModes[activeStudioIdx];
 
   const { scrollYProgress: panoramaProgress } = useScroll({
     target: panoramaRef,
@@ -289,7 +300,7 @@ export const Features: React.FC = () => {
       if (e.key === 'Escape') {
         setLightbox(null);
       } else if (lightbox.type === 'tabs' && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
-        const list = lightbox.group === 'plugin' ? PLUGIN_MODES : STUDIO_MODES;
+        const list = lightbox.group === 'plugin' ? pluginModes : studioModes;
         const delta = e.key === 'ArrowRight' ? 1 : -1;
         const nextIdx = (lightbox.index + delta + list.length) % list.length;
         setLightbox({ ...lightbox, index: nextIdx });
@@ -310,7 +321,7 @@ export const Features: React.FC = () => {
 
   const navigateLightboxTab = (delta: number) => {
     if (!lightbox || lightbox.type !== 'tabs') return;
-    const list = lightbox.group === 'plugin' ? PLUGIN_MODES : STUDIO_MODES;
+    const list = lightbox.group === 'plugin' ? pluginModes : studioModes;
     const nextIdx = (lightbox.index + delta + list.length) % list.length;
     setLightbox({ ...lightbox, index: nextIdx });
     if (lightbox.group === 'plugin') setActivePluginIdx(nextIdx);
@@ -373,7 +384,7 @@ export const Features: React.FC = () => {
               </div>
 
               <div className="space-y-1 pt-2">
-                {PLUGIN_MODES.map((m, idx) => {
+                {pluginModes.map((m, idx) => {
                   const selected = idx === activePluginIdx;
                   return (
                     <button
@@ -448,7 +459,7 @@ export const Features: React.FC = () => {
               </div>
 
               <div className="grid grid-cols-5 gap-2">
-                {PLUGIN_MODES.map((m, idx) => {
+                {pluginModes.map((m, idx) => {
                   const selected = idx === activePluginIdx;
                   return (
                     <button
@@ -575,14 +586,14 @@ export const Features: React.FC = () => {
                 badge: tr('03 · Downloads sem limite'),
                 title: tr('DOWNLOADS 8K'),
                 desc: tr('Vários links em fila, recorte de lives ao vivo, fotos em lote e navegador integrado para sites com login.'),
-                img: `/bd/screenshots/v508/programa/byte/01_videos.webp?v=${BENTO_V}`,
+                img: videos8kImg,
               })
             }
             className="group/media relative w-full aspect-video rounded-lg overflow-hidden ring-1 ring-white/15 bg-[#040914] cursor-zoom-in"
           >
             <motion.img
               style={typeof window !== 'undefined' && window.matchMedia('(pointer: fine)').matches ? { scale: panoramaScale } : undefined}
-              src={`/bd/screenshots/v508/programa/byte/01_videos.webp?v=${BENTO_V}`}
+              src={videos8kImg}
               alt={tr('Download de vídeos em até 8K no Byte Downloader')}
               loading="lazy"
               decoding="async"
@@ -597,7 +608,7 @@ export const Features: React.FC = () => {
                   badge: tr('03 · Downloads sem limite'),
                   title: tr('DOWNLOADS 8K'),
                   desc: tr('Vários links em fila, recorte de lives ao vivo, fotos em lote e navegador integrado para sites com login.'),
-                  img: `/bd/screenshots/v508/programa/byte/01_videos.webp?v=${BENTO_V}`,
+                  img: videos8kImg,
                 });
               }}
               className="absolute top-4 right-4 w-10 h-10 rounded-full bg-[#050C16]/85 md:bg-[#050C16]/75 hover:bg-byte-cyan hover:text-[#050C16] border border-white/15 hover:border-byte-cyan text-white flex items-center justify-center backdrop-blur-md perf-no-mobile-blur opacity-80 group-hover/media:opacity-100 transition-all duration-200 cursor-pointer"
@@ -671,7 +682,7 @@ export const Features: React.FC = () => {
               </div>
 
               <div className="grid grid-cols-4 gap-2">
-                {STUDIO_MODES.map((m, idx) => {
+                {studioModes.map((m, idx) => {
                   const selected = idx === activeStudioIdx;
                   return (
                     <button
@@ -714,7 +725,7 @@ export const Features: React.FC = () => {
               </div>
 
               <div className="space-y-1 pt-2">
-                {STUDIO_MODES.map((m, idx) => {
+                {studioModes.map((m, idx) => {
                   const selected = idx === activeStudioIdx;
                   return (
                     <button
@@ -809,7 +820,7 @@ export const Features: React.FC = () => {
                       <h3 className="text-base sm:text-2xl font-tech font-black uppercase tracking-wide text-white truncate">
                         {lightbox.type === 'tabs'
                           ? tr(
-                              (lightbox.group === 'plugin' ? PLUGIN_MODES : STUDIO_MODES)[lightbox.index]
+                              (lightbox.group === 'plugin' ? pluginModes : studioModes)[lightbox.index]
                                 .label
                             )
                           : lightbox.title}
@@ -839,7 +850,7 @@ export const Features: React.FC = () => {
                   )}
 
                   {lightbox.type === 'tabs' && (() => {
-                    const list = lightbox.group === 'plugin' ? PLUGIN_MODES : STUDIO_MODES;
+                    const list = lightbox.group === 'plugin' ? pluginModes : studioModes;
                     const current = list[lightbox.index];
                     return (
                       <div className="flex flex-col gap-2.5 min-h-0">
@@ -897,7 +908,7 @@ export const Features: React.FC = () => {
                   <p className="text-xs sm:text-sm text-gray-300 leading-relaxed max-w-3xl shrink-0">
                     {lightbox.type === 'tabs'
                       ? tr(
-                          (lightbox.group === 'plugin' ? PLUGIN_MODES : STUDIO_MODES)[lightbox.index]
+                          (lightbox.group === 'plugin' ? pluginModes : studioModes)[lightbox.index]
                             .desc
                         )
                       : lightbox.desc}

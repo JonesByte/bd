@@ -1,6 +1,6 @@
 import { useLanguage } from '../i18n/LanguageContext';
 import React, { useState, useEffect, useRef } from 'react';
-import { THEMES } from '../constants';
+import { THEMES, localizeScreenshots } from '../constants';
 import { ChevronLeft, ChevronRight, Maximize2, Monitor, Download, Play, Image as ImageIcon, Cpu, Settings, Search, CheckCircle2, X, Palette } from 'lucide-react';
 import { motion, AnimatePresence, useInView } from 'framer-motion';
 import { useAppVersion } from '../hooks/useAppVersion';
@@ -187,7 +187,7 @@ const UISimulation: React.FC<{ index: number }> = ({ index }) => {
 };
 
 export const Showcase: React.FC<{ currentThemeIndex: number, setCurrentThemeIndex: (index: number) => void }> = ({ currentThemeIndex, setCurrentThemeIndex }) => {
-  const { tr } = useLanguage();
+  const { lang, tr } = useLanguage();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [imageErrors, setImageErrors] = useState<Record<string, boolean>>({});
   const [isFullScreen, setIsFullScreen] = useState(false);
@@ -197,7 +197,7 @@ export const Showcase: React.FC<{ currentThemeIndex: number, setCurrentThemeInde
   const thumbnailRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const currentTheme = THEMES[currentThemeIndex];
-  const currentScreenshots = currentTheme.screenshots;
+  const currentScreenshots = localizeScreenshots(currentTheme.screenshots, lang);
 
   useEffect(() => {
     if (!isShowcaseInView || isFullScreen) return;
