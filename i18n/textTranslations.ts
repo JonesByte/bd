@@ -2433,6 +2433,10 @@ export const TEXT_TRANSLATIONS: Record<string, Record<Exclude<Language, 'pt-BR'>
 "VER DENTRO": {"en":"SEE INSIDE","es":"VER DENTRO","pt-PT":"VER DENTRO"},
 "Vídeos 8K, melhoria 16x, voz/música e legendas.": {"en":"8K videos, 16x upscaling, vocals/music & captions.","es":"Videos 8K, mejora 16x, voz/música y subtítulos.","pt-PT":"Vídeos 8K, melhoria 16x, voz/música e legendas."},
 "35 ferramentas + IA pra Premiere/After e PC. Sem mensalidades.": {"en":"35 tools + AI for Premiere/After & PC. No subscriptions.","es":"35 herramientas + IA para Premiere/After y PC. Sin mensualidades.","pt-PT":"35 ferramentas + IA para Premiere/After e PC. Sem mensalidades."},
+"Esse programa foi feito por uma única pessoa, conhecido como Jones Byte, também responsável por tudo o que você está vendo.": {"en":"This software was built by a single person known as Jones Byte, also responsible for everything you see here.","es":"Este programa fue creado por una sola persona conocida como Jones Byte, también responsable de todo lo que estás viendo.","pt-PT":"Este programa foi feito por uma única pessoa, conhecido como Jones Byte, também responsável por tudo o que estás a ver."},
+"Programa e site criados por": {"en":"App and website built by","es":"Programa y sitio creados por","pt-PT":"Programa e site criados por"},
+"uma única pessoa": {"en":"a single person","es":"una sola persona","pt-PT":"uma única pessoa"},
+", responsável por tudo o que você está vendo aqui.": {"en":", responsible for everything you see here.","es":", responsable de todo lo que ves aquí.","pt-PT":", responsável por tudo o que estás a ver aqui."},
 };
 
 export function translateText(lang: Language, text: string, values: Record<string, string | number> = {}): string {

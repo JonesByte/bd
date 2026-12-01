@@ -750,7 +750,7 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
         {/* Foco principal: Print centralizada do Byte Downloader (Vice Week) */}
         <motion.div
           className="hero-preview min-w-0 relative w-full mx-auto group"
-          style={{ maxWidth: isMobile ? '100%' : `min(1180px, 88vw, max(320px, calc((100svh - ${SHOW_DEMO_VIDEO ? 350 : 302}px) * 1.7778)))` }}
+          style={{ maxWidth: isMobile ? '100%' : `min(1180px, 88vw, max(320px, calc((100svh - ${SHOW_DEMO_VIDEO ? 350 : 318}px) * 1.7778)))` }}
         >
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -994,7 +994,7 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
           style={{
             maxWidth: isMobile
               ? '100%'
-              : `min(1180px, 88vw, max(320px, calc((100svh - ${SHOW_DEMO_VIDEO ? 350 : 302}px) * 1.7778)))`,
+              : `min(1180px, 88vw, max(320px, calc((100svh - ${SHOW_DEMO_VIDEO ? 350 : 318}px) * 1.7778)))`,
           }}
           className="w-full mx-auto mt-2.5 sm:mt-3 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 md:gap-3 2xl:gap-5"
         >
@@ -1067,31 +1067,44 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
         </div>
       </div>
 
-      {/* Indicador anti-dúvida de rolagem (verbo direto + animação suave a cada ~1s 100% GPU) */}
-      <motion.button
-        type="button"
-        onClick={() => scrollTo('#features')}
-        style={{ opacity: arrowOpacity }}
-        aria-label={tr('VER MAIS')}
-        data-scroll-arrow="true"
-        className="group relative z-20 mx-auto mt-2 shrink-0 flex flex-col items-center justify-center cursor-pointer text-white/85 hover:text-byte-cyan transition-colors"
-      >
-        <span className="text-[9.5px] sm:text-[10.5px] font-tech font-bold uppercase tracking-[0.18em] text-white/85 group-hover:text-byte-cyan transition-colors leading-none">
-          {tr('VER MAIS')}
-        </span>
-        <span className="relative flex items-center justify-center w-8 h-5">
-          <span
-            aria-hidden="true"
-            className={`pointer-events-none absolute w-8 h-8 rounded-full ${isHeroInView ? 'hero-chevron-glow' : 'opacity-0'}`}
-            style={{
-              background: 'radial-gradient(circle, rgba(255, 255, 255, 0.22) 0%, rgba(0, 240, 255, 0.14) 38%, transparent 68%)',
-            }}
-          />
-          <span className={`relative block ${isHeroInView ? 'hero-chevron-bounce' : ''}`}>
-            <ChevronDown className="w-5 h-5" strokeWidth={2.2} />
+      {/* Indicador anti-dúvida de rolagem + nota do criador */}
+      <div className="relative z-20 mx-auto mt-1.5 shrink-0 flex flex-col items-center justify-center px-4">
+        <motion.button
+          type="button"
+          onClick={() => scrollTo('#features')}
+          style={{ opacity: arrowOpacity }}
+          aria-label={tr('VER MAIS')}
+          data-scroll-arrow="true"
+          className="group flex flex-col items-center justify-center cursor-pointer text-white/85 hover:text-byte-cyan transition-colors"
+        >
+          <span className="text-[9.5px] sm:text-[10.5px] font-tech font-bold uppercase tracking-[0.18em] text-white/85 group-hover:text-byte-cyan transition-colors leading-none">
+            {tr('VER MAIS')}
           </span>
-        </span>
-      </motion.button>
+          <span className="relative flex items-center justify-center w-8 h-5">
+            <span
+              aria-hidden="true"
+              className={`pointer-events-none absolute w-8 h-8 rounded-full ${isHeroInView ? 'hero-chevron-glow' : 'opacity-0'}`}
+              style={{
+                background: 'radial-gradient(circle, rgba(255, 255, 255, 0.22) 0%, rgba(0, 240, 255, 0.14) 38%, transparent 68%)',
+              }}
+            />
+            <span className={`relative block ${isHeroInView ? 'hero-chevron-bounce' : ''}`}>
+              <ChevronDown className="w-5 h-5" strokeWidth={2.2} />
+            </span>
+          </span>
+        </motion.button>
+
+        <p
+          data-creator-note="true"
+          style={{ textWrap: 'balance' }}
+          className="mt-1 max-w-[355px] sm:max-w-none text-center text-[10.5px] sm:text-[12px] font-normal text-slate-300/65 leading-snug"
+        >
+          {tr("Programa e site criados por")}{' '}
+          <span className="text-byte-cyan/80 font-semibold whitespace-nowrap">{tr("uma única pessoa")}</span>{' '}
+          <span className="whitespace-nowrap">(<span className="text-slate-100/85 font-semibold">Jones Byte</span>)</span>
+          {tr(", responsável por tudo o que você está vendo aqui.")}
+        </p>
+      </div>
 
       {/* Modal tela cheia adaptável a qualquer formato + zoom (2 dedos, mouse, botões) e bloqueio total da página */}
       {isZoomOpen && (
