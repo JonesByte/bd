@@ -80,14 +80,14 @@ export const useCurrency = (): ConvertedPrice => {
 
   // Preços fixos por oferta na Hotmart:
   // - Brasil (pt-BR): R$ 97,00 (ou R$ 16,00 durante promoção ativa)
-  // - EUA / Global (en): US$ 59,90 (?off=s34fiz1b)
+  // - EUA / Global (en): US$ 44,00 (?off=s34fiz1b)
   // - Espanha / Europa (es, pt-PT): € 49,90 (?off=hka7j0bt)
   const promoActive = isPromotionActive();
-  const basePrice = lang === 'pt-BR' ? PRICE_ORIGINAL.value : lang === 'en' ? 59.90 : 49.90;
+  const basePrice = lang === 'pt-BR' ? PRICE_ORIGINAL.value : lang === 'en' ? 44.00 : 49.90;
   const promo = lang === 'pt-BR'
     ? (promoActive ? 16.00 : PRICE_ORIGINAL.value)
     : lang === 'en'
-      ? 59.90
+      ? 44.00
       : 49.90;
   const original = basePrice;
   const hasDiscount = promo < original;
