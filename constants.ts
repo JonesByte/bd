@@ -255,15 +255,17 @@ export const PLUGIN_NATIVE_THEME = {
 };
 export const getFaqs = (isMercadoPago = false) => [
   {
-    question: "Quais programas foram considerados na comparação de R$ 210,86/mês?",
-    answer: "Consideramos: 4K Downloader Pro (US$ 45,00 ≈ R$ 228,74 vitalício), Topaz Gigapixel (US$ 149,00 ≈ R$ 757,37/ano), AutoCut AI (US$ 178,80 ≈ R$ 908,84/ano), Flow (US$ 35,00 ≈ R$ 177,91 vitalício) e LALAL.AI Lite (US$ 90,00 ≈ R$ 457,47/ano). No 1º ano: US$ 497,80 × R$ 5,083 = R$ 2.530,32 ÷ 12 = R$ 210,86/mês. É uma média de planos anuais e compras únicas para funções semelhantes. Existem alternativas gratuitas, mas a qualidade dos resultados pode variar. Referência: 16/10/2026, sem impostos ou taxas.",
+    question: "Quais programas foram considerados na comparação de R$ 731,50/mês (R$ 8.777,96/ano)?",
+    answer: "Consideramos os planos Pro oficiais no 1º ano: 4K Downloader+ Pro (US$ 60,00 ≈ R$ 333,60 vitalício), Topaz Studio Pro (US$ 799,00 ≈ R$ 4.442,44/ano — foto e vídeo comercial), AutoCut AI (US$ 178,80 ≈ R$ 994,13/ano), Flow (US$ 35,00 ≈ R$ 194,60 vitalício), LALAL.AI Pro (US$ 108,00 ≈ R$ 600,48/ano), Animation Composer Pro (US$ 198,00 ≈ R$ 1.100,88/ano) e BeatEdit Bundle 2 (US$ 199,97 ≈ R$ 1.111,83 vitalício). Total no 1º ano: US$ 1.578,77 × R$ 5,56 = R$ 8.777,96/ano (R$ 731,50/mês), sem contar Auto Loop, Mixer, Conversor 3D e Extensão inclusos no Byte. Referência: 01/12/2026, sem impostos.",
     sources: [
       { label: "4K Downloader", url: "https://www.4kdownload.com/products/videodownloader-42" },
-      { label: "Topaz", url: "https://www.topazlabs.com/pricing" },
+      { label: "Topaz Studio", url: "https://www.topazlabs.com/pricing" },
       { label: "AutoCut", url: "https://www.autocut.com/en/pricing/" },
       { label: "Flow", url: "https://aescripts.com/flow/" },
       { label: "LALAL.AI", url: "https://www.lalal.ai/pricing/" },
-      { label: "Câmbio de referência", url: "https://ycharts.com/indicators/us_dollar_to_brazilian_real_exchange_rate" }
+      { label: "Animation Composer", url: "https://misterhorse.com/animation-composer" },
+      { label: "BeatEdit", url: "https://aescripts.com/beatedit-bundle-for-premiere-pro-and-after-effects/" },
+      { label: "Câmbio de referência", url: "https://open.er-api.com/v6/latest/BRL" }
     ]
   },
   {
@@ -639,7 +641,12 @@ export const getPromoPrice = () => getCurrentOffer().promoPrice;
 export const getDiscountLabel = () => getCurrentOffer().discountLabel;
 export const getDiscountPhrase = () => getCurrentOffer().discountPhrase;
 
-export const getPaymentLink = (code = getCurrentOffer().discountCode) => {
+export const PAYMENT_LINK_EN = "https://pay.hotmart.com/S104243634I?off=s34fiz1b";
+export const PAYMENT_LINK_ES = "https://pay.hotmart.com/S104243634I?off=hka7j0bt";
+
+export const getPaymentLink = (code = getCurrentOffer().discountCode, lang?: string) => {
+  if (lang === 'en') return PAYMENT_LINK_EN;
+  if (lang === 'es' || lang === 'pt-PT') return PAYMENT_LINK_ES;
   return code ? `${PAYMENT_LINK_BASE}?offDiscount=${code}` : PAYMENT_LINK_BASE;
 };
 

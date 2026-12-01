@@ -10,14 +10,13 @@ interface PaymentProps {
 }
 
 export const Payment: React.FC<PaymentProps> = ({ isMercadoPago }) => {
-  const { tr } = useLanguage();
-  const { t } = useLanguage();
+  const { lang, tr, t } = useLanguage();
   const pricing = useCurrency();
   const [showModal, setShowModal] = useState(false);
   const [countdown, setCountdown] = useState(3);
 
   const activeIsMercadoPago = isMercadoPago ?? isMercadoPagoRoute();
-  const paymentLink = activeIsMercadoPago ? MERCADO_PAGO_PAYMENT_LINK : getPaymentLink();
+  const paymentLink = activeIsMercadoPago ? MERCADO_PAGO_PAYMENT_LINK : getPaymentLink(undefined, lang);
 
   const promoPrice = getPromoPrice();
 
@@ -154,14 +153,14 @@ export const Payment: React.FC<PaymentProps> = ({ isMercadoPago }) => {
             <p className="text-gray-200 text-[13px] sm:text-[15px] font-medium mb-6 leading-relaxed">
               {t.pricing.oneTimePay} ·{' '}
               <span className="text-gray-300">
-                {tr("5 apps separados:")}{' '}
+                {tr("7 apps separados:")}{' '}
                 <span className="line-through decoration-[#FF5289]/85 decoration-2 text-white/90 font-bold">
                   {pricing.competitor}
                 </span>
               </span>{' '}
               <a
                 href="#faq"
-                aria-label={tr("Entenda o cálculo dos 5 apps")}
+                aria-label={tr("Entenda o cálculo dos 7 apps")}
                 className="inline-flex items-center gap-1 text-byte-cyan hover:text-white underline underline-offset-2 transition-colors ml-1"
               >
                 {tr("ver cálculo")}

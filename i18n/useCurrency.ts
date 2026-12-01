@@ -71,59 +71,35 @@ export const useCurrency = (): ConvertedPrice => {
     const timer = setInterval(() => setTick((t) => t + 1), 1000);
     return () => clearInterval(timer);
   }, []);
-  const [snapshot, setSnapshot] = useState<RateSnapshot | null>(cachedRates);
-  const [status, setStatus] = useState<'loading' | 'current' | 'unavailable'>(
-    cachedRates ? 'current' : 'loading'
-  );
-
-  useEffect(() => {
-    if (lang === 'pt-BR') return;
-    let active = true;
-    const refresh = async () => {
-      try {
-        const next = await fetchLatestRates();
-        if (active) { setSnapshot(next); setStatus('current'); }
-      } catch {
-        if (active) setStatus('unavailable');
-      }
-    };
-    void refresh();
-    return () => { active = false; };
-  }, [lang]);
 
   const currency = lang === 'pt-BR' ? 'BRL' : lang === 'en' ? 'USD' : 'EUR';
   const locale = lang === 'en' ? 'en-US' : lang === 'es' ? 'es-ES' : lang;
-  const rate = currency === 'BRL' ? 1 : (snapshot ?? FALLBACK_RATES)[currency];
   const formatter = new Intl.NumberFormat(locale, {
     style: 'currency', currency, minimumFractionDigits: 2, maximumFractionDigits: 2,
   });
-  // A oferta de R$ 16,00 com cupom BYTE83,51 é exclusiva da versão brasileira enquanto a promoção estiver ativa.
-  // Quando a promoção acaba, o valor volta para R$ 97,00 (PRICE_ORIGINAL.value).
+
+  // Preços fixos por oferta na Hotmart:
+  // - Brasil (pt-BR): R$ 97,00 (ou R$ 16,00 durante promoção ativa)
+  // - EUA / Global (en): US$ 49,90 (?off=s34fiz1b)
+  // - Espanha / Europa (es, pt-PT): € 49,90 (?off=hka7j0bt)
   const promoActive = isPromotionActive();
-  const promoPrice = lang === 'pt-BR'
+  const basePrice = lang === 'pt-BR' ? PRICE_ORIGINAL.value : 49.90;
+  const promo = lang === 'pt-BR'
     ? (promoActive ? 16.00 : PRICE_ORIGINAL.value)
-    : (promoActive ? PRICE_PROMO : PRICE_ORIGINAL.value);
-  const promo = promoPrice * rate;
-  const original = PRICE_ORIGINAL.value * rate;
-  const hasDiscount = promoPrice < PRICE_ORIGINAL.value;
+    : 49.90;
+  const original = basePrice;
+  const hasDiscount = promo < original;
   const parts = formatter.formatToParts(promo);
   const number = (type: Intl.NumberFormatPartTypes) => parts.filter(p => p.type === type).map(p => p.value).join('');
   const isConverted = currency !== 'BRL';
   const discount = hasDiscount
-    ? (lang === 'pt-BR'
-        ? new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format((1 - promoPrice / PRICE_ORIGINAL.value) * 100)
-        : String(Math.round((1 - promoPrice / PRICE_ORIGINAL.value) * 100)))
+    ? new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format((1 - promo / original) * 100)
     : '0';
-  let conversionNotice = '';
-  if (isConverted) {
-    if (status === 'loading') conversionNotice = tr('Atualizando câmbio. Valor estimado; confirme no checkout.');
-    else if (status === 'unavailable') conversionNotice = tr('Câmbio indisponível. Estimativa; confirme o valor no checkout.');
-    else if (snapshot?.publishedAt) {
-      const date = new Intl.DateTimeFormat(locale, { dateStyle: 'short', timeStyle: 'short' }).format(snapshot.publishedAt);
-      conversionNotice = tr('Câmbio de {date}. Valor estimado; confirme no checkout.', { date });
-    } else conversionNotice = tr('Conversão pelo câmbio mais recente disponível. Confirme no checkout.');
-  }
-  const competitorVal = currency === 'BRL' ? 210.86 : currency === 'USD' ? 41.48 : 36.90;
+  const conversionNotice = isConverted
+    ? tr('Impostos locais podem ser aplicados no checkout conforme o seu país.')
+    : '';
+  const competitorMoVal = currency === 'BRL' ? 731.50 : currency === 'USD' ? 131.56 : 120.75;
+  const competitorYearVal = currency === 'BRL' ? 8777.96 : currency === 'USD' ? 1578.77 : 1449.01;
   const saveText = hasDiscount
     ? tr('{discount}% OFF (ECONOMIZE {amount})', { discount, amount: formatter.format(original - promo) })
     : tr('LICENÇA VITALÍCIA');
@@ -134,7 +110,7 @@ export const useCurrency = (): ConvertedPrice => {
     promoDec: number('decimal') + number('fraction'),
     promoFormatted: formatter.format(promo),
     original: formatter.format(original),
-    competitor: formatter.format(competitorVal) + tr('/mês'),
+    competitor: `${formatter.format(competitorMoVal)}${tr('/mês')} (${formatter.format(competitorYearVal)}${tr('/ano')})`,
     saveText,
     isConverted,
     conversionNotice,

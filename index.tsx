@@ -13,6 +13,7 @@ const getTargetHotmartLink = () => (isPromotionActive() ? PROMO_HOTMART_LINK : R
 if (typeof document !== 'undefined') {
   const updateHotmartLinks = (node: ParentNode) => {
     node.querySelectorAll<HTMLAnchorElement>('a[href*="pay.hotmart.com/S104243634I"]').forEach((link) => {
+      if (link.href.includes('off=')) return;
       const targetUrl = getTargetHotmartLink();
       if (link.href !== targetUrl) link.href = targetUrl;
     });
@@ -22,7 +23,7 @@ if (typeof document !== 'undefined') {
     const target = event.target;
     if (!(target instanceof Element)) return;
     const link = target.closest<HTMLAnchorElement>('a[href*="pay.hotmart.com/S104243634I"]');
-    if (link) link.href = getTargetHotmartLink();
+    if (link && !link.href.includes('off=')) link.href = getTargetHotmartLink();
   }, true);
 
   if (document.readyState === 'loading') {
