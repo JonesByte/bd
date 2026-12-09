@@ -8,12 +8,16 @@ import { isPromotionActive } from './constants';
 const PROMO_HOTMART_LINK = 'https://pay.hotmart.com/S104243634I?offDiscount=BYTE83,51';
 const REGULAR_HOTMART_LINK = 'https://pay.hotmart.com/S104243634I';
 const getTargetHotmartLink = () => (isPromotionActive() ? PROMO_HOTMART_LINK : REGULAR_HOTMART_LINK);
+const hasExplicitHotmartDiscount = (link: HTMLAnchorElement) => {
+  const params = new URL(link.href).searchParams;
+  return params.has('off') || params.has('offDiscount');
+};
 
-// Keep the main Hotmart purchase button on the requested Brazil offer link (zero MutationObserver overhead).
+// Preserve localized and explicit coupon links; only supply the scheduled fallback to bare Hotmart links.
 if (typeof document !== 'undefined') {
   const updateHotmartLinks = (node: ParentNode) => {
     node.querySelectorAll<HTMLAnchorElement>('a[href*="pay.hotmart.com/S104243634I"]').forEach((link) => {
-      if (link.href.includes('off=')) return;
+      if (hasExplicitHotmartDiscount(link)) return;
       const targetUrl = getTargetHotmartLink();
       if (link.href !== targetUrl) link.href = targetUrl;
     });
@@ -23,7 +27,7 @@ if (typeof document !== 'undefined') {
     const target = event.target;
     if (!(target instanceof Element)) return;
     const link = target.closest<HTMLAnchorElement>('a[href*="pay.hotmart.com/S104243634I"]');
-    if (link && !link.href.includes('off=')) link.href = getTargetHotmartLink();
+    if (link && !hasExplicitHotmartDiscount(link)) link.href = getTargetHotmartLink();
   }, true);
 
   if (document.readyState === 'loading') {

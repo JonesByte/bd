@@ -273,7 +273,7 @@ export const PLUGIN_NATIVE_THEME = {
 };
 export const getFaqs = (isMercadoPago = false) => [
   {
-    question: "Por que custa R$ 97 sem mensalidade?",
+    question: "Por que custa R$ 49,90 sem mensalidade?",
     answer: "Porque o processamento pesado (cortes, conversões, áudio e Upscale) roda direto no seu próprio computador, sem depender de servidores pagos na nuvem pra cada uso. Em vez de cobrar assinatura mensal como a maioria das ferramentas de edição, você paga uma única vez pela licença vitalícia, com updates incluídos e 7 dias de garantia pela Hotmart."
   },
   {

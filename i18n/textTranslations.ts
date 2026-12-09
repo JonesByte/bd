@@ -546,10 +546,10 @@ export const TEXT_TRANSLATIONS: Record<string, Record<Exclude<Language, 'pt-BR'>
     "es": "Ver lista completa de funciones",
     "pt-PT": "Ver lista completa de recursos"
   },
-  "7 dias de garantia · Atualizações incluídas · Suporte no Discord/Email.": {
-    "en": "7-day guarantee · Updates included · Discord/Email support.",
-    "es": "7 días de garantía · Actualizaciones incluidas · Soporte por Discord/Email.",
-    "pt-PT": "7 dias de garantia · Atualizações incluídas · Suporte no Discord/Email."
+  "7 dias de garantia · Atualizações incluídas · Suporte no Discord/Email": {
+    "en": "7-day guarantee · Updates included · Discord/Email support",
+    "es": "7 días de garantía · Actualizaciones incluidas · Soporte por Discord/Email",
+    "pt-PT": "7 dias de garantia · Atualizações incluídas · Suporte no Discord/Email"
   },
   "Satisfação garantida ou seu dinheiro de volta.": {
     "en": "Satisfied or your money back.",
@@ -681,7 +681,7 @@ export const TEXT_TRANSLATIONS: Record<string, Record<Exclude<Language, 'pt-BR'>
     "es": "CONSEGUIR MI ACCESO DE POR VIDA",
     "pt-PT": "OBTER O MEU ACESSO VITALÍCIO"
   },
-  "Por que custa R$ 97 sem mensalidade?": {
+  "Por que custa R$ 49,90 sem mensalidade?": {
     "en": "Why is it a $44 one-time payment with no monthly fees?",
     "es": "¿Por qué es un pago único sin mensualidades?",
     "pt-PT": "Por que tem pagamento único sem mensalidade?"
@@ -2361,7 +2361,7 @@ export const TEXT_TRANSLATIONS: Record<string, Record<Exclude<Language, 'pt-BR'>
 "Peça em português e a IA automatiza tarefas no app e direto no seu editor.": {"en":"Ask in plain language and the AI automates tasks in the app and right in your editor.","es":"Pídelo en tu idioma y la IA automatiza tareas en la app y directo en tu editor.","pt-PT":"Pede em português e a IA automatiza tarefas na app e direto no teu editor."},
 "Plugin Premiere & AE": {"en":"Premiere & AE Plugin","es":"Plugin Premiere y AE","pt-PT":"Plugin Premiere e AE"},
 "Plugin para Premiere e After Effects": {"en":"Plugin for Premiere and After Effects","es":"Plugin para Premiere y After Effects","pt-PT":"Plugin para Premiere e After Effects"},
-"Qualidade 4K por IA no seu PC": {"en":"AI 4K quality on your PC","es":"Calidad 4K con IA en tu PC","pt-PT":"Qualidade 4K com IA no teu PC"},
+"Upscaling 4K por IA no seu PC": {"en":"AI-powered 4K upscaling on your PC","es":"Upscaling 4K por IA en tu PC","pt-PT":"Upscaling 4K por IA no teu PC"},
 "Qualidade 4K: aumente fotos em até 16x com IA, direto no seu PC.": {"en":"4K Quality: upscale photos up to 16x with AI, right on your PC.","es":"Calidad 4K: aumenta fotos hasta 16x con IA, directo en tu PC.","pt-PT":"Qualidade 4K: aumenta fotos até 16x com IA, direto no teu PC."},
 "Em imagens": {"en":"On images","es":"En imágenes","pt-PT":"Em imagens"},
 "Criador": {"en":"Creator","es":"Creador","pt-PT":"Criador"},
@@ -2433,7 +2433,7 @@ export const TEXT_TRANSLATIONS: Record<string, Record<Exclude<Language, 'pt-BR'>
 "BAIXE": {"en":"DOWNLOAD","es":"DESCARGA","pt-PT":"TRANSFERE"},
 "E EDITE": {"en":"& EDIT","es":"Y EDITA","pt-PT":"E EDITA"},
 "VER DENTRO": {"en":"SEE INSIDE","es":"VER DENTRO","pt-PT":"VER DENTRO"},
-"R$ 97 único (ou até 12x) · Acesso imediato via Hotmart · Suporte no Discord/Email": {"en":"$44 one-time · Instant access via Hotmart · Discord/Email support","es":"Pago único · Acceso inmediato vía Hotmart · Soporte por Discord/Email","pt-PT":"Pagamento único · Acesso imediato via Hotmart · Suporte no Discord/Email"},
+"R$ 49,90 único · Acesso imediato via Hotmart · Suporte no Discord/Email": {"en":"$44 one-time · Instant access via Hotmart · Discord/Email support","es":"Pago único · Acceso inmediato vía Hotmart · Soporte por Discord/Email","pt-PT":"Pagamento único · Acesso imediato via Hotmart · Suporte no Discord/Email"},
 "Baixe vídeos e lives direto pro Premiere e After, com plugin de corte, legendas e áudio.": {"en":"Clip videos and live streams straight into Premiere and After, with editing, captions, and audio.","es":"Descarga videos y directos a Premiere y After, con plugin de corte, subtítulos y audio.","pt-PT":"Transfere vídeos e lives direto para o Premiere e After, com plugin de corte, legendas e áudio."},
 "Upscale 4K e automação rodando local no seu PC. Pagamento único, sem mensalidades.": {"en":"4K Upscaling and automation running locally on your PC. One-time payment, no monthly fees.","es":"Upscaling 4K y automatización en local en tu PC. Pago único, sin mensualidades.","pt-PT":"Upscale 4K e automação local no teu PC. Pagamento único, sem mensalidades."},
 };

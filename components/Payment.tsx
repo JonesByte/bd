@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { PAYMENT_LINK, MERCADO_PAGO_PAYMENT_LINK, isMercadoPagoRoute, getPromoPrice, getPaymentLink } from '../constants';
+import { MERCADO_PAGO_PAYMENT_LINK, isMercadoPagoRoute, getPaymentLink } from '../constants';
 import { CheckCircle, Lock, Zap, ShieldCheck, ArrowRight, X, AlertCircle, ExternalLink, HelpCircle } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '../i18n/LanguageContext';
 import { useCurrency } from '../i18n/useCurrency';
+
+const BRAZIL_PROMO_LINK = 'https://pay.hotmart.com/S104243634I?offDiscount=BYTE48,56';
 
 interface PaymentProps {
   isMercadoPago?: boolean;
@@ -16,9 +18,12 @@ export const Payment: React.FC<PaymentProps> = ({ isMercadoPago }) => {
   const [countdown, setCountdown] = useState(3);
 
   const activeIsMercadoPago = isMercadoPago ?? isMercadoPagoRoute();
-  const paymentLink = activeIsMercadoPago ? MERCADO_PAGO_PAYMENT_LINK : getPaymentLink(undefined, lang);
-
-  const promoPrice = getPromoPrice();
+  const isBrazilOffer = lang === 'pt-BR' && !activeIsMercadoPago;
+  const paymentLink = activeIsMercadoPago
+    ? MERCADO_PAGO_PAYMENT_LINK
+    : isBrazilOffer
+      ? BRAZIL_PROMO_LINK
+      : getPaymentLink(undefined, lang);
 
   const handlePurchaseClick = (e: React.MouseEvent) => {
     if (activeIsMercadoPago) {
@@ -56,7 +61,7 @@ export const Payment: React.FC<PaymentProps> = ({ isMercadoPago }) => {
       text: tr(" — vídeos, lives, fotos e recortes")
     },
     {
-      bold: tr("Qualidade 4K por IA no seu PC"),
+      bold: tr("Upscaling 4K por IA no seu PC"),
       text: tr(" — sem créditos extras nem limites")
     },
     {
@@ -117,15 +122,25 @@ export const Payment: React.FC<PaymentProps> = ({ isMercadoPago }) => {
             }}
           >
             <span className="text-xs font-tech font-semibold uppercase tracking-[0.24em] text-byte-cyan mb-3">
-              {activeIsMercadoPago ? `Mercado Pago · ${pricing.saveText}` : pricing.saveText}
+              {activeIsMercadoPago
+                ? `Mercado Pago · ${pricing.saveText}`
+                : isBrazilOffer
+                  ? 'LICENÇA VITALÍCIA'
+                  : pricing.saveText}
             </span>
 
-            {pricing.hasDiscount && (
+            {isBrazilOffer && (
+              <div className="mb-2 max-w-full rounded-full border border-byte-cyan/35 bg-byte-cyan/[0.08] px-3 py-1 text-[10px] sm:text-xs font-sans font-semibold tracking-[0.06em] text-byte-cyan leading-tight">
+                OFERTA BRASIL · 49% OFF
+              </div>
+            )}
+
+            {(isBrazilOffer || pricing.hasDiscount) && (
               <div
-                className="text-gray-500 line-through decoration-gray-500/80 decoration-2 text-base sm:text-lg font-bold tracking-tight mb-1"
+                className={`text-gray-500 text-base sm:text-lg font-bold tracking-tight mb-1 ${isBrazilOffer ? '' : 'line-through decoration-gray-500/80 decoration-2'}`}
                 style={{ fontFamily: "'Montserrat', sans-serif" }}
               >
-                {pricing.original}
+                {isBrazilOffer ? <>De <span className="line-through decoration-gray-500/80 decoration-2">R$ 97,00</span> por</> : pricing.original}
               </div>
             )}
 
@@ -138,9 +153,19 @@ export const Payment: React.FC<PaymentProps> = ({ isMercadoPago }) => {
                 fontSize: 'clamp(3.25rem, min(11vw, 9.5svh), 5.5rem)',
               }}
             >
-              <span className="text-2xl sm:text-3xl font-black text-byte-cyan mr-1.5">{pricing.symbol}</span>
-              <span>{pricing.promoInt}</span>
-              <span className="text-2xl sm:text-3xl font-black text-byte-cyan">{pricing.promoDec}</span>
+              {isBrazilOffer ? (
+                <>
+                  <span className="text-2xl sm:text-3xl font-black text-byte-cyan mr-1.5">R$</span>
+                  <span>49</span>
+                  <span className="-ml-1 text-2xl sm:text-3xl font-black text-byte-cyan">,90</span>
+                </>
+              ) : (
+                <>
+                  <span className="text-2xl sm:text-3xl font-black text-byte-cyan mr-1.5">{pricing.symbol}</span>
+                  <span>{pricing.promoInt}</span>
+                  <span className="text-2xl sm:text-3xl font-black text-byte-cyan">{pricing.promoDec}</span>
+                </>
+              )}
             </div>
 
             {pricing.isConverted && (
@@ -174,18 +199,18 @@ export const Payment: React.FC<PaymentProps> = ({ isMercadoPago }) => {
             </a>
 
             {/* 2 linhas limpas e centralizadas: segurança + garantia (sem quebra feia nem ponto solto) */}
-            <div className="flex flex-col items-center justify-center gap-1.5 text-xs sm:text-[13px] text-gray-200 font-medium text-center">
-              <span className="inline-flex items-center justify-center gap-1.5 leading-snug">
+            <div className="flex flex-col items-center justify-center gap-1.5 text-[clamp(6px,2vw,13px)] text-gray-200 font-medium text-center">
+              <span className="inline-flex items-center justify-center gap-1.5 leading-snug whitespace-nowrap">
                 <Lock size={13} className="text-byte-cyan shrink-0" />
-                <span>
+                <span className="whitespace-nowrap">
                   {activeIsMercadoPago
                     ? tr("Mercado Pago · Acesso imediato")
                     : t.pricing.secureNotice}
                 </span>
               </span>
-              <span className="inline-flex items-center justify-center gap-1.5 text-white leading-snug">
+              <span className="inline-flex items-center justify-center gap-1.5 text-white leading-snug whitespace-nowrap">
                 <ShieldCheck size={14} className="text-byte-cyan shrink-0" />
-                <span>{tr("7 dias de garantia · Atualizações incluídas · Suporte no Discord/Email.")}</span>
+                <span className="whitespace-nowrap">{tr("7 dias de garantia · Atualizações incluídas · Suporte no Discord/Email")}</span>
               </span>
             </div>
 
@@ -197,22 +222,22 @@ export const Payment: React.FC<PaymentProps> = ({ isMercadoPago }) => {
           </div>
 
           {/* 3. Rodapé discreto com os 4 pilares resumidos em 1 linha */}
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-7 gap-y-2.5 text-sm text-gray-200 font-medium">
-            <span className="inline-flex items-center gap-2">
+          <div className="mt-6 grid w-full grid-cols-1 sm:grid-cols-2 items-center justify-items-center gap-x-8 gap-y-2.5 text-sm text-gray-200 font-medium text-center">
+            <span className="inline-flex items-center justify-center gap-2 whitespace-nowrap">
               <CheckCircle size={15} className="text-byte-cyan shrink-0" />
               {tr("Downloads ilimitados em até 8K")}
             </span>
-            <span className="inline-flex items-center gap-2">
+            <span className="inline-flex items-center justify-center gap-2 whitespace-nowrap">
               <CheckCircle size={15} className="text-byte-cyan shrink-0" />
-              {tr("Qualidade 4K por IA no seu PC")}
+              {tr("Upscaling 4K por IA no seu PC")}
             </span>
-            <span className="inline-flex items-center gap-2">
+            <span className="inline-flex items-center justify-center gap-2 whitespace-nowrap">
               <CheckCircle size={15} className="text-byte-cyan shrink-0" />
               {tr("Plugin para Premiere e After Effects")}
             </span>
             <a
               href="#features"
-              className="inline-flex items-center gap-1.5 font-bold text-byte-cyan hover:text-white transition-colors group"
+              className="inline-flex items-center justify-center gap-1.5 font-bold text-byte-cyan hover:text-white transition-colors group whitespace-nowrap"
             >
               <span>{tr("Ver lista completa de recursos")}</span>
               <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" />

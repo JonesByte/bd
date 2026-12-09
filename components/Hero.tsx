@@ -1166,7 +1166,7 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
           style={{ textWrap: 'balance' }}
           className="mt-1 max-w-[355px] sm:max-w-[1050px] text-center text-[10.5px] sm:text-[12px] font-normal text-[#94A3B8] leading-snug"
         >
-          {tr("R$ 97 único (ou até 12x) · Acesso imediato via Hotmart · Suporte no Discord/Email")}
+          {tr("R$ 49,90 único · Acesso imediato via Hotmart · Suporte no Discord/Email")}
         </p>
       </div>
 
