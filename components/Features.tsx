@@ -14,7 +14,7 @@ import {
 import { useLanguage } from '../i18n/LanguageContext';
 import { localizeScreenshotUrl } from '../constants';
 
-const BENTO_V = '20261201-v511-i18n';
+const BENTO_V = '20261208-header-align';
 
 interface PreviewTab {
   id: string;

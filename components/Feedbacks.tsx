@@ -55,6 +55,55 @@ export const Feedbacks: React.FC = () => {
 
   const dotsContainerRef = useRef<HTMLDivElement>(null);
   const activeDotRef = useRef<HTMLButtonElement>(null);
+  const metricsRef = useRef<HTMLDivElement>(null);
+  const metricsStartedRef = useRef(false);
+  const [metricsProgress, setMetricsProgress] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 0
+  );
+
+  useEffect(() => {
+    if (metricsProgress >= 1) return;
+
+    const metricsElement = metricsRef.current;
+    if (!metricsElement || typeof IntersectionObserver === 'undefined') {
+      setMetricsProgress(1);
+      return;
+    }
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setMetricsProgress(1);
+      return;
+    }
+
+    let frameId = 0;
+    const observer = new IntersectionObserver((entries) => {
+      const hasEntered = entries.some((entry) => entry.isIntersecting && entry.intersectionRatio >= 0.3);
+      if (!hasEntered || metricsStartedRef.current) return;
+
+      metricsStartedRef.current = true;
+      observer.disconnect();
+      const startTime = performance.now();
+      const duration = 1300;
+
+      const animate = (now: number) => {
+        const progress = Math.min((now - startTime) / duration, 1);
+        setMetricsProgress(progress);
+        if (progress < 1) {
+          frameId = requestAnimationFrame(animate);
+        } else {
+          setMetricsProgress(1);
+        }
+      };
+
+      frameId = requestAnimationFrame(animate);
+    }, { threshold: 0.3 });
+
+    observer.observe(metricsElement);
+    return () => {
+      observer.disconnect();
+      if (frameId) cancelAnimationFrame(frameId);
+    };
+  }, []);
 
   // Reset zoom when modal item changes
   useEffect(() => {
@@ -172,11 +221,18 @@ export const Feedbacks: React.FC = () => {
     pageIndex * itemsPerPage + itemsPerPage
   );
 
+  const metricValue = (target: number, suffix: string) => {
+    if (metricsProgress >= 1) return `${target}${suffix}`;
+    const easeOutCubic = 1 - Math.pow(1 - metricsProgress, 3);
+    return `${Math.floor(target * easeOutCubic)}${suffix}`;
+  };
+
   return (
     <section id="feedbacks" className="snap-section py-10 md:py-14 relative overflow-hidden bg-[#040914]">
       <div className="w-full max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-16 xl:px-20 relative z-10">
         {/* Faixa minimalista de métricas reais acima de QUEM USA APROVA */}
         <motion.div
+          ref={metricsRef}
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-50px" }}
@@ -184,8 +240,8 @@ export const Feedbacks: React.FC = () => {
           className="grid grid-cols-3 gap-2 sm:gap-8 pb-7 mb-7 border-b border-white/[0.09] text-center"
         >
           <div className="flex flex-col items-center min-w-0">
-            <span className="text-[20px] sm:text-4xl lg:text-5xl font-tech font-black text-byte-cyan tracking-tight leading-none whitespace-nowrap">
-              336+
+            <span className="text-[20px] sm:text-4xl lg:text-5xl font-tech font-black text-byte-cyan tracking-tight leading-none whitespace-nowrap tabular-nums" style={{ fontVariantNumeric: 'tabular-nums' }}>
+              {metricValue(336, '+')}
             </span>
             <span className="mt-2 text-[9.5px] sm:text-xs font-tech font-semibold uppercase tracking-[0.08em] sm:tracking-[0.18em] text-gray-300 leading-tight">
               {tr("Editores e Criadores")}
@@ -193,23 +249,20 @@ export const Feedbacks: React.FC = () => {
           </div>
 
           <div className="flex flex-col items-center min-w-0">
-            <span className="text-[20px] sm:text-4xl lg:text-5xl font-tech font-black text-white tracking-tight leading-none whitespace-nowrap">
-              35+
+            <span className="text-[20px] sm:text-4xl lg:text-5xl font-tech font-black text-white tracking-tight leading-none whitespace-nowrap tabular-nums" style={{ fontVariantNumeric: 'tabular-nums' }}>
+              {metricValue(35, '+')}
             </span>
             <span className="mt-2 text-[9.5px] sm:text-xs font-tech font-semibold uppercase tracking-[0.08em] sm:tracking-[0.18em] text-gray-300 leading-tight">
-              {tr("Ferramentas")}
+              {tr("RECURSOS")}
             </span>
           </div>
 
-          <div
-            className="flex flex-col items-center min-w-0"
-            title={tr("Estimativa baseada em ~3h/semana economizadas por editor entre 336+ usuários")}
-          >
-            <span className="text-[20px] sm:text-4xl lg:text-5xl font-tech font-black text-transparent bg-clip-text bg-gradient-to-r from-byte-cyan to-[#8b5cf6] tracking-tight leading-none whitespace-nowrap">
-              10.000h+
+          <div className="flex flex-col items-center min-w-0">
+            <span className="text-[20px] sm:text-4xl lg:text-5xl font-tech font-black text-transparent bg-clip-text bg-gradient-to-r from-byte-cyan to-[#8b5cf6] tracking-tight leading-none whitespace-nowrap tabular-nums" style={{ fontVariantNumeric: 'tabular-nums' }}>
+              {metricValue(100, '%')}
             </span>
             <span className="mt-2 text-[9.5px] sm:text-xs font-tech font-semibold uppercase tracking-[0.08em] sm:tracking-[0.18em] text-gray-300 leading-tight">
-              {tr("Salvas")}
+              {tr("UPDATES GRÁTIS")}
             </span>
           </div>
         </motion.div>

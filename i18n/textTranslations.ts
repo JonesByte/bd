@@ -1,8 +1,8 @@
 import { Language } from './types';
 
 export const TEXT_TRANSLATIONS: Record<string, Record<Exclude<Language, 'pt-BR'>, string>> = {
-"PAGUE UMA VEZ.": {"en":"PAY ONCE.","es":"PAGA UNA VEZ.","pt-PT":"PAGA UMA VEZ."},
-"TENHA TUDO PARA SEMPRE.": {"en":"OWN EVERYTHING FOREVER.","es":"TENLO TODO PARA SIEMPRE.","pt-PT":"TEM TUDO PARA SEMPRE."},
+"PAGUE UMA VEZ.": {"en":"PAY ONCE.","es":"PAGA UNA VEZ.","pt-PT":"PAGUE UMA VEZ."},
+"USE SEM MENSALIDADE.": {"en":"NO SUBSCRIPTIONS.","es":"SIN MENSUALIDADES.","pt-PT":"USE SEM MENSALIDADE."},
 "QUERO O MEU AGORA": {"en":"GET MINE NOW","es":"QUIERO EL MÍO AHORA","pt-PT":"QUERO O MEU AGORA"},
 "Fechar menu": {"en":"Close menu","es":"Cerrar menú","pt-PT":"Fechar menu"},
 "Abrir menu": {"en":"Open menu","es":"Abrir menú","pt-PT":"Abrir menu"},
@@ -541,15 +541,15 @@ export const TEXT_TRANSLATIONS: Record<string, Record<Exclude<Language, 'pt-BR'>
     "es": "Descarga vídeos hasta 8K, recorta fragmentos, transcribe audio y amplía imágenes con IA en una app. Sin cuotas mensuales.",
     "pt-PT": "Transfere vídeos até 8K, recorta trechos, transcreve áudio e amplia imagens com IA na mesma aplicação. Sem mensalidade."
   },
-  "Ver todas as 35+ ferramentas": {
-    "en": "Explore all 35+ tools",
-    "es": "Ver las 35+ herramientas",
-    "pt-PT": "Ver todas as 35+ ferramentas"
+  "Ver lista completa de recursos": {
+    "en": "See full feature list",
+    "es": "Ver lista completa de funciones",
+    "pt-PT": "Ver lista completa de recursos"
   },
-  "Garantia Blindada de 7 Dias.": {
-    "en": "7-day money-back guarantee.",
-    "es": "Garantía de devolución de 7 días.",
-    "pt-PT": "Garantia de reembolso de 7 dias."
+  "7 dias de garantia · Atualizações incluídas · Suporte no Discord/Email.": {
+    "en": "7-day guarantee · Updates included · Discord/Email support.",
+    "es": "7 días de garantía · Actualizaciones incluidas · Soporte por Discord/Email.",
+    "pt-PT": "7 dias de garantia · Atualizações incluídas · Suporte no Discord/Email."
   },
   "Satisfação garantida ou seu dinheiro de volta.": {
     "en": "Satisfied or your money back.",
@@ -681,15 +681,15 @@ export const TEXT_TRANSLATIONS: Record<string, Record<Exclude<Language, 'pt-BR'>
     "es": "CONSEGUIR MI ACCESO DE POR VIDA",
     "pt-PT": "OBTER O MEU ACESSO VITALÍCIO"
   },
-  "Quais programas foram considerados na comparação de R$ 731,50/mês (R$ 8.777,96/ano)?": {
-    "en": "Which programs were considered in the $131.56/month ($1,578.77/yr) comparison?",
-    "es": "¿Qué programas se consideraron en la comparación de 120,75 €/mes (1.449,01 €/año)?",
-    "pt-PT": "Que programas foram considerados na comparação de 120,75 €/mês (1.449,01 €/ano)?"
+  "Por que custa R$ 97 sem mensalidade?": {
+    "en": "Why is it a $44 one-time payment with no monthly fees?",
+    "es": "¿Por qué es un pago único sin mensualidades?",
+    "pt-PT": "Por que tem pagamento único sem mensalidade?"
   },
-  "Consideramos os planos Pro oficiais no 1º ano: 4K Downloader+ Pro (US$ 60,00 ≈ R$ 333,60 vitalício), Topaz Studio Pro (US$ 799,00 ≈ R$ 4.442,44/ano — foto e vídeo comercial), AutoCut AI (US$ 178,80 ≈ R$ 994,13/ano), Flow (US$ 35,00 ≈ R$ 194,60 vitalício), LALAL.AI Pro (US$ 108,00 ≈ R$ 600,48/ano), Animation Composer Pro (US$ 198,00 ≈ R$ 1.100,88/ano) e BeatEdit Bundle 2 (US$ 199,97 ≈ R$ 1.111,83 vitalício). Total no 1º ano: US$ 1.578,77 × R$ 5,56 = R$ 8.777,96/ano (R$ 731,50/mês), sem contar Auto Loop, Mixer, Conversor 3D e Extensão inclusos no Byte. Referência: 01/12/2026, sem impostos.": {
-    "en": "We considered official first-year Pro plans: 4K Downloader+ Pro ($60.00 lifetime), Topaz Studio Pro ($799.00/yr — commercial photo & video), AutoCut AI ($178.80/yr), Flow ($35.00 lifetime), LALAL.AI Pro ($108.00/yr), Animation Composer Pro ($198.00/yr), and BeatEdit Bundle 2 ($199.97 lifetime). First-year total: $1,578.77/yr ($131.56/month), excluding Auto Loop, Mixer, 3D Converter, and Browser Extension included in Byte. Reference: 01 Dec 2026, excluding local taxes.",
-    "es": "Consideramos los planes Pro oficiales en el 1.er año (tarificados en dólares): 4K Downloader+ Pro (US$ 60,00 ≈ 55,07 € vitalicio), Topaz Studio Pro (US$ 799,00 ≈ 733,33 €/año — foto y vídeo comercial), AutoCut AI (US$ 178,80 ≈ 164,10 €/año), Flow (US$ 35,00 ≈ 32,12 € vitalicio), LALAL.AI Pro (US$ 108,00 ≈ 99,12 €/año), Animation Composer Pro (US$ 198,00 ≈ 181,73 €/año) y BeatEdit Bundle 2 (US$ 199,97 ≈ 183,53 € vitalicio). Total en el 1.er año: 1.449,01 €/año (120,75 €/mes), sin contar Auto Loop, Mixer, Conversor 3D ni Extensión incluidos en Byte. Referencia: 01/12/2026, sin impuestos.",
-    "pt-PT": "Considerámos os planos Pro oficiais no 1.º ano (tabelados em dólares): 4K Downloader+ Pro (US$ 60,00 ≈ 55,07 € vitalício), Topaz Studio Pro (US$ 799,00 ≈ 733,33 €/ano — foto e vídeo comercial), AutoCut AI (US$ 178,80 ≈ 164,10 €/ano), Flow (US$ 35,00 ≈ 32,12 € vitalício), LALAL.AI Pro (US$ 108,00 ≈ 99,12 €/ano), Animation Composer Pro (US$ 198,00 ≈ 181,73 €/ano) e BeatEdit Bundle 2 (US$ 199,97 ≈ 183,53 € vitalício). Total no 1.º ano: 1.449,01 €/ano (120,75 €/mês), sem contar Auto Loop, Mixer, Conversor 3D nem Extensão incluídos no Byte. Referência: 01/12/2026, sem impostos."
+  "Porque o processamento pesado (cortes, conversões, áudio e Upscale) roda direto no seu próprio computador, sem depender de servidores pagos na nuvem pra cada uso. Em vez de cobrar assinatura mensal como a maioria das ferramentas de edição, você paga uma única vez pela licença vitalícia, com updates incluídos e 7 dias de garantia pela Hotmart.": {
+    "en": "Because the heavy processing (clipping, conversions, audio, and Upscaling) runs directly on your own PC instead of expensive cloud servers. Instead of locking you into a monthly subscription, you pay once for a lifetime license with free updates and a 7-day Hotmart guarantee.",
+    "es": "Porque el procesamiento pesado (cortes, conversiones, audio y Upscaling) se ejecuta directamente en tu propia PC, sin depender de servidores pagos en la nube por cada uso. En lugar de cobrar suscripción mensual, pagas una sola vez por la licencia vitalicia, con actualizaciones incluidas y 7 días de garantía por Hotmart.",
+    "pt-PT": "Porque o processamento pesado (cortes, conversões, áudio e Upscale) corre diretamente no teu próprio computador, sem depender de servidores pagos na nuvem para cada utilização. Em vez de cobrar subscrição mensal, pagas uma única vez pela licença vitalícia, com updates incluídos e 7 dias de garantia pela Hotmart."
   },
   "Câmbio de referência": {
     "en": "Reference exchange rate",
@@ -2368,9 +2368,9 @@ export const TEXT_TRANSLATIONS: Record<string, Record<Exclude<Language, 'pt-BR'>
 "Assista": {"en":"Watch","es":"Mira","pt-PT":"Assiste"},
 "Ativar": {"en":"Unmute","es":"Activar","pt-PT":"Ativar"},
 "Ferramentas": {"en":"Tools","es":"Herramientas","pt-PT":"Ferramentas"},
+"RECURSOS": {"en":"FEATURES","es":"FUNCIONES","pt-PT":"RECURSOS"},
+"UPDATES GRÁTIS": {"en":"FREE UPDATES","es":"UPDATES GRATIS","pt-PT":"UPDATES GRÁTIS"},
 "Salvas": {"en":"Saved","es":"Ahorradas","pt-PT":"Poupadas"},
-"Baixe vídeos até 8K, melhore a qualidade 16x, separe voz/música e crie legendas.": {"en":"Download videos up to 8K, enhance quality 16x, split voice/music, and create subtitles.","es":"Descarga videos hasta en 8K, mejora la calidad 16x, separa voz/música y crea subtítulos.","pt-PT":"Transfere vídeos até 8K, melhora a qualidade 16x, separa voz/música e cria legendas."},
-"35 ferramentas + IA que edita automático pra Premiere/After e faz tarefas no seu PC. Sem mensalidades.": {"en":"35 tools + AI that auto-edits for Premiere/After and handles tasks on your PC. No monthly fees.","es":"35 herramientas + IA que edita automático para Premiere/After y hace tareas en tu PC. Sin mensualidades.","pt-PT":"35 ferramentas + IA que edita automático para Premiere/After e faz tarefas no teu PC. Sem mensalidades."},
 "Baixe vídeos em até 8K, melhore com IA local e acelere sua edição no Premiere e After Effects. 35+ ferramentas, sem mensalidade.": {"en":"Download videos up to 8K, upscale with local AI, and speed up editing in Premiere & After Effects. 35+ tools, no subscription.","es":"Descarga videos hasta 8K, mejora con IA local y acelera tu edición en Premiere y After Effects. 35+ herramientas, sin suscripciones.","pt-PT":"Transfere vídeos até 8K, melhora com IA local e acelera a tua edição no Premiere e After Effects. 35+ ferramentas, sem mensalidade."},
 "Remove silêncios em segundos direto na timeline, com modos Seco, J-Cut, L-Cut e Punch-In.": {"en":"Remove silences in seconds right on the timeline, with Hard, J-Cut, L-Cut, and Punch-In modes.","es":"Elimina silencios en segundos directo en la timeline, con modos Seco, J-Cut, L-Cut y Punch-In.","pt-PT":"Remove silêncios em segundos diretamente na timeline, com modos Seco, J-Cut, L-Cut e Punch-In."},
 "Via MCP, você fala e a IA edita, corta, ajusta e conserta problemas direto no seu editor, de verdade.": {"en":"Via MCP, just ask and the AI edits, cuts, adjusts, and fixes issues directly inside your editor, for real.","es":"Vía MCP, solo pídelo y la IA edita, corta, ajusta y arregla problemas directo en tu editor, de verdad.","pt-PT":"Via MCP, pede e a IA edita, corta, ajusta e corrige problemas diretamente no teu editor, a sério."},
@@ -2430,15 +2430,12 @@ export const TEXT_TRANSLATIONS: Record<string, Record<Exclude<Language, 'pt-BR'>
 "Sim! O Byte tem um plugin dedicado para Adobe Premiere Pro e After Effects (corte automático, 101+ transições, legendas e importação direta na timeline). Os arquivos gerados (MP4, WAV, MP3, JPG, PNG) também funcionam no DaVinci Resolve, Vegas, CapCut e qualquer editor.": {"en":"Yes! Byte has a dedicated plugin for Adobe Premiere Pro and After Effects (auto-cut, 101+ transitions, captions and direct import into the timeline). The files it creates (MP4, WAV, MP3, JPG, PNG) also work in DaVinci Resolve, Vegas, CapCut and any editor.","es":"¡Sí! Byte tiene un plugin dedicado para Adobe Premiere Pro y After Effects (corte automático, 101+ transiciones, subtítulos e importación directa a la timeline). Los archivos generados (MP4, WAV, MP3, JPG, PNG) también funcionan en DaVinci Resolve, Vegas, CapCut y cualquier editor.","pt-PT":"Sim! O Byte tem um plugin dedicado para Adobe Premiere Pro e After Effects (corte automático, 101+ transições, legendas e importação direta na timeline). Os ficheiros gerados (MP4, WAV, MP3, JPG, PNG) também funcionam no DaVinci Resolve, Vegas, CapCut e qualquer editor."},
 "Edição Vice Week": {"en":"Vice Week Edition","es":"Edición Vice Week","pt-PT":"Edição Vice Week"},
 "Rolar para baixo": {"en":"Scroll down","es":"Desplázate hacia abajo","pt-PT":"Deslizar para baixo"},
-"TUDO": {"en":"ALL","es":"TODO","pt-PT":"TUDO"},
-"EM UM": {"en":"IN ONE","es":"EN UNO","pt-PT":"NUM SÓ"},
+"BAIXE": {"en":"DOWNLOAD","es":"DESCARGA","pt-PT":"TRANSFERE"},
+"E EDITE": {"en":"& EDIT","es":"Y EDITA","pt-PT":"E EDITA"},
 "VER DENTRO": {"en":"SEE INSIDE","es":"VER DENTRO","pt-PT":"VER DENTRO"},
-"Vídeos 8K, melhoria 16x, voz/música e legendas.": {"en":"8K videos, 16x upscaling, vocals/music & captions.","es":"Videos 8K, mejora 16x, voz/música y subtítulos.","pt-PT":"Vídeos 8K, melhoria 16x, voz/música e legendas."},
-"35 ferramentas + IA pra Premiere/After e PC. Sem mensalidades.": {"en":"35 tools + AI for Premiere/After & PC. No subscriptions.","es":"35 herramientas + IA para Premiere/After y PC. Sin mensualidades.","pt-PT":"35 ferramentas + IA para Premiere/After e PC. Sem mensalidades."},
-"Esse programa foi feito por uma única pessoa, conhecido como Jones Byte, também responsável por tudo o que você está vendo.": {"en":"This software was built by a single person known as Jones Byte, also responsible for everything you see here.","es":"Este programa fue creado por una sola persona conocida como Jones Byte, también responsable de todo lo que estás viendo.","pt-PT":"Este programa foi feito por uma única pessoa, conhecido como Jones Byte, também responsável por tudo o que estás a ver."},
-"Programa e site criados por": {"en":"App and website built by","es":"Programa y sitio creados por","pt-PT":"Programa e site criados por"},
-"uma única pessoa": {"en":"a single person","es":"una sola persona","pt-PT":"uma única pessoa"},
-", responsável por tudo o que você está vendo aqui.": {"en":", responsible for everything you see here.","es":", responsable de todo lo que ves aquí.","pt-PT":", responsável por tudo o que estás a ver aqui."},
+"R$ 97 único (ou até 12x) · Acesso imediato via Hotmart · Suporte no Discord/Email": {"en":"$44 one-time · Instant access via Hotmart · Discord/Email support","es":"Pago único · Acceso inmediato vía Hotmart · Soporte por Discord/Email","pt-PT":"Pagamento único · Acesso imediato via Hotmart · Suporte no Discord/Email"},
+"Baixe vídeos e lives direto pro Premiere e After, com plugin de corte, legendas e áudio.": {"en":"Clip videos and live streams straight into Premiere and After, with editing, captions, and audio.","es":"Descarga videos y directos a Premiere y After, con plugin de corte, subtítulos y audio.","pt-PT":"Transfere vídeos e lives direto para o Premiere e After, com plugin de corte, legendas e áudio."},
+"Upscale 4K e automação rodando local no seu PC. Pagamento único, sem mensalidades.": {"en":"4K Upscaling and automation running locally on your PC. One-time payment, no monthly fees.","es":"Upscaling 4K y automatización en local en tu PC. Pago único, sin mensualidades.","pt-PT":"Upscale 4K e automação local no teu PC. Pagamento único, sem mensalidades."},
 };
 
 export function translateText(lang: Language, text: string, values: Record<string, string | number> = {}): string {

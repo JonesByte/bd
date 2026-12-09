@@ -46,8 +46,8 @@ const applySeo = (html, { lang, locale, title, desc, image, preloadHero }) => {
 const enHtml = applySeo(baseHtml, {
   lang: 'en',
   locale: 'en_US',
-  title: 'Byte Downloader | All in One',
-  desc: 'One desktop app to download in 8K, upscale to 4K locally with AI, and automate Premiere & After Effects. 35+ tools. One-time payment.',
+  title: 'Byte Downloader | Download & Edit',
+  desc: 'Clip videos and live streams straight into Premiere and After Effects, with a built-in editing, captions, and audio plugin. 4K Upscaling, vocal isolation, and automation running locally on your PC. One-time payment, no monthly fees.',
   image: 'https://jonesbyte.github.io/bd/preview-bd-en-v12.jpg',
   preloadHero: '/bd/screenshots/v508/en/programa/vice-week/01_videos.webp?v=20261201-v511-i18n',
 });
@@ -55,8 +55,8 @@ const enHtml = applySeo(baseHtml, {
 const esHtml = applySeo(baseHtml, {
   lang: 'es',
   locale: 'es_ES',
-  title: 'Byte Downloader | Todo en Uno',
-  desc: 'Una sola app para descargar en 8K, mejorar a 4K con IA local y editar en Premiere y After Effects. 35+ herramientas. Sin suscripciones.',
+  title: 'Byte Downloader | Descarga y Edita',
+  desc: 'Descarga fragmentos de videos y directos directo a Premiere y After Effects, con plugin de corte, subtítulos y audio. Upscaling 4K, separador de voz y automatización en local en tu PC. Pago único, sin mensualidades.',
   image: 'https://jonesbyte.github.io/bd/preview-bd-es-v12.jpg',
   preloadHero: '/bd/screenshots/v508/es/programa/vice-week/01_videos.webp?v=20261201-v511-i18n',
 });
@@ -64,8 +64,8 @@ const esHtml = applySeo(baseHtml, {
 const ptPtHtml = applySeo(baseHtml, {
   lang: 'pt-PT',
   locale: 'pt_PT',
-  title: 'Byte Downloader | Tudo em Um',
-  desc: 'Uma única app para transferir em 8K, melhorar para 4K com IA local e editar no Premiere e After Effects. 35+ ferramentas. Sem mensalidade.',
+  title: 'Byte Downloader | Transfere e Edita',
+  desc: 'Transfere excertos de vídeos e lives direto para o Premiere e After Effects, com plugin de corte, legendas e áudio. Upscale 4K, separador de voz e automação a correr localmente no teu PC. Pagamento único, sem mensalidades.',
   image: 'https://jonesbyte.github.io/bd/preview-bd-v12.jpg',
 });
 

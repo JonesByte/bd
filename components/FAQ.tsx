@@ -12,7 +12,7 @@ export const FAQ: React.FC<FAQProps> = ({ isMercadoPago }) => {
   const { tr, t, lang } = useLanguage();
   const activeIsMercadoPago = isMercadoPago ?? isMercadoPagoRoute();
   const faqs = getFaqs(activeIsMercadoPago);
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
     <section id="faq" className="py-10 md:py-14 bg-[#050C16] relative overflow-hidden">

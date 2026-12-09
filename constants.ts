@@ -153,7 +153,7 @@ export const FEATURES: Feature[] = [
     icon: 'box'
   }
 ];
-const SCREENSHOT_ASSET_VERSION = '20261201-v511-i18n';
+const SCREENSHOT_ASSET_VERSION = '20261208-header-align';
 
 export const localizeScreenshotUrl = (url: string, lang?: string): string => {
   if (lang === 'en' || lang === 'es') {
@@ -273,18 +273,8 @@ export const PLUGIN_NATIVE_THEME = {
 };
 export const getFaqs = (isMercadoPago = false) => [
   {
-    question: "Quais programas foram considerados na comparação de R$ 731,50/mês (R$ 8.777,96/ano)?",
-    answer: "Consideramos os planos Pro oficiais no 1º ano: 4K Downloader+ Pro (US$ 60,00 ≈ R$ 333,60 vitalício), Topaz Studio Pro (US$ 799,00 ≈ R$ 4.442,44/ano — foto e vídeo comercial), AutoCut AI (US$ 178,80 ≈ R$ 994,13/ano), Flow (US$ 35,00 ≈ R$ 194,60 vitalício), LALAL.AI Pro (US$ 108,00 ≈ R$ 600,48/ano), Animation Composer Pro (US$ 198,00 ≈ R$ 1.100,88/ano) e BeatEdit Bundle 2 (US$ 199,97 ≈ R$ 1.111,83 vitalício). Total no 1º ano: US$ 1.578,77 × R$ 5,56 = R$ 8.777,96/ano (R$ 731,50/mês), sem contar Auto Loop, Mixer, Conversor 3D e Extensão inclusos no Byte. Referência: 01/12/2026, sem impostos.",
-    sources: [
-      { label: "4K Downloader", url: "https://www.4kdownload.com/products/videodownloader-42" },
-      { label: "Topaz Studio", url: "https://www.topazlabs.com/pricing" },
-      { label: "AutoCut", url: "https://www.autocut.com/en/pricing/" },
-      { label: "Flow", url: "https://aescripts.com/flow/" },
-      { label: "LALAL.AI", url: "https://www.lalal.ai/pricing/" },
-      { label: "Animation Composer", url: "https://misterhorse.com/animation-composer" },
-      { label: "BeatEdit", url: "https://aescripts.com/beatedit-bundle-for-premiere-pro-and-after-effects/" },
-      { label: "Câmbio de referência", url: "https://open.er-api.com/v6/latest/BRL" }
-    ]
+    question: "Por que custa R$ 97 sem mensalidade?",
+    answer: "Porque o processamento pesado (cortes, conversões, áudio e Upscale) roda direto no seu próprio computador, sem depender de servidores pagos na nuvem pra cada uso. Em vez de cobrar assinatura mensal como a maioria das ferramentas de edição, você paga uma única vez pela licença vitalícia, com updates incluídos e 7 dias de garantia pela Hotmart."
   },
   {
     question: "Como funciona a Licença Vitalícia?",

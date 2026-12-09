@@ -104,7 +104,7 @@ export const Payment: React.FC<PaymentProps> = ({ isMercadoPago }) => {
           >
             <span className="block">{tr("PAGUE UMA VEZ.")}</span>
             <span className="block text-transparent bg-clip-text bg-gradient-to-r from-byte-cyan to-[#8b5cf6]">
-              {tr("TENHA TUDO PARA SEMPRE.")}
+              {tr("USE SEM MENSALIDADE.")}
             </span>
           </h2>
 
@@ -151,20 +151,7 @@ export const Payment: React.FC<PaymentProps> = ({ isMercadoPago }) => {
 
             {/* 1 linha de valor + comparativo */}
             <p className="text-gray-200 text-[13px] sm:text-[15px] font-medium mb-6 leading-relaxed">
-              {t.pricing.oneTimePay} ·{' '}
-              <span className="text-gray-300">
-                {tr("7 apps separados:")}{' '}
-                <span className="line-through decoration-[#FF5289]/85 decoration-2 text-white/90 font-bold">
-                  {pricing.competitor}
-                </span>
-              </span>{' '}
-              <a
-                href="#faq"
-                aria-label={tr("Entenda o cálculo dos 7 apps")}
-                className="inline-flex items-center gap-1 text-byte-cyan hover:text-white underline underline-offset-2 transition-colors ml-1"
-              >
-                {tr("ver cálculo")}
-              </a>
+              {t.pricing.oneTimePay}
             </p>
 
             {/* Botão CTA como foco visual #2 */}
@@ -180,7 +167,6 @@ export const Payment: React.FC<PaymentProps> = ({ isMercadoPago }) => {
                 <div className="absolute top-0 bottom-0 w-24 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-btn-reflex pointer-events-none" />
                 <div className="btn-hover-sweep" />
               </div>
-              <Zap className="fill-white text-white relative z-10 shrink-0" size={18} />
               <span className="relative z-10 tracking-wide font-black text-center leading-tight sm:whitespace-nowrap">
                 {activeIsMercadoPago ? tr("COMPRAR COM MERCADO PAGO") : t.pricing.ctaButton}
               </span>
@@ -199,7 +185,7 @@ export const Payment: React.FC<PaymentProps> = ({ isMercadoPago }) => {
               </span>
               <span className="inline-flex items-center justify-center gap-1.5 text-white leading-snug">
                 <ShieldCheck size={14} className="text-byte-cyan shrink-0" />
-                <span>{tr("Garantia Blindada de 7 Dias.")}</span>
+                <span>{tr("7 dias de garantia · Atualizações incluídas · Suporte no Discord/Email.")}</span>
               </span>
             </div>
 
@@ -228,7 +214,7 @@ export const Payment: React.FC<PaymentProps> = ({ isMercadoPago }) => {
               href="#features"
               className="inline-flex items-center gap-1.5 font-bold text-byte-cyan hover:text-white transition-colors group"
             >
-              <span>{tr("Ver todas as 35+ ferramentas")}</span>
+              <span>{tr("Ver lista completa de recursos")}</span>
               <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
             </a>
           </div>

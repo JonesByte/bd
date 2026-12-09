@@ -9,7 +9,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 // Altere para true assim que o novo vídeo demonstrativo estiver gravado
 const SHOW_DEMO_VIDEO = false;
 
-const HERO_SHOT_V = '20261201-v511-i18n';
+const HERO_SHOT_V = '20261208-header-align';
 const VW_BASE = '/bd/screenshots/v508/programa/vice-week';
 
 type HeroAppMode = 'baixar' | 'ia' | 'estudio';
@@ -143,6 +143,10 @@ const ALL_HERO_TABS: Array<{ id: string; mode: HeroAppMode; parentSubTab?: strin
 
 export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeIndex }) => {
   const { lang, tr, t } = useLanguage();
+  const heroScreenshotSize = resolveHeroLangKey(lang) === 'pt'
+    ? { width: 1922, height: 1105 }
+    : { width: 1920, height: 1080 };
+  const heroScreenshotAspect = heroScreenshotSize.width / heroScreenshotSize.height;
   const containerRef = useRef<HTMLDivElement>(null);
   const isHeroInView = useInView(containerRef, { margin: '100px' });
   const { scrollYProgress } = useScroll({
@@ -170,8 +174,14 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
     const subtabHotspots = HERO_SUBTAB_HOTSPOTS_BY_LANG[heroLangKey][activeHeroTab.mode];
     const activeParentSubTab = activeHeroTab.parentSubTab || activeHeroTab.id;
     const innerGroup = HERO_INNER_HOTSPOTS[activeParentSubTab];
-    const modeTop = '3.889%';
-    const subTop = '7.130%';
+    // Coordenadas dos hotspots relativas à captura original de cada idioma.
+    const imageWidthPercent = 100;
+    const imageLeftPercent = 0;
+    const pixelPercent = (pixels: number) => `${(pixels / heroScreenshotSize.height) * 100}%`;
+    const modeTop = pixelPercent(32);
+    const modeHeight = pixelPercent(36);
+    const subtabTop = pixelPercent(38);
+    const subtabHeight = pixelPercent(29);
     const stopAll = (e: React.SyntheticEvent) => {
       e.stopPropagation();
     };
@@ -193,7 +203,10 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
       ) : null;
 
     return (
-      <>
+      <div
+        className="absolute inset-y-0 z-20 pointer-events-none"
+        style={{ left: `${imageLeftPercent}%`, width: `${imageWidthPercent}%` }}
+      >
         {modeHotspots.map((modeBtn, idx) => {
           const isActive = activeHeroTab.mode === modeBtn.id;
           return (
@@ -213,9 +226,9 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
                 left: modeBtn.left,
                 top: modeTop,
                 width: modeBtn.width,
-                height: '2.593%',
+                height: modeHeight,
               }}
-              className={`absolute z-20 overflow-hidden rounded-[6px] cursor-pointer transition-colors ${
+              className={`pointer-events-auto absolute z-20 overflow-hidden rounded-[6px] cursor-pointer transition-colors ${
                 isActive
                   ? 'bg-transparent'
                   : 'hover:bg-[#FF5289]/25 hover:ring-1 hover:ring-[#FF5289]'
@@ -243,11 +256,11 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
               title={tr(subTab.label)}
               style={{
                 left: subTab.left,
-                top: subTop,
+                top: subtabTop,
                 width: subTab.width,
-                height: '2.407%',
+                height: subtabHeight,
               }}
-              className={`absolute z-20 overflow-hidden rounded-[4px] cursor-pointer transition-colors ${
+              className={`pointer-events-auto absolute z-20 overflow-hidden rounded-[4px] cursor-pointer transition-colors ${
                 isActive
                   ? 'bg-transparent'
                   : 'hover:bg-[#FF5289]/25 hover:ring-1 hover:ring-[#FF5289]/90'
@@ -279,7 +292,7 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
                 width: innerBtn.width,
                 height: innerBtn.height,
               }}
-              className={`absolute z-20 overflow-hidden rounded-[5px] cursor-pointer transition-colors ${
+              className={`pointer-events-auto absolute z-20 overflow-hidden rounded-[5px] cursor-pointer transition-colors ${
                 isActive
                   ? 'bg-transparent'
                   : 'hover:bg-[#FF5289]/25 hover:ring-1 hover:ring-[#FF5289]'
@@ -289,7 +302,7 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
             </button>
           );
         })}
-      </>
+      </div>
     );
   };
 
@@ -777,9 +790,9 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
             className="hero-title font-black font-tech text-white uppercase select-none text-center lg:leading-none"
           >
-            <span>{tr("TUDO")}</span>{' '}
+            <span>{tr("BAIXE")}</span>{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-byte-cyan to-byte-purple">
-              {tr("EM UM")}
+              {tr("E EDITE")}
             </span>
           </motion.h1>
 
@@ -788,22 +801,13 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
             style={{ textWrap: 'balance' }}
-            className="mx-auto mt-1.5 sm:mt-2 max-w-[330px] sm:max-w-[1060px] text-[12.5px] sm:text-[14px] lg:text-[clamp(13.5px,0.85vw,15.5px)] text-slate-300/90 sm:text-slate-200/85 font-medium sm:font-semibold leading-[1.45] sm:leading-relaxed px-1 sm:px-2 lg:px-0"
+            className="mx-auto mt-1.5 sm:mt-2 w-full max-w-[920px] text-[12.5px] sm:text-[14px] lg:text-[clamp(13.5px,0.85vw,15.5px)] leading-[1.45] sm:leading-relaxed px-1 sm:px-2 lg:px-0"
           >
-            {/* Mobile: versão enxuta e respirada em 2 blocos limpos sem parede de texto */}
-            <span className="sm:hidden block">
-              {tr("Vídeos 8K, melhoria 16x, voz/música e legendas.")}
+            <span className="block font-normal text-[#CBD5E1]">
+              {tr("Baixe vídeos e lives direto pro Premiere e After, com plugin de corte, legendas e áudio.")}
             </span>
-            <span className="sm:hidden block mt-1 text-white/95 font-bold">
-              {tr("35 ferramentas + IA pra Premiere/After e PC. Sem mensalidades.")}
-            </span>
-
-            {/* Tablet / Desktop: legenda completa em 2 linhas */}
-            <span className="hidden sm:inline">
-              {tr("Baixe vídeos até 8K, melhore a qualidade 16x, separe voz/música e crie legendas.")}{' '}
-              <span className="text-white/90 font-extrabold lg:block">
-                {tr("35 ferramentas + IA que edita automático pra Premiere/After e faz tarefas no seu PC. Sem mensalidades.")}
-              </span>
+            <span className="block mt-1 font-medium text-[#F8FAFC]">
+              {tr("Upscale 4K e automação rodando local no seu PC. Pagamento único, sem mensalidades.")}
             </span>
           </motion.p>
         </motion.div>
@@ -811,7 +815,7 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
         {/* Foco principal: Print centralizada do Byte Downloader (Vice Week) */}
         <motion.div
           className="hero-preview min-w-0 relative w-full mx-auto group"
-          style={{ maxWidth: isMobile ? '100%' : `min(1180px, 88vw, max(320px, calc((100svh - ${SHOW_DEMO_VIDEO ? 350 : 318}px) * 1.7778)))` }}
+          style={{ maxWidth: isMobile ? '100%' : `min(1180px, 88vw, max(320px, calc((100svh - ${SHOW_DEMO_VIDEO ? 350 : 318}px) * ${heroScreenshotAspect})))` }}
         >
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -835,8 +839,8 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
               </div>
             )}
 
-          {/* Container do Player / Thumbnail flutuante (16:9 exato, sem cortar laterais) */}
-          <div className="relative flex items-center justify-center aspect-video w-full">
+          {/* Container com a proporção original da captura, sem faixas laterais */}
+          <div className="relative flex items-center justify-center aspect-video w-full" style={{ aspectRatio: `${heroScreenshotSize.width} / ${heroScreenshotSize.height}` }}>
             {/* Brilho suave ambiente nas cores da print (radial-gradient puro sem blur-3xl custoso na GPU mobile) */}
             <div
               aria-hidden="true"
@@ -861,6 +865,7 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
                 aria-label={!SHOW_DEMO_VIDEO ? tr('Ampliar imagem da interface do Byte Downloader') : undefined}
                 onKeyDown={!SHOW_DEMO_VIDEO ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openZoomViewer(); } } : undefined}
                 className={`relative bg-[#050C16] overflow-hidden ${SHOW_DEMO_VIDEO ? 'cursor-pointer' : 'cursor-zoom-in'} aspect-video w-full`}
+                style={{ aspectRatio: `${heroScreenshotSize.width} / ${heroScreenshotSize.height}` }}
               >
                 {/* Fundo com última aba carregada para troca instantânea sem piscar preto */}
                 {!SHOW_DEMO_VIDEO && lastHeroLoadedUrl && lastHeroLoadedUrl !== mainPreview && (
@@ -872,7 +877,7 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
                   />
                 )}
 
-                {/* Print completo da interface em 16:9 sem cortes */}
+                {/* Print completo da interface, exibida na proporção original */}
                 <img
                   src={mainPreview}
                   alt={tr("Interface do Byte Downloader")}
@@ -1113,17 +1118,18 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
               <span className="text-[10px] 2xl:text-[11px] text-gray-300 group-hover/fb:text-byte-cyan underline underline-offset-4 decoration-white/30 group-hover/fb:decoration-byte-cyan font-tech uppercase tracking-[0.1em] font-bold mt-1 transition-colors">{tr("Feedback")}</span>
             </button>
             <div className="h-7 2xl:h-8 w-px bg-white/15 shrink-0"></div>
-            <button
-              type="button"
-              onClick={() => scrollTo('#pricing')}
+            <a
+              href="https://hotmart.com/pt-br/marketplace/produtos/byte-downloader/S104243634I"
+              target="_blank"
+              rel="noopener noreferrer"
               aria-label={tr("Ver garantia blindada de 7 dias")}
-              className="group/gt flex flex-col items-center md:items-end cursor-pointer"
+              className="group/gt flex flex-col items-center md:items-end cursor-pointer hover:opacity-90 transition-opacity"
             >
               <span className="text-white font-black text-lg 2xl:text-2xl leading-none flex items-center gap-1 2xl:gap-1.5 whitespace-nowrap">
                 {tr("7 dias")} <ShieldCheck className="w-4 h-4 2xl:w-5.5 2xl:h-5.5 text-green-400" />
               </span>
               <span className="text-[10px] 2xl:text-[11px] text-gray-300 group-hover/gt:text-byte-cyan underline underline-offset-4 decoration-white/30 group-hover/gt:decoration-byte-cyan font-tech uppercase tracking-[0.1em] font-bold mt-1 transition-colors">{tr("Garantia")}</span>
-            </button>
+            </a>
           </div>
         </div>
       </div>
@@ -1158,12 +1164,9 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
         <p
           data-creator-note="true"
           style={{ textWrap: 'balance' }}
-          className="mt-1 max-w-[355px] sm:max-w-none text-center text-[10.5px] sm:text-[12px] font-normal text-slate-300/65 leading-snug"
+          className="mt-1 max-w-[355px] sm:max-w-[1050px] text-center text-[10.5px] sm:text-[12px] font-normal text-[#94A3B8] leading-snug"
         >
-          {tr("Programa e site criados por")}{' '}
-          <span className="text-byte-cyan/80 font-semibold whitespace-nowrap">{tr("uma única pessoa")}</span>{' '}
-          <span className="whitespace-nowrap">(<span className="text-slate-100/85 font-semibold">Jones Byte</span>)</span>
-          {tr(", responsável por tudo o que você está vendo aqui.")}
+          {tr("R$ 97 único (ou até 12x) · Acesso imediato via Hotmart · Suporte no Discord/Email")}
         </p>
       </div>
 
@@ -1292,8 +1295,8 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
           >
             <div
               style={{
-                width: 'min(100vw, calc(100dvh * 16 / 9))',
-                height: 'min(100dvh, calc(100vw * 9 / 16))',
+                width: `min(100vw, calc(100dvh * ${heroScreenshotAspect}))`,
+                height: `min(100dvh, calc(100vw / ${heroScreenshotAspect}))`,
                 transform: `translate3d(${panOffset.x}px, ${panOffset.y}px, 0) scale(${zoomLevel})`,
                 transition: isPanning ? 'none' : 'transform 140ms ease-out',
                 willChange: 'transform',
