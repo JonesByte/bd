@@ -5,8 +5,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '../i18n/LanguageContext';
 import { useCurrency } from '../i18n/useCurrency';
 
-const BRAZIL_PROMO_LINK = 'https://pay.hotmart.com/S104243634I?offDiscount=BYTE48,56';
-
 interface PaymentProps {
   isMercadoPago?: boolean;
 }
@@ -21,9 +19,7 @@ export const Payment: React.FC<PaymentProps> = ({ isMercadoPago }) => {
   const isBrazilOffer = lang === 'pt-BR' && !activeIsMercadoPago;
   const paymentLink = activeIsMercadoPago
     ? MERCADO_PAGO_PAYMENT_LINK
-    : isBrazilOffer
-      ? BRAZIL_PROMO_LINK
-      : getPaymentLink(undefined, lang);
+    : getPaymentLink(undefined, lang);
 
   const handlePurchaseClick = (e: React.MouseEvent) => {
     if (activeIsMercadoPago) {
@@ -129,13 +125,13 @@ export const Payment: React.FC<PaymentProps> = ({ isMercadoPago }) => {
                   : pricing.saveText}
             </span>
 
-            {isBrazilOffer && (
+            {isBrazilOffer && pricing.hasDiscount && (
               <div className="mb-2 max-w-full rounded-full border border-byte-cyan/35 bg-byte-cyan/[0.08] px-3 py-1 text-[10px] sm:text-xs font-sans font-semibold tracking-[0.06em] text-byte-cyan leading-tight">
                 OFERTA BRASIL · 49% OFF
               </div>
             )}
 
-            {(isBrazilOffer || pricing.hasDiscount) && (
+            {pricing.hasDiscount && (
               <div
                 className={`text-gray-500 text-base sm:text-lg font-bold tracking-tight mb-1 ${isBrazilOffer ? '' : 'line-through decoration-gray-500/80 decoration-2'}`}
                 style={{ fontFamily: "'Montserrat', sans-serif" }}
@@ -156,8 +152,8 @@ export const Payment: React.FC<PaymentProps> = ({ isMercadoPago }) => {
               {isBrazilOffer ? (
                 <>
                   <span className="text-2xl sm:text-3xl font-black text-byte-cyan mr-1.5">R$</span>
-                  <span>49</span>
-                  <span className="-ml-1 text-2xl sm:text-3xl font-black text-byte-cyan">,90</span>
+                  <span>{pricing.promoInt}</span>
+                  <span className="-ml-1 text-2xl sm:text-3xl font-black text-byte-cyan">{pricing.promoDec}</span>
                 </>
               ) : (
                 <>

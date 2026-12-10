@@ -3,11 +3,12 @@ import {
   ChevronDown, Minus, Plus, RotateCcw, Search, ShieldCheck, Sparkles, Star, Play, Volume2, X
 } from 'lucide-react';
 import { motion, useScroll, useTransform, useInView } from 'framer-motion';
-import { THEMES, VIDEO_CHAPTERS, DEMO_VIDEO_DURATION, localizeScreenshotUrl } from '../constants';
+import { THEMES, localizeScreenshotUrl } from '../constants';
 import { useLanguage } from '../i18n/LanguageContext';
+import { useCurrency } from '../i18n/useCurrency';
 
-// Altere para true assim que o novo vídeo demonstrativo estiver gravado
-const SHOW_DEMO_VIDEO = false;
+// O thumbnail fixo abre o vídeo demonstrativo no primeiro clique
+const SHOW_DEMO_VIDEO = true;
 
 const HERO_SHOT_V = '20261208-header-align';
 const VW_BASE = '/bd/screenshots/v508/programa/vice-week';
@@ -143,10 +144,11 @@ const ALL_HERO_TABS: Array<{ id: string; mode: HeroAppMode; parentSubTab?: strin
 
 export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeIndex }) => {
   const { lang, tr, t } = useLanguage();
+  const pricing = useCurrency();
   const heroScreenshotSize = resolveHeroLangKey(lang) === 'pt'
     ? { width: 1922, height: 1105 }
     : { width: 1920, height: 1080 };
-  const heroScreenshotAspect = heroScreenshotSize.width / heroScreenshotSize.height;
+  const heroScreenshotAspect = SHOW_DEMO_VIDEO ? 16 / 9 : heroScreenshotSize.width / heroScreenshotSize.height;
   const containerRef = useRef<HTMLDivElement>(null);
   const isHeroInView = useInView(containerRef, { margin: '100px' });
   const { scrollYProgress } = useScroll({
@@ -313,9 +315,6 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
   const [hasStarted, setHasStarted] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
-  const [currentTime, setCurrentTime] = useState(0);
-  const [duration, setDuration] = useState(DEMO_VIDEO_DURATION);
-  const [hoveredChapter, setHoveredChapter] = useState<number | null>(null);
   const [isMobile, setIsMobile] = useState(false);
   const [isZoomOpen, setIsZoomOpen] = useState(false);
   const [zoomLevel, setZoomLevel] = useState(1);
@@ -699,18 +698,6 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
     fadeVolume(1, 1000);
   };
 
-  const seekToChapter = (start: number) => {
-    const video = videoRef.current;
-    if (!video) return;
-    video.currentTime = start;
-    setCurrentTime(start);
-    void playVideo();
-  };
-
-  const currentChapterIndex = VIDEO_CHAPTERS.reduce((acc, c, i) => (currentTime >= c.start ? i : acc), 0);
-  const chapterEnd = (i: number) => VIDEO_CHAPTERS[i + 1]?.start ?? duration;
-  const formatTime = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
-
   // Keep native controls visible when paused, without reacting to hover.
   const isExpanded = hasStarted;
 
@@ -815,32 +802,15 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
         {/* Foco principal: Print centralizada do Byte Downloader (Vice Week) */}
         <motion.div
           className="hero-preview min-w-0 relative w-full mx-auto group"
-          style={{ maxWidth: isMobile ? '100%' : `min(1180px, 88vw, max(320px, calc((100svh - ${SHOW_DEMO_VIDEO ? 350 : 318}px) * ${heroScreenshotAspect})))` }}
+          style={{ maxWidth: isMobile ? '100%' : `min(1600px, 96vw, max(320px, calc((100svh - ${SHOW_DEMO_VIDEO ? 300 : 318}px) * ${heroScreenshotAspect})))` }}
         >
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
           >
-            {SHOW_DEMO_VIDEO && (
-              <div className="mb-2 flex justify-center pointer-events-none">
-                <span className="inline-flex items-center gap-2 text-[11px] font-tech font-bold tracking-[0.18em] uppercase text-gray-300 whitespace-nowrap">
-                  {isPlaying ? (
-                    <>
-                      <span className="block h-3.5" aria-hidden="true" />
-                    </>
-                  ) : (
-                    <>
-                      <Play className="w-3.5 h-3.5 text-byte-cyan fill-byte-cyan shrink-0" />
-                      <span>{tr("Assista")}</span>
-                    </>
-                  )}
-                </span>
-              </div>
-            )}
-
           {/* Container com a proporção original da captura, sem faixas laterais */}
-          <div className="relative flex items-center justify-center aspect-video w-full" style={{ aspectRatio: `${heroScreenshotSize.width} / ${heroScreenshotSize.height}` }}>
+          <div className="relative flex items-center justify-center aspect-video w-full" style={{ aspectRatio: SHOW_DEMO_VIDEO ? '16 / 9' : `${heroScreenshotSize.width} / ${heroScreenshotSize.height}` }}>
             {/* Brilho suave ambiente nas cores da print (radial-gradient puro sem blur-3xl custoso na GPU mobile) */}
             <div
               aria-hidden="true"
@@ -865,7 +835,7 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
                 aria-label={!SHOW_DEMO_VIDEO ? tr('Ampliar imagem da interface do Byte Downloader') : undefined}
                 onKeyDown={!SHOW_DEMO_VIDEO ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openZoomViewer(); } } : undefined}
                 className={`relative bg-[#050C16] overflow-hidden ${SHOW_DEMO_VIDEO ? 'cursor-pointer' : 'cursor-zoom-in'} aspect-video w-full`}
-                style={{ aspectRatio: `${heroScreenshotSize.width} / ${heroScreenshotSize.height}` }}
+                style={{ aspectRatio: SHOW_DEMO_VIDEO ? '16 / 9' : `${heroScreenshotSize.width} / ${heroScreenshotSize.height}` }}
               >
                 {/* Fundo com última aba carregada para troca instantânea sem piscar preto */}
                 {!SHOW_DEMO_VIDEO && lastHeroLoadedUrl && lastHeroLoadedUrl !== mainPreview && (
@@ -885,7 +855,7 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
                   loading="eager"
                   decoding="async"
                   onLoad={() => setLastHeroLoadedUrl(mainPreview)}
-                  className={`absolute inset-0 w-full h-full object-contain bg-[#050C16] transition-opacity duration-200 ${
+                  className={`absolute inset-0 w-full h-full ${SHOW_DEMO_VIDEO ? 'object-cover' : 'object-contain'} bg-[#050C16] transition-opacity duration-200 ${
                     SHOW_DEMO_VIDEO && isExpanded ? 'opacity-0 pointer-events-none' : 'opacity-100'
                   }`}
                   onError={(e) => {
@@ -915,7 +885,8 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
                 {SHOW_DEMO_VIDEO && (
                 <video
                   ref={videoRef}
-                  src="/bd/byte-demo.mp4"
+                  src="/bd/hero-demo.mp4"
+                  poster={mainPreview}
                   controls={isExpanded}
                   playsInline
                   muted={isMuted}
@@ -926,10 +897,6 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
                     fadeVolume(1, 1000);
                     document.body.dataset.videoPlaying = 'true';
                   }}
-                  onTimeUpdate={(e) => {
-                    setCurrentTime(e.currentTarget.currentTime);
-                  }}
-                  onLoadedMetadata={(e) => setDuration(e.currentTarget.duration || DEMO_VIDEO_DURATION)}
                   onVolumeChange={(e) => setIsMuted(e.currentTarget.muted)}
                   onPause={() => {
                     cancelFade();
@@ -952,9 +919,12 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
                     type="button"
                     onClick={() => void playVideo()}
                     aria-label={tr("Vídeo demonstrativo do Byte Downloader")}
-                    className="absolute inset-0 z-20 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-byte-cyan focus-visible:outline-offset-[-4px]"
+                    className="group/play absolute inset-0 z-20 flex items-center justify-center cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-byte-cyan focus-visible:outline-offset-[-4px]"
                   >
                     <span className="sr-only">{tr("Clique para assistir")}</span>
+                    <span className="pointer-events-none inline-flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center rounded-full border border-white/55 bg-[#050C16]/40 text-white opacity-50 shadow-[0_8px_32px_rgba(0,0,0,0.35)] backdrop-blur-[2px] transition duration-300 group-hover/play:scale-105 group-hover/play:opacity-75">
+                      <Play className="ml-1 h-7 w-7 sm:h-9 sm:w-9 fill-current" />
+                    </span>
                   </button>
                 )}
 
@@ -997,61 +967,6 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
             </div>
           </div>
 
-          {/* Capítulos: risquinhos clean com tooltip flutuante e tempo no lado esquerdo */}
-          {SHOW_DEMO_VIDEO && (
-          <div className="mt-4 relative">
-            {hoveredChapter !== null && (
-              <div
-                className="absolute bottom-full mb-2 z-30 -translate-x-1/2 pointer-events-none rounded-xl border border-byte-cyan/40 bg-[#050C16]/95 backdrop-blur px-3 py-1.5 whitespace-nowrap"
-                style={{ left: `${Math.min(88, Math.max(12, ((hoveredChapter + 0.5) / VIDEO_CHAPTERS.length) * 100))}%` }}
-              >
-                <div className="flex items-center gap-1.5 text-xs font-bold text-white">
-                  <span className="text-byte-cyan font-mono text-[10px]">{formatTime(VIDEO_CHAPTERS[hoveredChapter].start)}</span>
-                  <span>{tr(VIDEO_CHAPTERS[hoveredChapter].title)}</span>
-                </div>
-                <span className="block text-[10px] text-gray-400">{tr(VIDEO_CHAPTERS[hoveredChapter].desc)}</span>
-              </div>
-            )}
-
-            <div className="flex items-center gap-1 h-3 cursor-pointer" role="list" aria-label={tr("Linha do tempo dos capítulos")}>
-              {VIDEO_CHAPTERS.map((chapter, i) => {
-                const end = chapterEnd(i);
-                const isPast = i < currentChapterIndex;
-                const isCurrent = i === currentChapterIndex && (isPlaying || currentTime > 0);
-                const pct = isCurrent ? Math.min(100, Math.max(0, ((currentTime - chapter.start) / (end - chapter.start)) * 100)) : 0;
-                return (
-                  <button
-                    key={chapter.start}
-                    type="button"
-                    role="listitem"
-                    aria-label={`${formatTime(chapter.start)} – ${tr(chapter.title)}`}
-                    onClick={() => seekToChapter(chapter.start)}
-                    onMouseEnter={() => setHoveredChapter(i)}
-                    onMouseLeave={() => setHoveredChapter(null)}
-                    className="group/seg flex-1 h-6 -my-1.5 flex items-center cursor-pointer"
-                  >
-                    <span
-                      className={`block w-full rounded-full transition-all duration-200 group-hover/seg:h-3 ${
-                        hoveredChapter === i ? 'h-3 ring-2 ring-byte-cyan' : isCurrent ? 'h-2.5' : 'h-1.5'
-                      } ${isPast ? 'bg-byte-cyan' : ''}`}
-                      style={isPast ? undefined : { background: `linear-gradient(to right, #00F0FF ${pct}%, rgba(255,255,255,0.18) ${pct}%)` }}
-                    />
-                  </button>
-                );
-              })}
-            </div>
-
-            {(isPlaying || currentTime > 0) && (
-              <div className="mt-2 flex items-center justify-between gap-3 text-[11px] md:text-xs font-tech font-bold tracking-wider uppercase text-gray-300">
-                <span className="truncate">
-                  <span className="text-byte-cyan font-mono">{formatTime(currentTime)}</span>
-                  <span className="text-gray-500 mx-1.5">·</span>
-                  <span className="text-white">{tr(VIDEO_CHAPTERS[currentChapterIndex].title)}</span>
-                </span>
-              </div>
-            )}
-          </div>
-          )}
           </motion.div>
         </motion.div>
 
@@ -1060,7 +975,7 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
           style={{
             maxWidth: isMobile
               ? '100%'
-              : `min(1180px, 88vw, max(320px, calc((100svh - ${SHOW_DEMO_VIDEO ? 350 : 318}px) * 1.7778)))`,
+              : `min(1600px, 96vw, max(320px, calc((100svh - ${SHOW_DEMO_VIDEO ? 300 : 318}px) * 1.7778)))`,
           }}
           className="w-full mx-auto mt-2.5 sm:mt-3 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 md:gap-3 2xl:gap-5"
         >
@@ -1096,7 +1011,7 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
               </div>
               <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/50 to-transparent pointer-events-none" />
               <span className="relative z-10 font-black">
-                {tr("COMPRAR")}
+                {tr("OBTER")}
               </span>
             </button>
           </div>
@@ -1166,7 +1081,9 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
           style={{ textWrap: 'balance' }}
           className="mt-1 max-w-[355px] sm:max-w-[1050px] text-center text-[10.5px] sm:text-[12px] font-normal text-[#94A3B8] leading-snug"
         >
-          {tr("R$ 49,90 único · Acesso imediato via Hotmart · Suporte no Discord/Email")}
+          {tr(lang === 'pt-BR' && !pricing.hasDiscount
+            ? "R$ 97,00 único · Acesso imediato via Hotmart · Suporte no Discord/Email"
+            : "R$ 49,90 único · Acesso imediato via Hotmart · Suporte no Discord/Email")}
         </p>
       </div>
 

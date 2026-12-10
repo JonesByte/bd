@@ -3,6 +3,7 @@ import { getFaqs, isMercadoPagoRoute } from '../constants';
 import { ArrowRight, Plus } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '../i18n/LanguageContext';
+import { useCurrency } from '../i18n/useCurrency';
 
 interface FAQProps {
   isMercadoPago?: boolean;
@@ -10,8 +11,9 @@ interface FAQProps {
 
 export const FAQ: React.FC<FAQProps> = ({ isMercadoPago }) => {
   const { tr, t, lang } = useLanguage();
+  const pricing = useCurrency();
   const activeIsMercadoPago = isMercadoPago ?? isMercadoPagoRoute();
-  const faqs = getFaqs(activeIsMercadoPago);
+  const faqs = getFaqs(activeIsMercadoPago, lang !== 'pt-BR' || pricing.hasDiscount);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (

@@ -271,9 +271,9 @@ export const PLUGIN_NATIVE_THEME = {
   description: 'Tema Nativo do Premiere Pro. Adapta-se exatamente às cores originais da interface do editor.',
   pluginScreenshots: createPluginScreenshots('nativo', 'nativo')
 };
-export const getFaqs = (isMercadoPago = false) => [
+export const getFaqs = (isMercadoPago = false, brazilPromoActive = true) => [
   {
-    question: "Por que custa R$ 49,90 sem mensalidade?",
+    question: brazilPromoActive ? "Por que custa R$ 49,90 sem mensalidade?" : "Por que custa R$ 97,00 sem mensalidade?",
     answer: "Porque o processamento pesado (cortes, conversões, áudio e Upscale) roda direto no seu próprio computador, sem depender de servidores pagos na nuvem pra cada uso. Em vez de cobrar assinatura mensal como a maioria das ferramentas de edição, você paga uma única vez pela licença vitalícia, com updates incluídos e 7 dias de garantia pela Hotmart."
   },
   {
@@ -655,7 +655,7 @@ export const PAYMENT_LINK_ES = "https://pay.hotmart.com/S104243634I?off=hka7j0bt
 export const getPaymentLink = (code = getCurrentOffer().discountCode, lang?: string) => {
   if (lang === 'en') return PAYMENT_LINK_EN;
   if (lang === 'es' || lang === 'pt-PT') return PAYMENT_LINK_ES;
-  return code ? `${PAYMENT_LINK_BASE}?offDiscount=${code}` : PAYMENT_LINK_BASE;
+  return code ? `${PAYMENT_LINK_BASE}?offDiscount=${code}` : `${PAYMENT_LINK_BASE}?`;
 };
 
 export const PAYMENT_LINK = getPaymentLink();

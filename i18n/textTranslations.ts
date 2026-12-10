@@ -681,6 +681,11 @@ export const TEXT_TRANSLATIONS: Record<string, Record<Exclude<Language, 'pt-BR'>
     "es": "CONSEGUIR MI ACCESO DE POR VIDA",
     "pt-PT": "OBTER O MEU ACESSO VITALÍCIO"
   },
+  "Por que custa R$ 97,00 sem mensalidade?": {
+    "en": "Why is it a $44 one-time payment with no monthly fees?",
+    "es": "¿Por qué es un pago único sin mensualidades?",
+    "pt-PT": "Por que tem pagamento único sem mensalidade?"
+  },
   "Por que custa R$ 49,90 sem mensalidade?": {
     "en": "Why is it a $44 one-time payment with no monthly fees?",
     "es": "¿Por qué es un pago único sin mensualidades?",
@@ -1871,15 +1876,15 @@ export const TEXT_TRANSLATIONS: Record<string, Record<Exclude<Language, 'pt-BR'>
     "es": "Termina el 08/09 a las 23:00 (hora de Brasil)",
     "pt-PT": "Termina a 08/09 às 23:00 (hora do Brasil)"
   },
-  "Termina em 13/12/2026 às 00:00 (horário de Brasília)": {
-    "en": "Ends Dec 13, 2026 at 00:00 (Brasília time)",
-    "es": "Termina el 13/12/2026 a las 00:00 (hora de Brasilia)",
-    "pt-PT": "Termina a 13/12/2026 às 00:00 (hora de Brasília)"
+  "Termina em 13/12/2026 · 00:00 (Brasília)": {
+    "en": "Ends Dec 13, 2026 · 00:00 (Brasília)",
+    "es": "Termina el 13/12/2026 · 00:00 (Brasilia)",
+    "pt-PT": "Termina a 13/12/2026 · 00:00 (Brasília)"
   },
-  "Começa em 10/12/2026 às 00:00 (horário de Brasília)": {
-    "en": "Starts Dec 10, 2026 at 00:00 (Brasília time)",
-    "es": "Empieza el 10/12/2026 a las 00:00 (hora de Brasilia)",
-    "pt-PT": "Começa a 10/12/2026 às 00:00 (hora de Brasília)"
+  "Começa em 10/12/2026 · 00:00 (Brasília)": {
+    "en": "Starts Dec 10, 2026 · 00:00 (Brasília)",
+    "es": "Empieza el 10/12/2026 · 00:00 (Brasilia)",
+    "pt-PT": "Começa a 10/12/2026 · 00:00 (Brasília)"
   },
   "Promoção encerrada": {
     "en": "Offer ended",
@@ -2380,6 +2385,7 @@ export const TEXT_TRANSLATIONS: Record<string, Record<Exclude<Language, 'pt-BR'>
 "QUERO O MEU": {"en":"GET MINE NOW","es":"QUIERO EL MÍO","pt-PT":"QUERO O MEU"},
 "COMPRAR AGORA": {"en":"BUY NOW","es":"COMPRAR AHORA","pt-PT":"COMPRAR AGORA"},
 "COMPRAR": {"en":"BUY","es":"COMPRAR","pt-PT":"COMPRAR"},
+"OBTER": {"en":"GET","es":"OBTENER","pt-PT":"OBTER"},
 "VER MAIS": {"en":"SEE MORE","es":"VER MÁS","pt-PT":"VER MAIS"},
 "35+ FERRAMENTAS": {"en":"35+ TOOLS","es":"35+ HERRAMIENTAS","pt-PT":"35+ FERRAMENTAS"},
 "ROLE PARA VER MAIS": {"en":"SCROLL TO SEE MORE","es":"BAJA PARA VER MÁS","pt-PT":"DESLIZA PARA VER MAIS"},
@@ -2433,6 +2439,7 @@ export const TEXT_TRANSLATIONS: Record<string, Record<Exclude<Language, 'pt-BR'>
 "BAIXE": {"en":"DOWNLOAD","es":"DESCARGA","pt-PT":"TRANSFERE"},
 "E EDITE": {"en":"& EDIT","es":"Y EDITA","pt-PT":"E EDITA"},
 "VER DENTRO": {"en":"SEE INSIDE","es":"VER DENTRO","pt-PT":"VER DENTRO"},
+"R$ 97,00 único · Acesso imediato via Hotmart · Suporte no Discord/Email": {"en":"$44 one-time · Instant access via Hotmart · Discord/Email support","es":"Pago único · Acceso inmediato vía Hotmart · Soporte por Discord/Email","pt-PT":"Pagamento único · Acesso imediato via Hotmart · Suporte no Discord/Email"},
 "R$ 49,90 único · Acesso imediato via Hotmart · Suporte no Discord/Email": {"en":"$44 one-time · Instant access via Hotmart · Discord/Email support","es":"Pago único · Acceso inmediato vía Hotmart · Soporte por Discord/Email","pt-PT":"Pagamento único · Acesso imediato via Hotmart · Suporte no Discord/Email"},
 "Baixe vídeos e lives direto pro Premiere e After, com plugin de corte, legendas e áudio.": {"en":"Clip videos and live streams straight into Premiere and After, with editing, captions, and audio.","es":"Descarga videos y directos a Premiere y After, con plugin de corte, subtítulos y audio.","pt-PT":"Transfere vídeos e lives direto para o Premiere e After, com plugin de corte, legendas e áudio."},
 "Upscale 4K e automação rodando local no seu PC. Pagamento único, sem mensalidades.": {"en":"4K Upscaling and automation running locally on your PC. One-time payment, no monthly fees.","es":"Upscaling 4K y automatización en local en tu PC. Pago único, sin mensualidades.","pt-PT":"Upscale 4K e automação local no teu PC. Pagamento único, sem mensalidades."},
