@@ -36,18 +36,18 @@ export const getCountdown = (): CountdownState => {
     return {
       ...toParts(startTime - now),
       phase: 'upcoming',
-      label: 'Começa em 14/11 às 16:29',
-      badge: 'ULTIMA CHANCE POR R$16',
+      label: 'Começa em 10/12/2026 às 00:00 (horário de Brasília)',
+      badge: 'OFERTA BRASIL · 49% OFF',
       expired: false
     };
   }
 
-  if (now <= endTime) {
+  if (now < endTime) {
     return {
       ...toParts(endTime - now),
       phase: 'active',
-      label: 'Acaba em 15/11 às 23:00',
-      badge: 'ULTIMA CHANCE POR R$16',
+      label: 'Termina em 13/12/2026 às 00:00 (horário de Brasília)',
+      badge: 'OFERTA BRASIL · 49% OFF',
       expired: false
     };
   }

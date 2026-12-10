@@ -584,12 +584,12 @@ export const FEEDBACKS: FeedbackItem[] = [
 ];
 
 export const PAYMENT_LINK_BASE = "https://pay.hotmart.com/S104243634I";
-export const DISCOUNT_CODE = "BYTE83,51";
-export const SCHEDULED_PROMO_PRICE = 16.00;
-export const SCHEDULED_PROMO_DISCOUNT_LABEL = "83.51% OFF";
-export const SCHEDULED_PROMO_DISCOUNT_PHRASE = "83,51% de desconto";
-export const PROMOTION_START_ISO = "2026-11-14T16:29:00-03:00";
-export const PROMOTION_END_ISO = "2026-11-15T23:00:00-03:00";
+export const DISCOUNT_CODE = "BYTE48,56";
+export const SCHEDULED_PROMO_PRICE = PRICE_PROMO;
+export const SCHEDULED_PROMO_DISCOUNT_LABEL = "49% OFF";
+export const SCHEDULED_PROMO_DISCOUNT_PHRASE = "49% de desconto";
+export const PROMOTION_START_ISO = "2026-12-10T00:00:00-03:00";
+export const PROMOTION_END_ISO = "2026-12-13T00:00:00-03:00";
 
 export type OfferPhase = 'upcoming' | 'active' | 'ended';
 
@@ -605,7 +605,7 @@ export type OfferState = {
 export const isPromotionActive = (now = Date.now()): boolean => {
   const startTime = new Date(PROMOTION_START_ISO).getTime();
   const endTime = new Date(PROMOTION_END_ISO).getTime();
-  return now >= startTime && now <= endTime;
+  return now >= startTime && now < endTime;
 };
 
 export const getCurrentOffer = (now = Date.now()): OfferState => {
@@ -623,13 +623,13 @@ export const getCurrentOffer = (now = Date.now()): OfferState => {
     };
   }
 
-  if (now <= endTime) {
+  if (now < endTime) {
     return {
       phase: 'active',
-      promoPrice: 16.00,
+      promoPrice: SCHEDULED_PROMO_PRICE,
       discountCode: DISCOUNT_CODE,
-      discountLabel: '83,51% OFF',
-      discountPhrase: '83,51% de desconto',
+      discountLabel: SCHEDULED_PROMO_DISCOUNT_LABEL,
+      discountPhrase: SCHEDULED_PROMO_DISCOUNT_PHRASE,
       isDiscountActive: true
     };
   }
