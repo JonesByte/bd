@@ -5,7 +5,6 @@ import {
 import { motion, useScroll, useTransform, useInView } from 'framer-motion';
 import { THEMES, localizeScreenshotUrl } from '../constants';
 import { useLanguage } from '../i18n/LanguageContext';
-import { useCurrency } from '../i18n/useCurrency';
 
 // O thumbnail fixo abre o vídeo demonstrativo no primeiro clique
 const SHOW_DEMO_VIDEO = true;
@@ -144,7 +143,6 @@ const ALL_HERO_TABS: Array<{ id: string; mode: HeroAppMode; parentSubTab?: strin
 
 export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeIndex }) => {
   const { lang, tr, t } = useLanguage();
-  const pricing = useCurrency();
   const heroScreenshotSize = resolveHeroLangKey(lang) === 'pt'
     ? { width: 1922, height: 1105 }
     : { width: 1920, height: 1080 };
@@ -1081,9 +1079,7 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
           style={{ textWrap: 'balance' }}
           className="mt-1 max-w-[355px] sm:max-w-[1050px] text-center text-[10.5px] sm:text-[12px] font-normal text-[#94A3B8] leading-snug"
         >
-          {tr(lang === 'pt-BR' && !pricing.hasDiscount
-            ? "R$ 97,00 único · Acesso imediato via Hotmart · Suporte no Discord/Email"
-            : "R$ 49,90 único · Acesso imediato via Hotmart · Suporte no Discord/Email")}
+          {tr("Acesso imediato via Hotmart · Suporte no Discord/Email")}
         </p>
       </div>
 

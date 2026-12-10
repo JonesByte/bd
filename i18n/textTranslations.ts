@@ -2386,6 +2386,7 @@ export const TEXT_TRANSLATIONS: Record<string, Record<Exclude<Language, 'pt-BR'>
 "COMPRAR AGORA": {"en":"BUY NOW","es":"COMPRAR AHORA","pt-PT":"COMPRAR AGORA"},
 "COMPRAR": {"en":"BUY","es":"COMPRAR","pt-PT":"COMPRAR"},
 "OBTER": {"en":"GET","es":"OBTENER","pt-PT":"OBTER"},
+"VER NA HOTMART ↗": {"en":"VIEW ON HOTMART ↗","es":"VER EN HOTMART ↗","pt-PT":"VER NA HOTMART ↗"},
 "VER MAIS": {"en":"SEE MORE","es":"VER MÁS","pt-PT":"VER MAIS"},
 "35+ FERRAMENTAS": {"en":"35+ TOOLS","es":"35+ HERRAMIENTAS","pt-PT":"35+ FERRAMENTAS"},
 "ROLE PARA VER MAIS": {"en":"SCROLL TO SEE MORE","es":"BAJA PARA VER MÁS","pt-PT":"DESLIZA PARA VER MAIS"},
@@ -2439,8 +2440,7 @@ export const TEXT_TRANSLATIONS: Record<string, Record<Exclude<Language, 'pt-BR'>
 "BAIXE": {"en":"DOWNLOAD","es":"DESCARGA","pt-PT":"TRANSFERE"},
 "E EDITE": {"en":"& EDIT","es":"Y EDITA","pt-PT":"E EDITA"},
 "VER DENTRO": {"en":"SEE INSIDE","es":"VER DENTRO","pt-PT":"VER DENTRO"},
-"R$ 97,00 único · Acesso imediato via Hotmart · Suporte no Discord/Email": {"en":"$44 one-time · Instant access via Hotmart · Discord/Email support","es":"Pago único · Acceso inmediato vía Hotmart · Soporte por Discord/Email","pt-PT":"Pagamento único · Acesso imediato via Hotmart · Suporte no Discord/Email"},
-"R$ 49,90 único · Acesso imediato via Hotmart · Suporte no Discord/Email": {"en":"$44 one-time · Instant access via Hotmart · Discord/Email support","es":"Pago único · Acceso inmediato vía Hotmart · Soporte por Discord/Email","pt-PT":"Pagamento único · Acesso imediato via Hotmart · Suporte no Discord/Email"},
+"Acesso imediato via Hotmart · Suporte no Discord/Email": {"en":"Instant access via Hotmart · Discord/Email support","es":"Acceso inmediato vía Hotmart · Soporte por Discord/Email","pt-PT":"Acesso imediato via Hotmart · Suporte no Discord/Email"},
 "Baixe vídeos e lives direto pro Premiere e After, com plugin de corte, legendas e áudio.": {"en":"Clip videos and live streams straight into Premiere and After, with editing, captions, and audio.","es":"Descarga videos y directos a Premiere y After, con plugin de corte, subtítulos y audio.","pt-PT":"Transfere vídeos e lives direto para o Premiere e After, com plugin de corte, legendas e áudio."},
 "Upscale 4K e automação rodando local no seu PC. Pagamento único, sem mensalidades.": {"en":"4K Upscaling and automation running locally on your PC. One-time payment, no monthly fees.","es":"Upscaling 4K y automatización en local en tu PC. Pago único, sin mensualidades.","pt-PT":"Upscale 4K e automação local no teu PC. Pagamento único, sem mensalidades."},
 };

@@ -282,7 +282,12 @@ export const Feedbacks: React.FC = () => {
             </span>
           </h2>
 
-          <div className="inline-flex items-center gap-3 pb-1">
+          <a
+            href="https://hotmart.com/pt-br/marketplace/produtos/byte-downloader/S104243634I"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-3 pb-1 cursor-pointer"
+          >
             <div className="flex items-center gap-1">
               {[...Array(5)].map((_, i) => (
                 <Star key={i} className="w-4 h-4 text-[#FFD700] fill-[#FFD700]" />
@@ -290,10 +295,10 @@ export const Feedbacks: React.FC = () => {
             </div>
             <span className="text-white font-tech font-black text-base tracking-wide">5.0</span>
             <span className="w-1 h-1 rounded-full bg-byte-cyan" />
-            <span className="text-byte-cyan text-xs font-tech font-semibold uppercase tracking-[0.18em]">
-              {tr("Nota Máxima")}
+            <span className="text-byte-cyan text-xs font-tech font-semibold uppercase tracking-[0.18em] transition-all duration-200 group-hover:text-white group-hover:underline group-hover:underline-offset-4 group-hover:decoration-byte-cyan/60">
+              {tr("VER NA HOTMART ↗")}
             </span>
-          </div>
+          </a>
         </motion.div>
 
         {/* Grid orgânico de depoimentos com altura estável (setas nunca pulam) e tipografia inteligente */}
