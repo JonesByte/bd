@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Building2, ChevronRight, Info, Mail, Shield, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -16,6 +16,19 @@ export const Navbar: React.FC = () => {
   const [langLabelIdx, setLangLabelIdx] = useState(0);
   const [termsOpen, setTermsOpen] = useState(false);
   const [infoModal, setInfoModal] = useState<InfoModalType>(null);
+  const pendingNavigationRef = useRef<string | null>(null);
+
+  const scrollToTarget = useCallback((target: string) => {
+    if ((window as any).scrollToSection) {
+      (window as any).scrollToSection(target);
+      return;
+    }
+    const el = document.querySelector(target) as HTMLElement | null;
+    if (!el) return;
+    const navH = Math.ceil(document.querySelector('nav')?.getBoundingClientRect().height ?? 76);
+    const top = target === '#hero' ? 0 : el.getBoundingClientRect().top + window.scrollY - navH - 8;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -60,17 +73,21 @@ export const Navbar: React.FC = () => {
     };
   }, [menuOpen, infoModal]);
 
+  useEffect(() => {
+    if (menuOpen || !pendingNavigationRef.current) return;
+    const target = pendingNavigationRef.current;
+    pendingNavigationRef.current = null;
+    const frameId = window.requestAnimationFrame(() => scrollToTarget(target));
+    return () => window.cancelAnimationFrame(frameId);
+  }, [menuOpen, scrollToTarget]);
+
   const navigateTo = (target: string) => {
-    setMenuOpen(false);
-    if ((window as any).scrollToSection) {
-      (window as any).scrollToSection(target);
+    if (!menuOpen) {
+      scrollToTarget(target);
       return;
     }
-    const el = document.querySelector(target) as HTMLElement | null;
-    if (!el) return;
-    const navH = Math.ceil(document.querySelector('nav')?.getBoundingClientRect().height ?? 76);
-    const top = target === '#hero' ? 0 : el.getBoundingClientRect().top + window.scrollY - navH - 8;
-    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    pendingNavigationRef.current = target;
+    setMenuOpen(false);
   };
 
   const navLinks = [
