@@ -3,7 +3,6 @@ import { motion, useScroll } from 'framer-motion';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { Footer } from './components/Footer';
-import { FloatingPromoCountdown } from './components/FloatingPromoCountdown';
 import { Preloader } from './components/Preloader';
 import { SectionDivider } from './components/SectionDivider';
 
@@ -177,7 +176,6 @@ const App: React.FC = () => {
           <Payment isMercadoPago={isMercadoPago} />
           <SectionDivider from="#060b18" to="#050C16" />
           <FAQ isMercadoPago={isMercadoPago} />
-          {!isMercadoPago && <FloatingPromoCountdown />}
         </Suspense>
         
       </main>
