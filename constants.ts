@@ -590,6 +590,7 @@ export const SCHEDULED_PROMO_DISCOUNT_LABEL = "49% OFF";
 export const SCHEDULED_PROMO_DISCOUNT_PHRASE = "49% de desconto";
 export const PROMOTION_START_ISO = "2026-12-10T00:00:00-03:00";
 export const PROMOTION_END_ISO = "2026-12-13T00:00:00-03:00";
+export const PROMOTION_ENABLED = false;
 
 export type OfferPhase = 'upcoming' | 'active' | 'ended';
 
@@ -605,14 +606,14 @@ export type OfferState = {
 export const isPromotionActive = (now = Date.now()): boolean => {
   const startTime = new Date(PROMOTION_START_ISO).getTime();
   const endTime = new Date(PROMOTION_END_ISO).getTime();
-  return now >= startTime && now < endTime;
+  return PROMOTION_ENABLED && now >= startTime && now < endTime;
 };
 
 export const getCurrentOffer = (now = Date.now()): OfferState => {
   const startTime = new Date(PROMOTION_START_ISO).getTime();
   const endTime = new Date(PROMOTION_END_ISO).getTime();
 
-  if (now < startTime) {
+  if (PROMOTION_ENABLED && now < startTime) {
     return {
       phase: 'upcoming',
       promoPrice: PRICE_ORIGINAL.value,
@@ -623,7 +624,7 @@ export const getCurrentOffer = (now = Date.now()): OfferState => {
     };
   }
 
-  if (now < endTime) {
+  if (isPromotionActive(now)) {
     return {
       phase: 'active',
       promoPrice: SCHEDULED_PROMO_PRICE,
