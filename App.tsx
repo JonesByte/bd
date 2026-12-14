@@ -168,7 +168,7 @@ const App: React.FC = () => {
         {/* Suspense envolve os componentes Lazy. Ele mostra o spinner se a net do cara for lenta. */}
         <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-byte-navy"><div className="w-8 h-8 border-2 border-byte-cyan border-t-transparent rounded-full animate-spin"></div></div>}>
           <Features />
-          <SectionDivider from="#050C16" to="#050C16" />
+          <SectionDivider from="#080a1e" to="#050C16" />
           <Showcase currentThemeIndex={currentThemeIndex} setCurrentThemeIndex={setCurrentThemeIndex} />
           <SectionDivider from="#050C16" to="#040914" />
           <Feedbacks />

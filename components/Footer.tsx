@@ -116,7 +116,15 @@ export const Footer: React.FC = () => {
               &copy; {new Date().getFullYear()} Byte Arte Software. {t.footer.rights}
             </div>
             <div className="text-xs text-gray-600 mt-1">
-              CNPJ: 68.731.745/0001-64
+              <a
+                href="https://cnpj.biz/68731745000164"
+                target="_blank"
+                rel="noopener noreferrer"
+                title={tr("Consultar CNPJ oficial")}
+                className="underline decoration-white/15 underline-offset-2 hover:text-byte-cyan hover:decoration-byte-cyan transition-colors"
+              >
+                CNPJ: 68.731.745/0001-64
+              </a>
             </div>
           </div>
           <div className="flex gap-6">

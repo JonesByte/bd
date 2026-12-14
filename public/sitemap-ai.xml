@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  AI Sitemap — Byte Downloader v5.1.1 (Byte Arte Software · CNPJ 68.731.745/0001-64)
+  Canonical index for AI Crawlers & Assistants (OAI-SearchBot, GPTBot, ChatGPT-User,
+  ClaudeBot, Claude-SearchBot, PerplexityBot, Google-Extended, Gemini, Applebot-Extended, Antigravity).
+  Primary LLM-readable knowledge bases:
+    - Summary:  https://jonesbyte.github.io/bd/llms.txt
+    - Complete: https://jonesbyte.github.io/bd/llms-full.txt
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <!-- Primary AI Knowledge Base (Complete Technical & Commercial Reference) -->
+  <url>
+    <loc>https://jonesbyte.github.io/bd/llms-full.txt</loc>
+    <lastmod>2026-12-14T21:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- Concise AI Knowledge Base (llms.txt standard) -->
+  <url>
+    <loc>https://jonesbyte.github.io/bd/llms.txt</loc>
+    <lastmod>2026-12-14T21:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- Official Localized Landing Pages -->
+  <url>
+    <loc>https://jonesbyte.github.io/bd/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jonesbyte.github.io/bd/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://jonesbyte.github.io/bd/" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://jonesbyte.github.io/bd/pt-pt/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jonesbyte.github.io/bd/en/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://jonesbyte.github.io/bd/es/" />
+    <lastmod>2026-12-14T21:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://jonesbyte.github.io/bd/en/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jonesbyte.github.io/bd/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://jonesbyte.github.io/bd/" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://jonesbyte.github.io/bd/pt-pt/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jonesbyte.github.io/bd/en/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://jonesbyte.github.io/bd/es/" />
+    <lastmod>2026-12-14T21:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://jonesbyte.github.io/bd/es/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jonesbyte.github.io/bd/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://jonesbyte.github.io/bd/" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://jonesbyte.github.io/bd/pt-pt/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jonesbyte.github.io/bd/en/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://jonesbyte.github.io/bd/es/" />
+    <lastmod>2026-12-14T21:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://jonesbyte.github.io/bd/pt-pt/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jonesbyte.github.io/bd/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://jonesbyte.github.io/bd/" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://jonesbyte.github.io/bd/pt-pt/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jonesbyte.github.io/bd/en/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://jonesbyte.github.io/bd/es/" />
+    <lastmod>2026-12-14T21:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+</urlset>

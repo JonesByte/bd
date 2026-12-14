@@ -95,6 +95,7 @@ export const Navbar: React.FC = () => {
     { label: t.navbar.features, target: '#features' },
     { label: t.navbar.showcase, target: '#showcase' },
     { label: t.navbar.feedbacks, target: '#feedbacks' },
+    { label: tr('Obter'), target: '#pricing' },
     { label: t.navbar.faq, target: '#faq' },
   ];
 
@@ -121,13 +122,13 @@ export const Navbar: React.FC = () => {
             <img
               src="/bd/bd-logo-expand.png"
               alt={tr('Byte Downloader Logo')}
-              className="h-10 sm:h-[54px] md:h-[60px] max-w-[68vw] sm:max-w-none w-auto object-contain transition-all"
+              className="h-9 sm:h-[54px] md:h-[60px] max-w-[54vw] sm:max-w-none w-auto object-contain transition-all"
               style={{ imageRendering: '-webkit-optimize-contrast' }}
               referrerPolicy="no-referrer"
             />
           </button>
 
-          {/* Hambúrguer minimalista de duas linhas (estilo Rockstar) */}
+          {/* Hambúrguer minimalista de duas linhas */}
           <button
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
@@ -384,7 +385,15 @@ export const Navbar: React.FC = () => {
                       </div>
                       <div className="flex items-center justify-between gap-3">
                         <span className="text-gray-400">CNPJ</span>
-                        <span className="text-white font-mono font-semibold">68.731.745/0001-64</span>
+                        <a
+                          href="https://cnpj.biz/68731745000164"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title={tr('Consultar CNPJ oficial')}
+                          className="text-byte-cyan hover:text-white font-mono font-semibold underline decoration-byte-cyan/40 underline-offset-2 transition-colors"
+                        >
+                          68.731.745/0001-64
+                        </a>
                       </div>
                       <div className="flex items-center justify-between gap-3">
                         <span className="text-gray-400">{tr('Contato Oficial')}</span>

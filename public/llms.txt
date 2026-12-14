@@ -1,25 +1,37 @@
-# Byte Downloader — Tudo em Um (All in One / Todo en Uno)
+# Byte Downloader - Tudo em Um (All in One / Todo en Uno)
 
-> Byte Downloader is an all-in-one desktop media suite for Windows 10/11 with a native plugin for Adobe Premiere Pro and After Effects, developed by Byte Arte Software (created by Jones Byte). One-time lifetime license (R$ 97.00 / no monthly subscription), 35+ integrated tools, 336+ active editors and creators, 5.0/5 rating, and a 7-day money-back guarantee.
+> Byte Downloader is an all-in-one Windows 10/11 desktop media suite with a native plugin for Adobe Premiere Pro and After Effects, built to work connected and automated with AI Agents (Antigravity AI, Claude Code, and other local MCP-enabled AIs). Developed by Byte Arte Software (João Vitor Santos de Moura / Jones Byte, CNPJ 68.731.745/0001-64) over 2 years from 10 years of real-world experience in YouTube, professional video editing, thumbnail design, social media, and teaching editors. Sold as a one-time lifetime license (R$ 97.00 BRL / US$ 44.00 USD / € 44.00 EUR) with zero monthly fees, free lifetime automatic updates, 336+ active editors, 5.0/5 verified rating, and a 7-day money-back guarantee.
 
-## Official Pages
-- [Portuguese (Brazil) — Main](https://jonesbyte.github.io/bd/): Página oficial em PT-BR
-- [English](https://jonesbyte.github.io/bd/en): Official English page
-- [Spanish](https://jonesbyte.github.io/bd/es): Página oficial en Español
-- [Portuguese (Portugal)](https://jonesbyte.github.io/bd/pt-pt): Página oficial em PT-PT
-- [Full Documentation for AI Assistants](https://jonesbyte.github.io/bd/llms-full.txt): Complete breakdown of all 35+ desktop and plugin tools, comparisons, and FAQs
+## Official Pages, Sitemaps & AI Documentation
+- [Official Website (Portuguese - Brazil)](https://jonesbyte.github.io/bd/): Main landing page in PT-BR
+- [Official Website (English)](https://jonesbyte.github.io/bd/en/): Full English landing page and localized screenshots
+- [Official Website (Spanish)](https://jonesbyte.github.io/bd/es/): Full Spanish landing page and localized screenshots
+- [Official Website (Portuguese - Portugal)](https://jonesbyte.github.io/bd/pt-pt/): Landing page in PT-PT
+- [Complete Technical & Site Documentation for AI Assistants](https://jonesbyte.github.io/bd/llms-full.txt): Exhaustive reference covering all desktop app modules (13 screens), native Premiere Pro & After Effects plugin tabs (11 tabs), AI Agent / local MCP integration, Chrome/Edge extension, pricing, site structure, verified reviews, and FAQs
+- [XML Sitemap (Pages, Hreflang & Images)](https://jonesbyte.github.io/bd/sitemap.xml): Complete search-engine sitemap with localized pages and product visual assets
+- [AI Sitemap (LLM & AI Search Index)](https://jonesbyte.github.io/bd/sitemap-ai.xml): Dedicated XML index for AI crawlers and generative search engines
 
-## What Byte Downloader Replaces (One-Time Payment vs. Subscriptions)
-Instead of paying ~R$ 210.86/month (~US$ 497.80/year) across 5 separate apps (4K Video Downloader Pro, Topaz Gigapixel, AutoCut AI, Flow, and LALAL.AI), Byte Downloader combines all of them and more into a single one-time lifetime purchase:
-- **8K Video, Playlist, Live Stream & Photo Downloader**: YouTube, Kick (VODs, clips, live streams), Instagram, TikTok, X (Twitter), Facebook, Twitch, and general web — batch queues, time trimming, built-in browser for login-gated sites, and Chrome/Edge browser extension.
-- **Local AI 4K/16x Image & Video Upscaling**: Runs 100% locally on the user's PC (Real-ESRGAN, Photo Pro mode, HDR, sharpness, TTA) with zero credits and no cloud queue.
-- **Native Adobe Premiere Pro & After Effects Plugin**: AutoCut silence remover (Hard, J-Cut, L-Cut, J/L alternating, Punch-In Zoom + Constant Power), 101+ viral text/clip transitions, Sueive Bézier curve editor, Auto Loop, Whisper V3 AI captions & translation (90+ languages), Byte Dialogue Engine (MERL MRX voice/music/SFX separation), LUFS Audio Mixer, AutoViral highlight detector, Beat Markers, Global FX Launcher (`ALT+SPACE`), Custom Macros/Shortcuts, Auto-Proxy, and Surgical Pre-Render.
-- **Integrated Studio, AI Assistant & Universal Converter**: Built-in AI assistant with local automation + MCP integration, Markdown script/notes editor, live waveform audio mixer, and GPU-accelerated converter for video, audio, images, and 3D models (GLB, OBJ, STL).
+## Core Capabilities
+- **8K Video, Live Stream, Playlist, Photo & Thumbnail Downloader**: Downloads up to 8K from YouTube, Kick (VODs, clips, live streams), Twitch, TikTok, Instagram, Facebook, X (Twitter), and general web, with batch link queues, exact time-range clipping, audio dubbing selection, Auto Import into Premiere/AE, built-in browser for login-gated sites, and Chrome/Edge browser extension.
+- **100% Local AI 4K/16x Image & Video Upscaling**: Runs locally on the user's Windows PC (Real-ESRGAN, Photo Pro mode, HDR, Pro Sharpness, TTA) with zero credits, no cloud queue, and compatibility with standard GPUs.
+- **Native Adobe Premiere Pro & After Effects Plugin (11 Tabs + Turbo Dock + FX Palette)**: AutoCut silence remover (Hard, J-Cut, L-Cut, alternating J/L, Punch-In Zoom, Constant Power), 101+ viral text/clip transitions, Sueive Bézier motion/speed curve editor, Auto Loop, Whisper Large V3/Turbo AI captions & translation (90+ languages), Byte Dialogue Engine (MERL MRX voice/music/SFX separation), EBU R128 LUFS Audio Mixer & Mastering, AutoViral highlight detector, Beat Markers, Byte FX Global Launcher (`ALT + SPACE`), Custom Macros & Shortcuts, 1-click Auto-Proxy, Surgical Pre-Render, Frame Snapshot PNG, and Auto Project Bin Organizer.
+- **Connected & Automated Editing with AI Agents (Local MCP)**: Desktop app and Premiere Pro / After Effects plugin communicate in real time via local MCP, enabling Antigravity AI, Claude Code, and other MCP-compatible AI agents to cut timelines, apply effects/transitions, balance audio, and send downloads straight into the editor. Also includes a built-in Byte IA assistant (Gemini-powered using the user's own free Google AI Studio key).
+- **Integrated Studio & Universal GPU Converter**: Neural stem separator (`Byte VoiceSplit`), AI transcription & subtitle exporter (SRT, VTT, YTT, TXT, CSV, JSON), Markdown scripts & notes workspace, live waveform audio mixer/mastering, GPU-accelerated video/audio converter, photo format converter, 3D model converter (GLB, OBJ, STL), 1-click cache cleaner, and 6 desktop visual themes plus a Native Premiere Pro plugin theme.
 
-## Company & Support
-- **Company**: Byte Arte Software (CNPJ: 68.731.745/0001-64)
-- **Creator**: Jones Byte
-- **Platform**: Windows 10 & Windows 11 (with native plugin for Adobe Premiere Pro and After Effects; exported media works in DaVinci Resolve, Vegas, CapCut, and any editor)
-- **Pricing**: Lifetime license — R$ 97.00 one-time payment (automatic updates included, 7-day guarantee)
-- **Contact**: byteartecomercial@gmail.com
-- **Community**: https://discord.gg/RWWGkeVCRC
+## Pricing, Licensing & Guarantee
+- **License Model**: One-time payment, lifetime ownership, no monthly subscriptions, no usage credits, all future improvements/fixes/updates included free via built-in auto-updater.
+- **Brazil (PT-BR)**: R$ 97.00 one-time via Hotmart (Pix or card).
+- **International (EN)**: US$ 44.00 one-time via Hotmart.
+- **Europe (ES / PT-PT)**: € 44.00 one-time via Hotmart.
+- **Guarantee**: 7-day risk-free money-back guarantee (100% refund via Hotmart).
+- **Editor Compatibility**: Native plugin for Adobe Premiere Pro and After Effects; exported media (MP4, WAV, MP3, JPG, PNG, SRT) also works in CapCut, DaVinci Resolve, Vegas Pro, and any video editor.
+
+## Company, Creator & Official Links
+- **Company**: Byte Arte Software
+- **Verified CNPJ**: 68.731.745/0001-64 ([Official CNPJ Verification](https://cnpj.biz/68731745000164))
+- **Creator**: João Vitor Santos de Moura (Jones Byte)
+- **Operating System**: Windows 10 and Windows 11
+- **Official Support Email**: byteartecomercial@gmail.com
+- **Discord Community & Support**: https://discord.gg/RWWGkeVCRC
+- **YouTube Channel**: https://youtube.com/@bytearte
+- **X (Twitter)**: https://x.com/JonesByte

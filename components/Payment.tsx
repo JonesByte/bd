@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { MERCADO_PAGO_PAYMENT_LINK, isMercadoPagoRoute, getPaymentLink } from '../constants';
-import { CheckCircle, Lock, Zap, ShieldCheck, ArrowRight, X, AlertCircle, ExternalLink, HelpCircle } from 'lucide-react';
+import { CheckCircle, Lock, Zap, ShieldCheck, ArrowRight, X, AlertCircle, ExternalLink, HelpCircle, MessageCircle } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '../i18n/LanguageContext';
 import { useCurrency } from '../i18n/useCurrency';
@@ -51,29 +51,6 @@ export const Payment: React.FC<PaymentProps> = ({ isMercadoPago }) => {
     }
   }, [showModal]);
 
-  const benefits = [
-    {
-      bold: tr("Downloads ilimitados em até 8K"),
-      text: tr(" — vídeos, lives, fotos e recortes")
-    },
-    {
-      bold: tr("Upscaling 4K por IA no seu PC"),
-      text: tr(" — sem créditos extras nem limites")
-    },
-    {
-      bold: tr("Plugin para Premiere e After Effects"),
-      text: tr(" — corte automático, transições e legendas")
-    },
-    {
-      bold: tr("IA, roteiros, áudio e conversor"),
-      text: tr(" — com atualizações vitalícias inclusas")
-    },
-    {
-      bold: tr("Acesso imediato"),
-      text: tr(" assim que o pagamento for confirmado")
-    }
-  ];
-
   return (
     <section id="pricing" className="snap-section py-10 md:py-14 flex flex-col justify-center bg-[#060b18] relative overflow-hidden">
       {/* Imagem de fundo sutil com fade orgânico nas bordas */}
@@ -87,7 +64,7 @@ export const Payment: React.FC<PaymentProps> = ({ isMercadoPago }) => {
         aria-hidden="true"
       />
 
-      <div className="w-full max-w-3xl mx-auto px-4 sm:px-6 relative z-10 text-center">
+      <div className="w-full max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-10 relative z-10 text-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -95,149 +72,251 @@ export const Payment: React.FC<PaymentProps> = ({ isMercadoPago }) => {
           transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
           className="flex flex-col items-center"
         >
-          {/* 1. Título único e direto — cada frase na sua linha */}
+          {/* 1. Headline anti-procrastinação + subheadline de alto contraste */}
           <h2
-            className="font-tech font-black text-white uppercase tracking-tight leading-[1.06] max-w-4xl"
+            className="font-tech font-black text-white uppercase tracking-tight leading-[1.06] max-w-4xl mb-3"
             style={{
-              fontSize: 'clamp(1.6rem, min(3.8vw, 4.5svh), 2.95rem)',
-              marginBottom: 'clamp(1.25rem, 3svh, 2.25rem)',
+              fontSize: 'clamp(1.65rem, min(3.8vw, 4.6svh), 2.95rem)',
             }}
           >
-            <span className="block">{tr("PAGUE UMA VEZ.")}</span>
+            <span className="block">{tr("PARE DE PERDER TEMPO.")}</span>
             <span className="block text-transparent bg-clip-text bg-gradient-to-r from-byte-cyan to-[#8b5cf6]">
-              {tr("USE SEM MENSALIDADE.")}
+              {tr("EDITE EM OUTRO NÍVEL.")}
             </span>
           </h2>
-
-          {/* 2. Card central focado apenas no essencial: Desconto -> Preço -> Botão -> Confiança */}
-          <div
-            className="w-full max-w-xl rounded-3xl border border-white/15 bg-[#050a16]/95 md:bg-[#050a16]/90 backdrop-blur-md perf-no-mobile-blur px-6 sm:px-11 flex flex-col items-center"
+          <p
             style={{
-              paddingTop: 'clamp(1.75rem, 4svh, 2.75rem)',
-              paddingBottom: 'clamp(1.5rem, 3.5svh, 2.5rem)',
+              textWrap: 'balance',
+              marginBottom: 'clamp(1.5rem, 3.5svh, 2.4rem)',
             }}
+            className="text-xs sm:text-sm md:text-[15.5px] text-white/80 max-w-2xl leading-relaxed"
           >
-            <span className="text-xs font-tech font-semibold uppercase tracking-[0.24em] text-byte-cyan mb-3">
-              {activeIsMercadoPago
-                ? `Mercado Pago · ${pricing.saveText}`
-                : isBrazilOffer
-                  ? 'LICENÇA VITALÍCIA'
-                  : pricing.saveText}
-            </span>
+            {tr("Enquanto você perde horas baixando, cortando e pagando assinaturas, 336+ editores já entregam mais rápido com tudo pronto no PC.")}
+          </p>
 
-            {isBrazilOffer && pricing.hasDiscount && (
-              <div className="mb-2 max-w-full rounded-full border border-byte-cyan/35 bg-byte-cyan/[0.08] px-3 py-1 text-[10px] sm:text-xs font-sans font-semibold tracking-[0.06em] text-byte-cyan leading-tight">
-                OFERTA BRASIL · 49% OFF
+          {/* 2. Bloco único unificado: 1 coluna no celular (< 768px) e 2 colunas adaptáveis a partir de md: (768px+) */}
+          <div className="relative w-full max-w-[540px] md:max-w-none mx-auto rounded-2xl sm:rounded-3xl border border-white/15 bg-[#050a16]/95 backdrop-blur-md perf-no-mobile-blur overflow-hidden">
+            <div aria-hidden="true" className="h-[2px] w-full bg-gradient-to-r from-transparent via-byte-cyan/60 to-transparent" />
+            <div className="grid grid-cols-1 md:grid-cols-12 items-stretch">
+              {/* Coluna Esquerda (1ª no mobile e no desktop): O que está incluso com escaneabilidade em negrito */}
+              <div className="md:col-span-6 order-1 p-6 md:p-7 lg:p-10 pb-7 md:pb-7 lg:pb-10 text-left flex flex-col justify-between">
+                <div>
+                  <span className="text-[11px] font-tech font-semibold uppercase tracking-[0.22em] text-byte-cyan mb-4 block">
+                    {tr("O que está incluso")}
+                  </span>
+                  <ul className="space-y-3.5">
+                    {[
+                      {
+                        lead: tr("App Windows 10/11 + Plugin Premiere Pro e After Effects"),
+                        rest: tr(" (arquivos compatíveis com CapCut, DaVinci e Vegas)"),
+                      },
+                      {
+                        lead: tr("Downloads em até 8K"),
+                        rest: tr(", cortes de live e fila em lote"),
+                      },
+                      {
+                        lead: tr("AutoCut, 101+ transições de texto"),
+                        rest: tr(", legendas com IA e separação de voz/música"),
+                      },
+                      {
+                        lead: tr("Upscale 4K local no seu PC"),
+                        rest: tr(", sem limites e sem créditos extras"),
+                      },
+                      {
+                        lead: tr("Automação com IA via MCP"),
+                        rest: tr(" (Antigravity, Claude Code e outras IAs)"),
+                      },
+                      {
+                        lead: tr("Licença vitalícia"),
+                        rest: tr(" com todas as melhorias, correções e updates futuros grátis"),
+                      },
+                    ].map((item, idx) => (
+                      <li key={idx} className="flex items-start gap-3 text-[13.5px] sm:text-sm leading-relaxed">
+                        <CheckCircle size={15} className="text-byte-cyan shrink-0 mt-1" />
+                        <span className="text-white/75">
+                          <strong className="font-semibold text-white">{item.lead}</strong>
+                          {item.rest}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mt-6">
+                  <a
+                    href="#features"
+                    className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-semibold text-byte-cyan hover:text-white transition-colors"
+                  >
+                    <span>{tr("+ Ver lista completa de todas as ferramentas")}</span>
+                  </a>
+                </div>
               </div>
-            )}
 
-            {pricing.hasDiscount && (
-              <div
-                className={`text-gray-500 text-base sm:text-lg font-bold tracking-tight mb-1 ${isBrazilOffer ? '' : 'line-through decoration-gray-500/80 decoration-2'}`}
-                style={{ fontFamily: "'Montserrat', sans-serif" }}
-              >
-                {isBrazilOffer ? <>De <span className="line-through decoration-gray-500/80 decoration-2">R$ 97,00</span> por</> : pricing.original}
-              </div>
-            )}
+              {/* Coluna Direita (2ª no mobile, centralizada verticalmente a partir de md:): Oferta, Preço e CTA WCAG AA */}
+              <div className="md:col-span-6 order-2 p-6 md:px-5 lg:px-6 md:py-7 lg:py-10 pb-8 md:pb-7 lg:pb-10 border-t md:border-t-0 md:border-l border-white/10 bg-white/[0.015] flex flex-col items-center justify-center text-center">
+                {/* Prova social verificável */}
+                <div className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 mb-3 text-xs font-medium text-white/85">
+                  <span className="text-[#FFD700] tracking-[0.08em]" aria-hidden="true">★★★★★</span>
+                  <span>{tr("5,0 na Hotmart · 336+ editores ativos")}</span>
+                </div>
 
-            {/* Preço como foco visual #1 */}
-            <div
-              className="font-black text-white tracking-tight leading-none flex items-baseline justify-center mb-2"
-              style={{
-                fontFamily: "'Montserrat', sans-serif",
-                fontWeight: 900,
-                fontSize: 'clamp(3.25rem, min(11vw, 9.5svh), 5.5rem)',
-              }}
-            >
-              {isBrazilOffer ? (
-                <>
-                  <span className="text-2xl sm:text-3xl font-black text-byte-cyan mr-1.5">R$</span>
-                  <span>{pricing.promoInt}</span>
-                  <span className="-ml-1 text-2xl sm:text-3xl font-black text-byte-cyan">{pricing.promoDec}</span>
-                </>
-              ) : (
-                <>
-                  <span className="text-2xl sm:text-3xl font-black text-byte-cyan mr-1.5">{pricing.symbol}</span>
-                  <span>{pricing.promoInt}</span>
-                  <span className="text-2xl sm:text-3xl font-black text-byte-cyan">{pricing.promoDec}</span>
-                </>
-              )}
-            </div>
-
-            {pricing.isConverted && (
-              <p className="text-[11px] text-gray-400 max-w-xs mb-2 leading-snug" aria-live="polite">
-                {pricing.conversionNotice}
-              </p>
-            )}
-
-            {/* 1 linha de valor + comparativo */}
-            <p className="text-gray-200 text-[13px] sm:text-[15px] font-medium mb-6 leading-relaxed">
-              {t.pricing.oneTimePay}
-            </p>
-
-            {/* Botão CTA como foco visual #2 */}
-            <a
-              href={paymentLink}
-              target={activeIsMercadoPago ? undefined : "_blank"}
-              rel="noopener noreferrer"
-              onClick={handlePurchaseClick}
-              className="group relative w-full px-4 sm:px-8 py-4 sm:py-[18px] rounded-full overflow-hidden font-black text-xs sm:text-sm md:text-base text-white bg-[#FF0070] hover:bg-[#e60064] transition-all duration-300 transform hover:-translate-y-0.5 flex items-center justify-center gap-2 sm:gap-2.5 mb-5 cursor-pointer"
-              style={{ fontFamily: "'Montserrat', sans-serif" }}
-            >
-              <div className="absolute inset-0 overflow-hidden pointer-events-none rounded-full">
-                <div className="absolute top-0 bottom-0 w-24 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-btn-reflex pointer-events-none" />
-                <div className="btn-hover-sweep" />
-              </div>
-              <span className="relative z-10 tracking-wide font-black text-center leading-tight sm:whitespace-nowrap">
-                {activeIsMercadoPago ? tr("COMPRAR COM MERCADO PAGO") : t.pricing.ctaButton}
-              </span>
-              <ArrowRight className="relative z-10 text-white animate-arrow-slide shrink-0" size={18} />
-            </a>
-
-            {/* 2 linhas limpas e centralizadas: segurança + garantia (sem quebra feia nem ponto solto) */}
-            <div className="flex flex-col items-center justify-center gap-1.5 text-[clamp(6px,2vw,13px)] text-gray-200 font-medium text-center">
-              <span className="inline-flex items-center justify-center gap-1.5 leading-snug whitespace-nowrap">
-                <Lock size={13} className="text-byte-cyan shrink-0" />
-                <span className="whitespace-nowrap">
+                <span className="text-xs font-tech font-semibold uppercase tracking-[0.24em] text-byte-cyan mb-2.5">
                   {activeIsMercadoPago
-                    ? tr("Mercado Pago · Acesso imediato")
-                    : t.pricing.secureNotice}
+                    ? `Mercado Pago · ${pricing.saveText}`
+                    : isBrazilOffer
+                      ? 'LICENÇA VITALÍCIA'
+                      : pricing.saveText}
                 </span>
-              </span>
-              <span className="inline-flex items-center justify-center gap-1.5 text-white leading-snug whitespace-nowrap">
-                <ShieldCheck size={14} className="text-byte-cyan shrink-0" />
-                <span className="whitespace-nowrap">{tr("7 dias de garantia · Atualizações incluídas · Suporte no Discord/Email")}</span>
-              </span>
+
+                {isBrazilOffer && pricing.hasDiscount && (
+                  <div className="mb-2 max-w-full rounded-full border border-byte-cyan/35 bg-byte-cyan/[0.08] px-3 py-1 text-[10px] sm:text-xs font-sans font-semibold tracking-[0.06em] text-byte-cyan leading-tight">
+                    OFERTA BRASIL · 49% OFF
+                  </div>
+                )}
+
+                {pricing.hasDiscount && (
+                  <div
+                    className={`text-white/45 text-base sm:text-lg font-bold tracking-tight mb-1 ${isBrazilOffer ? '' : 'line-through decoration-white/40 decoration-2'}`}
+                    style={{ fontFamily: "'Montserrat', sans-serif" }}
+                  >
+                    {isBrazilOffer ? <>De <span className="line-through decoration-white/40 decoration-2">R$ 97,00</span> por</> : pricing.original}
+                  </div>
+                )}
+
+                {/* Preço unificado em branco sólido com símbolo e centavos mais discretos (opacity 0.65) */}
+                <div
+                  className="font-black text-white tracking-tight leading-none flex items-baseline justify-center mb-2.5"
+                  style={{
+                    fontFamily: "'Montserrat', sans-serif",
+                    fontWeight: 900,
+                    fontSize: 'clamp(3.35rem, min(11vw, 9.5svh), 5.3rem)',
+                  }}
+                >
+                  {isBrazilOffer ? (
+                    <>
+                      <span className="text-xl sm:text-2xl font-bold text-white/65 mr-1.5">R$</span>
+                      <span>{pricing.promoInt}</span>
+                      <span className="-ml-0.5 text-xl sm:text-2xl font-bold text-white/65">{pricing.promoDec}</span>
+                    </>
+                  ) : (
+                    <>
+                      <span className="text-xl sm:text-2xl font-bold text-white/65 mr-1.5">{pricing.symbol}</span>
+                      <span>{pricing.promoInt}</span>
+                      <span className="text-xl sm:text-2xl font-bold text-white/65">{pricing.promoDec}</span>
+                    </>
+                  )}
+                </div>
+
+                {pricing.isConverted && (
+                  <p className="text-[11px] text-white/55 max-w-xs mb-2 leading-snug" aria-live="polite">
+                    {pricing.conversionNotice}
+                  </p>
+                )}
+
+                {/* Linha de pagamento + ancoragem de valor */}
+                <p className="text-white/95 text-[13.5px] sm:text-[15px] font-medium leading-relaxed">
+                  {t.pricing.oneTimePay}
+                </p>
+                <p className="text-xs sm:text-[13px] text-white/60 font-medium mt-1 mb-6 leading-snug">
+                  {tr("Menos que 2 meses de plugins por assinatura")}
+                </p>
+
+                {/* Botão principal CTA: WCAG AA (>= 4.5:1), sans-serif Sentence case, 12px radius, 54px altura */}
+                <a
+                  href={paymentLink}
+                  target={activeIsMercadoPago ? undefined : "_blank"}
+                  rel="noopener noreferrer"
+                  onClick={handlePurchaseClick}
+                  className="group w-full max-w-md h-[54px] px-5 sm:px-7 rounded-[12px] font-sans font-bold tracking-normal text-[15px] sm:text-base text-white bg-[#c40858] hover:bg-[#db0b63] active:bg-[#a9064b] shadow-sm transition-colors duration-200 flex items-center justify-center gap-2 mb-5 cursor-pointer"
+                >
+                  <span>
+                    {activeIsMercadoPago ? tr("Comprar com Mercado Pago") : tr("Garantir licença vitalícia")}
+                  </span>
+                  <ArrowRight className="text-white transition-transform duration-200 group-hover:translate-x-0.5 shrink-0" size={18} />
+                </a>
+
+                {/* Selos de confiança SaaS (sem separadores "·" soltos) + selo discreto de garantia */}
+                <div className="w-full flex flex-col items-center text-center">
+                  <div className="flex flex-wrap items-center justify-center gap-x-[14px] gap-y-[6px] text-xs text-white/[0.72] font-medium leading-snug">
+                    <span className="inline-flex items-center gap-[5px] whitespace-nowrap">
+                      <Lock size={13} className="text-byte-cyan shrink-0" />
+                      <span>
+                        {activeIsMercadoPago
+                          ? tr("Pagamento Mercado Pago")
+                          : tr("Compra segura Hotmart")}
+                      </span>
+                    </span>
+                    <span className="inline-flex items-center gap-[5px] whitespace-nowrap">
+                      <Zap size={13} className="text-byte-cyan shrink-0" />
+                      <span>{tr("Acesso imediato")}</span>
+                    </span>
+                    <span className="inline-flex items-center gap-[5px] whitespace-nowrap">
+                      <MessageCircle size={13} className="text-byte-cyan shrink-0" />
+                      <span>{tr("Suporte Discord/Email")}</span>
+                    </span>
+                  </div>
+
+                  <div className="mt-[10px] inline-flex items-center justify-center gap-[6px] px-[12px] py-[6px] rounded-[8px] bg-white/[0.03] border border-white/[0.08] text-xs text-white/80 font-medium leading-snug">
+                    <ShieldCheck size={14} className="text-byte-cyan shrink-0" />
+                    <span>{tr("7 dias de garantia — reembolso 100% sem burocracia")}</span>
+                  </div>
+                </div>
+
+                {activeIsMercadoPago && (
+                  <p className="text-xs text-white/75 max-w-sm leading-snug mt-3">
+                    {tr('*Após o pagamento, envie o comprovante na DM do X "Jones Byte" junto com seu e-mail para ter acesso imediato via Google Drive.')}
+                  </p>
+                )}
+              </div>
             </div>
 
-            {activeIsMercadoPago && (
-              <p className="text-xs text-gray-300 max-w-sm leading-snug mt-2">
-                {tr('*Após o pagamento, envie o comprovante na DM do X "Jones Byte" junto com seu e-mail para ter acesso imediato via Google Drive.')}
-              </p>
-            )}
-          </div>
-
-          {/* 3. Rodapé discreto com os 4 pilares resumidos em 1 linha */}
-          <div className="mt-6 grid w-full grid-cols-1 sm:grid-cols-2 items-center justify-items-center gap-x-8 gap-y-2.5 text-sm text-gray-200 font-medium text-center">
-            <span className="inline-flex items-center justify-center gap-2 whitespace-nowrap">
-              <CheckCircle size={15} className="text-byte-cyan shrink-0" />
-              {tr("Downloads ilimitados em até 8K")}
-            </span>
-            <span className="inline-flex items-center justify-center gap-2 whitespace-nowrap">
-              <CheckCircle size={15} className="text-byte-cyan shrink-0" />
-              {tr("Upscaling 4K por IA no seu PC")}
-            </span>
-            <span className="inline-flex items-center justify-center gap-2 whitespace-nowrap">
-              <CheckCircle size={15} className="text-byte-cyan shrink-0" />
-              {tr("Plugin para Premiere e After Effects")}
-            </span>
-            <a
-              href="#features"
-              className="inline-flex items-center justify-center gap-1.5 font-bold text-byte-cyan hover:text-white transition-colors group whitespace-nowrap"
+            {/* 3. Faixa inferior do autor e dados legais (sans-serif, bio objetiva em 2 linhas, bloco jurídico discreto e alinhado ao topo) */}
+            <div
+              id="creator"
+              className="w-full px-6 md:px-7 lg:px-10 py-6 border-t border-white/10 bg-[#040813]/85 text-left"
             >
-              <span>{tr("Ver lista completa de recursos")}</span>
-              <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
-            </a>
+              <div className="flex flex-col md:flex-row md:items-start justify-between gap-5">
+                <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 max-w-2xl">
+                  <div className="w-16 h-16 rounded-full overflow-hidden shrink-0 ring-2 ring-byte-cyan/35 bg-[#040914]">
+                    <img
+                      src="/bd/creator-avatar.webp"
+                      alt="João Vitor (Jones Byte)"
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover object-center block"
+                    />
+                  </div>
+                  <div className="min-w-0 text-center sm:text-left">
+                    <h3 className="font-sans font-bold text-sm sm:text-[15px] text-white mb-1 leading-snug">
+                      {tr("Feito por quem edita todos os dias")}
+                    </h3>
+                    <p className="text-xs sm:text-[13px] text-white/75 leading-relaxed">
+                      {tr("Sou João Vitor (Jones Byte). 10 anos de YouTube e edição profissional condensados em 2 anos de desenvolvimento para eliminar sites cheios de anúncio e assinaturas caras.")}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex flex-col items-center md:items-end justify-start gap-1 pt-4 md:pt-0 border-t md:border-t-0 border-white/[0.08] text-[11.5px] font-medium text-white/65 leading-snug shrink-0">
+                  <span className="text-white/75 font-semibold whitespace-nowrap">Byte Arte Software</span>
+                  <a
+                    href="https://cnpj.biz/68731745000164"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={tr("Consultar CNPJ oficial")}
+                    className="inline-flex items-center gap-1 whitespace-nowrap underline decoration-white/25 underline-offset-2 hover:text-byte-cyan hover:decoration-byte-cyan transition-colors"
+                  >
+                    <span>CNPJ 68.731.745/0001-64</span>
+                    <ExternalLink size={11} className="shrink-0 opacity-75" />
+                  </a>
+                  <a
+                    href="mailto:byteartecomercial@gmail.com"
+                    className="whitespace-nowrap hover:text-byte-cyan transition-colors"
+                  >
+                    byteartecomercial@gmail.com
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
         </motion.div>
       </div>

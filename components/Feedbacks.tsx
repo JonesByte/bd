@@ -286,16 +286,16 @@ export const Feedbacks: React.FC = () => {
             href="https://hotmart.com/pt-br/marketplace/produtos/byte-downloader/S104243634I"
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-3 pb-1 cursor-pointer"
+            className="group inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 sm:gap-x-3 pb-1 cursor-pointer"
           >
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-0.5 sm:gap-1 shrink-0">
               {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-4 h-4 text-[#FFD700] fill-[#FFD700]" />
+                <Star key={i} className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#FFD700] fill-[#FFD700]" />
               ))}
             </div>
-            <span className="text-white font-tech font-black text-base tracking-wide">5.0</span>
-            <span className="w-1 h-1 rounded-full bg-byte-cyan" />
-            <span className="text-byte-cyan text-xs font-tech font-semibold uppercase tracking-[0.18em] transition-all duration-200 group-hover:text-white group-hover:underline group-hover:underline-offset-4 group-hover:decoration-byte-cyan/60">
+            <span className="text-white font-tech font-black text-sm sm:text-base tracking-wide shrink-0">5.0</span>
+            <span className="w-1 h-1 rounded-full bg-byte-cyan shrink-0" />
+            <span className="text-byte-cyan text-[11px] sm:text-xs font-tech font-semibold uppercase tracking-[0.12em] sm:tracking-[0.18em] whitespace-nowrap transition-all duration-200 group-hover:text-white group-hover:underline group-hover:underline-offset-4 group-hover:decoration-byte-cyan/60">
               {tr("VER NA HOTMART ↗")}
             </span>
           </a>

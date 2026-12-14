@@ -2,14 +2,27 @@ import { useLanguage } from '../i18n/LanguageContext';
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { X } from 'lucide-react';
-import { PromoCountdown } from './PromoCountdown';
+import { PromoCountdown, getCountdown } from './PromoCountdown';
 
 export const FloatingPromoCountdown: React.FC = () => {
   const { tr } = useLanguage();
   const [show, setShow] = useState(true);
   const [dismissed, setDismissed] = useState(false);
+  const [expired, setExpired] = useState(() => getCountdown().expired);
 
   useEffect(() => {
+    if (expired) return;
+    const check = window.setInterval(() => {
+      if (getCountdown().expired) {
+        setExpired(true);
+        window.clearInterval(check);
+      }
+    }, 1000);
+    return () => window.clearInterval(check);
+  }, [expired]);
+
+  useEffect(() => {
+    if (expired) return;
     const pricing = document.getElementById('pricing');
     if (!pricing) return;
 
@@ -20,9 +33,9 @@ export const FloatingPromoCountdown: React.FC = () => {
 
     observer.observe(pricing);
     return () => observer.disconnect();
-  }, []);
+  }, [expired]);
 
-  if (dismissed) return null;
+  if (dismissed || expired) return null;
 
   return (
     <AnimatePresence>

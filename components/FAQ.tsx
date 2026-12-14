@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { getFaqs, isMercadoPagoRoute } from '../constants';
-import { ArrowRight, Plus } from 'lucide-react';
+import { ArrowUp, Lock, Plus } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '../i18n/LanguageContext';
 import { useCurrency } from '../i18n/useCurrency';
@@ -99,16 +99,34 @@ export const FAQ: React.FC<FAQProps> = ({ isMercadoPago }) => {
           })}
         </div>
 
-        {/* CTA final centralizado */}
-        <div className="mt-12 flex justify-center">
+        {/* Fechamento final pós-FAQ (empurrão decisivo sem sair da identidade da marca) */}
+        <div className="mt-12 pt-10 border-t border-white/[0.08] text-center flex flex-col items-center">
+          <h3
+            style={{ textWrap: 'balance' }}
+            className="font-tech font-black text-white uppercase tracking-tight leading-[1.08] text-2xl sm:text-3xl md:text-[34px] max-w-2xl mb-3"
+          >
+            <span>{tr("SEU PRÓXIMO VÍDEO PODE SER")}</span>{' '}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-byte-cyan to-[#8b5cf6]">
+              {tr("O MELHOR QUE VOCÊ JÁ FEZ.")}
+            </span>
+          </h3>
+          <p
+            style={{ textWrap: 'balance' }}
+            className="text-xs sm:text-sm text-slate-300 max-w-lg leading-relaxed mb-6"
+          >
+            {tr("Pague uma única vez, baixe agora e pare de perder tempo fazendo tudo na gambiarra.")}
+          </p>
           <a
             href="#pricing"
-            style={{ fontFamily: "'Montserrat', sans-serif" }}
-            className="group inline-flex items-center justify-center gap-3 rounded-full bg-byte-purple hover:bg-byte-purpleLight px-8 py-4 font-extrabold text-xs sm:text-sm tracking-widest uppercase text-white transition-all duration-300 hover:-translate-y-0.5"
+            className="group h-[52px] inline-flex items-center justify-center gap-2 rounded-[12px] bg-[#c40858] hover:bg-[#db0b63] active:bg-[#a9064b] px-7 font-sans font-bold tracking-normal text-[15px] text-white shadow-sm transition-colors duration-200"
           >
-            <span>{tr("QUERO O MEU AGORA")}</span>
-            <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+            <span>{tr("Garantir licença vitalícia")}</span>
+            <ArrowUp size={17} className="transition-transform duration-200 group-hover:-translate-y-0.5 shrink-0" />
           </a>
+          <p className="mt-3 text-[11.5px] text-slate-400 font-medium">
+            <Lock size={12} className="inline-block align-[-1.5px] mr-1.5 text-byte-cyan" />
+            {tr("Pagamento único · Acesso imediato · 7 dias de garantia")}
+          </p>
         </div>
       </div>
     </section>

@@ -354,7 +354,7 @@ export const Showcase: React.FC<{ currentThemeIndex: number, setCurrentThemeInde
     <section
       id="showcase"
       ref={containerRef}
-      className="snap-section py-8 md:py-10 flex flex-col bg-byte-navy relative overflow-hidden"
+      className="snap-section pt-4 md:pt-5 pb-8 md:pb-10 flex flex-col bg-byte-navy relative overflow-hidden"
     >
       {/* Ambient minimal glow sutil acompanhando a cor do tema (radial-gradient puro sem blur-[130px] na GPU) */}
       <div
@@ -467,9 +467,11 @@ export const Showcase: React.FC<{ currentThemeIndex: number, setCurrentThemeInde
             </div>
           </div>
 
-          {/* Palco principal 16:9 ultra-minimalista com mini-carrossel flutuante no canto inferior central */}
+          {/* Palco principal com proporção exata da tela (sem buracos laterais) e cantos sutis */}
           <div
-            className="group/stage relative w-full aspect-video mx-auto bg-[#030710] rounded-2xl md:rounded-[24px] overflow-hidden border border-white/[0.09] transition-all duration-500 cursor-pointer"
+            className={`group/stage relative w-full ${
+              viewMode === 'programa' ? 'aspect-[1922/1105]' : 'aspect-video'
+            } mx-auto bg-[#030710] rounded-md md:rounded-lg overflow-hidden border border-white/[0.09] transition-all duration-500 cursor-pointer`}
             style={{ borderColor: `${activeAccent}35` }}
             onClick={toggleFullScreen}
           >
@@ -479,7 +481,7 @@ export const Showcase: React.FC<{ currentThemeIndex: number, setCurrentThemeInde
                 src={lastLoadedUrl}
                 alt=""
                 aria-hidden="true"
-                className="w-full h-full object-contain block absolute inset-0 bg-[#030710] pointer-events-none select-none"
+                className="w-full h-full object-cover object-top block absolute inset-0 bg-[#030710] pointer-events-none select-none"
               />
             )}
 
@@ -505,7 +507,7 @@ export const Showcase: React.FC<{ currentThemeIndex: number, setCurrentThemeInde
                   src={activeShot.url}
                   alt={tr(activeShot.caption)}
                   decoding="async"
-                  className="w-full h-full object-contain block absolute inset-0 z-10"
+                  className="w-full h-full object-cover object-top block absolute inset-0 z-10"
                   onLoad={() => setLastLoadedUrl(activeShot.url)}
                   onError={() => handleImageError(activeShot.id, activeShot.url)}
                 />
@@ -694,7 +696,7 @@ export const Showcase: React.FC<{ currentThemeIndex: number, setCurrentThemeInde
                   transition={{ duration: 0.2, ease: "easeOut" }}
                   src={activeShot.url}
                   alt={tr(activeShot.caption)}
-                  className="w-full max-w-[92vw] max-h-[82dvh] object-contain rounded-xl relative z-[205]"
+                  className="w-full max-w-[92vw] max-h-[82dvh] object-contain rounded-md relative z-[205]"
                   onClick={(e) => e.stopPropagation()}
                 />
 

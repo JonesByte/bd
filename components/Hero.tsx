@@ -729,7 +729,7 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
   };
 
   return (
-    <section id="hero" ref={containerRef} className="hero-section snap-section relative min-h-[100svh] flex flex-col justify-between pt-14 lg:pt-[20px] pb-2 sm:pb-2.5 overflow-hidden bg-[#050c18]">
+    <section id="hero" ref={containerRef} className="hero-section snap-section relative min-h-[100svh] flex flex-col justify-between pt-14 sm:pt-16 lg:pt-[22px] pb-6 sm:pb-7 overflow-hidden bg-[#050c18]">
       {/* ===== Fundo minimalista da marca ===== */}
       <div
         className="absolute inset-0 pointer-events-none"
@@ -763,11 +763,11 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
       {/* Fusão suave com a próxima seção */}
       <div className="absolute inset-x-0 bottom-0 h-32 pointer-events-none bg-gradient-to-b from-transparent to-[#050c18]" aria-hidden="true"></div>
 
-      <div className="hero-layout w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-14 relative z-10 flex-1 flex flex-col items-center justify-center lg:justify-between min-w-0">
-        {/* Título alinhado na linha da logo e do menu (=) no desktop + proposta All-in-One resumida */}
+      <div className="hero-layout w-full max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-10 relative z-10 flex-1 flex flex-col items-center justify-center gap-2.5 lg:gap-3 min-w-0">
+        {/* Título + resumo ultra-direto posicionados logo acima do vídeo (abaixo da barra superior) */}
         <motion.div
           style={{ opacity }}
-          className="hero-copy w-full text-center mb-2.5 lg:mb-2"
+          className="hero-copy w-full text-center"
         >
           <motion.h1
             initial={{ opacity: 0, y: 12 }}
@@ -786,21 +786,17 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
             style={{ textWrap: 'balance' }}
-            className="mx-auto mt-1.5 sm:mt-2 w-full max-w-[920px] text-[12.5px] sm:text-[14px] lg:text-[clamp(13.5px,0.85vw,15.5px)] leading-[1.45] sm:leading-relaxed px-1 sm:px-2 lg:px-0"
+            className="mx-auto mt-1.5 sm:mt-2 w-full max-w-[900px] text-[14px] sm:text-[16px] lg:text-[18.5px] leading-snug text-[#CBD5E1] px-2 lg:px-0"
           >
-            <span className="block font-normal text-[#CBD5E1]">
-              {tr("Baixe vídeos e lives direto pro Premiere e After, com plugin de corte, legendas e áudio.")}
-            </span>
-            <span className="block mt-1 font-medium text-[#F8FAFC]">
-              {tr("Upscale 4K e automação rodando local no seu PC. Pagamento único, sem mensalidades.")}
-            </span>
+            {tr("Downloads 8K, Upscale 4K, edição otimizada e com agentes de IA.")}{' '}
+            <span className="font-semibold text-white">{tr("Sem mensalidades.")}</span>
           </motion.p>
         </motion.div>
 
         {/* Foco principal: Print centralizada do Byte Downloader (Vice Week) */}
         <motion.div
           className="hero-preview min-w-0 relative w-full mx-auto group"
-          style={{ maxWidth: isMobile ? '100%' : `min(1600px, 96vw, max(320px, calc((100svh - ${SHOW_DEMO_VIDEO ? 300 : 318}px) * ${heroScreenshotAspect})))` }}
+          style={{ maxWidth: isMobile ? '100%' : `min(1560px, 94vw, max(320px, calc((100svh - ${SHOW_DEMO_VIDEO ? 286 : 302}px) * ${heroScreenshotAspect})))` }}
         >
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -973,9 +969,9 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
           style={{
             maxWidth: isMobile
               ? '100%'
-              : `min(1600px, 96vw, max(320px, calc((100svh - ${SHOW_DEMO_VIDEO ? 300 : 318}px) * 1.7778)))`,
+              : `min(1560px, 94vw, max(320px, calc((100svh - ${SHOW_DEMO_VIDEO ? 286 : 302}px) * ${heroScreenshotAspect})))`,
           }}
-          className="w-full mx-auto mt-2.5 sm:mt-3 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 md:gap-3 2xl:gap-5"
+          className="w-full mx-auto mt-3 sm:mt-3.5 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 md:gap-3 2xl:gap-5"
         >
           {/* Esquerda: Windows primeiro (maior) + Usuários */}
           <div className="flex items-center justify-center md:justify-start gap-3.5 2xl:gap-6 order-2 md:order-1">
@@ -995,21 +991,21 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
             </div>
           </div>
 
-          {/* Centro: Botão principal de compra (limpo, proporcional ao texto) */}
+          {/* Centro: Botão de descoberta (Ciano #00F0FF para baixa resistência / curiosidade, reservando #FF0070 para o checkout final) */}
           <div className="flex flex-col items-center order-1 md:order-2">
             <button
               type="button"
-              onClick={() => scrollTo('#pricing')}
+              onClick={() => scrollTo('#features')}
               style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 900 }}
-              className="group relative overflow-hidden inline-flex items-center justify-center px-7 py-2.5 2xl:px-8 2xl:py-3 rounded-full bg-[#FF0070] hover:bg-[#e60064] text-white font-black text-sm 2xl:text-base tracking-[0.08em] uppercase transition-all duration-300 transform hover:-translate-y-0.5 cursor-pointer border border-white/20 whitespace-nowrap"
+              className="group relative overflow-hidden inline-flex items-center justify-center px-9 py-3.5 sm:px-11 sm:py-3.5 2xl:px-12 2xl:py-4 rounded-full bg-[#00F0FF] hover:bg-[#33F4FF] text-[#050C16] font-black text-[15px] sm:text-base 2xl:text-lg tracking-[0.08em] uppercase transition-all duration-300 transform hover:-translate-y-0.5 cursor-pointer border border-white/45 whitespace-nowrap"
             >
               <div className="absolute inset-0 overflow-hidden pointer-events-none rounded-full">
-                <div className="absolute top-0 bottom-0 w-24 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-btn-reflex pointer-events-none" />
+                <div className="absolute top-0 bottom-0 w-24 bg-gradient-to-r from-transparent via-white/55 to-transparent animate-btn-reflex pointer-events-none" />
                 <div className="btn-hover-sweep" />
               </div>
-              <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/50 to-transparent pointer-events-none" />
+              <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/75 to-transparent pointer-events-none" />
               <span className="relative z-10 font-black">
-                {tr("OBTER")}
+                {tr("EXPLORAR")}
               </span>
             </button>
           </div>
@@ -1047,19 +1043,16 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
         </div>
       </div>
 
-      {/* Indicador anti-dúvida de rolagem + nota do criador */}
-      <div className="relative z-20 mx-auto mt-1.5 shrink-0 flex flex-col items-center justify-center px-4">
+      {/* Setinha sutil para baixo + linha de confiança (sem texto redundante "VER MAIS") */}
+      <div className="relative z-20 mx-auto mt-1.5 sm:mt-2 shrink-0 flex flex-col items-center justify-center px-4">
         <motion.button
           type="button"
           onClick={() => scrollTo('#features')}
           style={{ opacity: arrowOpacity }}
-          aria-label={tr('VER MAIS')}
+          aria-label={tr('EXPLORAR')}
           data-scroll-arrow="true"
-          className="group flex flex-col items-center justify-center cursor-pointer text-white/85 hover:text-byte-cyan transition-colors"
+          className="group flex items-center justify-center cursor-pointer text-white/75 hover:text-byte-cyan transition-colors"
         >
-          <span className="text-[9.5px] sm:text-[10.5px] font-tech font-bold uppercase tracking-[0.18em] text-white/85 group-hover:text-byte-cyan transition-colors leading-none">
-            {tr('VER MAIS')}
-          </span>
           <span className="relative flex items-center justify-center w-8 h-5">
             <span
               aria-hidden="true"
@@ -1079,7 +1072,7 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
           style={{ textWrap: 'balance' }}
           className="mt-1 max-w-[355px] sm:max-w-[1050px] text-center text-[10.5px] sm:text-[12px] font-normal text-[#94A3B8] leading-snug"
         >
-          {tr("Acesso imediato via Hotmart · Suporte no Discord/Email")}
+          {tr("Acesso imediato · Suporte no Discord/Email")}
         </p>
       </div>
 

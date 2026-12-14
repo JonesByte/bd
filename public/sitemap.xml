@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+
+  <!-- Página Principal — Português (Brasil) -->
   <url>
     <loc>https://jonesbyte.github.io/bd/</loc>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jonesbyte.github.io/bd/" />
@@ -8,8 +11,57 @@
     <xhtml:link rel="alternate" hreflang="pt-PT" href="https://jonesbyte.github.io/bd/pt-pt/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://jonesbyte.github.io/bd/en/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://jonesbyte.github.io/bd/es/" />
-    <lastmod>2026-11-29T18:00:00+00:00</lastmod>
+    <lastmod>2026-12-14T21:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://jonesbyte.github.io/bd/preview-bd-v12.jpg</image:loc>
+      <image:title>Byte Downloader | Tudo em Um — Baixe em 8K, Upscale 4K Local e Plugin Premiere/AE</image:title>
+      <image:caption>Interface oficial do Byte Downloader para Windows 10/11 com plugin nativo para Premiere Pro e After Effects e automação com Agentes de IA</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://jonesbyte.github.io/bd/screenshots/v508/programa/vice-week/01_videos.webp</image:loc>
+      <image:title>Downloads de Vídeos em até 8K, Recortes de Live e Fila em Lote</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jonesbyte.github.io/bd/screenshots/v508/plugin/vice-week/01_autocut.webp</image:loc>
+      <image:title>Plugin Nativo Premiere Pro e After Effects — AutoCut de Silêncios</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jonesbyte.github.io/bd/screenshots/v508/plugin/vice-week/04_transicoes.webp</image:loc>
+      <image:title>101+ Transições Virais de Texto e Clipes no Premiere e After Effects</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jonesbyte.github.io/bd/screenshots/v508/plugin/vice-week/06_transcricao.webp</image:loc>
+      <image:title>Legendas Automáticas com IA Whisper V3 em 90+ Idiomas</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jonesbyte.github.io/bd/screenshots/v508/plugin/vice-week/03_sueive.webp</image:loc>
+      <image:title>Curvas Bézier Sueive e Busca Rápida Byte FX (ALT+ESPAÇO)</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jonesbyte.github.io/bd/screenshots/v508/bento/upscale_after.webp</image:loc>
+      <image:title>Upscaling 4K por IA 100% Local — Foto Real do Criador Jones Byte</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jonesbyte.github.io/bd/screenshots/v508/programa/vice-week/04_chat.webp</image:loc>
+      <image:title>Assistente de IA e Automação Conectada com Agentes de IA via MCP Local</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jonesbyte.github.io/bd/screenshots/v508/programa/vice-week/07_separar_audio.webp</image:loc>
+      <image:title>Separação Neural de Voz, Música e Efeitos Sonoros Local</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jonesbyte.github.io/bd/screenshots/v508/programa/vice-week/13_mixer.webp</image:loc>
+      <image:title>Mixer de Áudio e Masterização LUFS em Tempo Real</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jonesbyte.github.io/bd/creator-avatar.webp</image:loc>
+      <image:title>João Vitor Santos de Moura (Jones Byte) — Criador do Byte Downloader</image:title>
+    </image:image>
   </url>
+
+  <!-- English (Global / US) -->
   <url>
     <loc>https://jonesbyte.github.io/bd/en/</loc>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jonesbyte.github.io/bd/" />
@@ -17,8 +69,32 @@
     <xhtml:link rel="alternate" hreflang="pt-PT" href="https://jonesbyte.github.io/bd/pt-pt/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://jonesbyte.github.io/bd/en/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://jonesbyte.github.io/bd/es/" />
-    <lastmod>2026-11-29T18:00:00+00:00</lastmod>
+    <lastmod>2026-12-14T21:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://jonesbyte.github.io/bd/preview-bd-en-v12.jpg</image:loc>
+      <image:title>Byte Downloader | All in One — 8K Downloader, Local 4K AI Upscaling &amp; Premiere/AE Plugin</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jonesbyte.github.io/bd/screenshots/v508/en/programa/vice-week/01_videos.webp</image:loc>
+      <image:title>8K Video &amp; Live Stream Downloader with Batch Queue</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jonesbyte.github.io/bd/screenshots/v508/en/plugin/vice-week/01_autocut.webp</image:loc>
+      <image:title>Native Adobe Premiere Pro &amp; After Effects Plugin — AutoCut</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jonesbyte.github.io/bd/screenshots/v508/en/plugin/vice-week/04_transicoes.webp</image:loc>
+      <image:title>101+ Viral Text and Clip Transitions</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jonesbyte.github.io/bd/screenshots/v508/en/programa/vice-week/04_chat.webp</image:loc>
+      <image:title>AI Assistant &amp; Local MCP Automation with AI Agents</image:title>
+    </image:image>
   </url>
+
+  <!-- Español (ES) -->
   <url>
     <loc>https://jonesbyte.github.io/bd/es/</loc>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jonesbyte.github.io/bd/" />
@@ -26,8 +102,32 @@
     <xhtml:link rel="alternate" hreflang="pt-PT" href="https://jonesbyte.github.io/bd/pt-pt/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://jonesbyte.github.io/bd/en/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://jonesbyte.github.io/bd/es/" />
-    <lastmod>2026-11-29T18:00:00+00:00</lastmod>
+    <lastmod>2026-12-14T21:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://jonesbyte.github.io/bd/preview-bd-es-v12.jpg</image:loc>
+      <image:title>Byte Downloader | Todo en Uno — Descargas 8K, Upscaling 4K Local y Plugin Premiere/AE</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jonesbyte.github.io/bd/screenshots/v508/es/programa/vice-week/01_videos.webp</image:loc>
+      <image:title>Descargador de Videos hasta 8K y Directos en Lote</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jonesbyte.github.io/bd/screenshots/v508/es/plugin/vice-week/01_autocut.webp</image:loc>
+      <image:title>Plugin Nativo para Premiere Pro y After Effects — AutoCut</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jonesbyte.github.io/bd/screenshots/v508/es/plugin/vice-week/04_transicoes.webp</image:loc>
+      <image:title>101+ Transiciones Virales de Texto y Clips</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jonesbyte.github.io/bd/screenshots/v508/es/programa/vice-week/04_chat.webp</image:loc>
+      <image:title>Asistente de IA y Automatización con Agentes de IA via MCP Local</image:title>
+    </image:image>
   </url>
+
+  <!-- Português (Portugal) -->
   <url>
     <loc>https://jonesbyte.github.io/bd/pt-pt/</loc>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jonesbyte.github.io/bd/" />
@@ -35,6 +135,27 @@
     <xhtml:link rel="alternate" hreflang="pt-PT" href="https://jonesbyte.github.io/bd/pt-pt/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://jonesbyte.github.io/bd/en/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://jonesbyte.github.io/bd/es/" />
-    <lastmod>2026-11-29T18:00:00+00:00</lastmod>
+    <lastmod>2026-12-14T21:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://jonesbyte.github.io/bd/preview-bd-v12.jpg</image:loc>
+      <image:title>Byte Downloader | Tudo em Um — Transferências 8K, Upscale 4K Local e Plugin Premiere/AE</image:title>
+    </image:image>
   </url>
+
+  <!-- Documentação Estruturada para IAs & Motores de Busca Generativos -->
+  <url>
+    <loc>https://jonesbyte.github.io/bd/llms.txt</loc>
+    <lastmod>2026-12-14T21:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jonesbyte.github.io/bd/llms-full.txt</loc>
+    <lastmod>2026-12-14T21:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
 </urlset>
