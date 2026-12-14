@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { MERCADO_PAGO_PAYMENT_LINK, isMercadoPagoRoute, getPaymentLink } from '../constants';
-import { CheckCircle, Lock, Zap, ShieldCheck, ArrowRight, X, AlertCircle, ExternalLink, HelpCircle, MessageCircle } from 'lucide-react';
+import { MERCADO_PAGO_PAYMENT_LINK, SCHEDULED_PROMO_DISCOUNT_LABEL, isMercadoPagoRoute, getPaymentLink } from '../constants';
+import { CheckCircle, Lock, Zap, ShieldCheck, ArrowRight, X, AlertCircle, ExternalLink, HelpCircle, MessageCircle, Clock3 } from 'lucide-react';
+import { getCountdown } from './PromoCountdown';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '../i18n/LanguageContext';
 import { useCurrency } from '../i18n/useCurrency';
@@ -14,9 +15,16 @@ export const Payment: React.FC<PaymentProps> = ({ isMercadoPago }) => {
   const pricing = useCurrency();
   const [showModal, setShowModal] = useState(false);
   const [countdown, setCountdown] = useState(3);
+  const [promoTimer, setPromoTimer] = useState(() => getCountdown());
 
   const activeIsMercadoPago = isMercadoPago ?? isMercadoPagoRoute();
   const isBrazilOffer = lang === 'pt-BR' && !activeIsMercadoPago;
+
+  useEffect(() => {
+    if (!isBrazilOffer) return;
+    const timer = window.setInterval(() => setPromoTimer(getCountdown()), 1000);
+    return () => window.clearInterval(timer);
+  }, [isBrazilOffer]);
   const paymentLink = activeIsMercadoPago
     ? MERCADO_PAGO_PAYMENT_LINK
     : getPaymentLink(undefined, lang);
@@ -169,8 +177,21 @@ export const Payment: React.FC<PaymentProps> = ({ isMercadoPago }) => {
                 </span>
 
                 {isBrazilOffer && pricing.hasDiscount && (
-                  <div className="mb-2 max-w-full rounded-full border border-byte-cyan/35 bg-byte-cyan/[0.08] px-3 py-1 text-[10px] sm:text-xs font-sans font-semibold tracking-[0.06em] text-byte-cyan leading-tight">
-                    OFERTA BRASIL · 49% OFF
+                  <div className="mb-2.5 flex flex-col items-center gap-1.5">
+                    <div className="max-w-full rounded-full border border-byte-cyan/35 bg-byte-cyan/[0.08] px-3 py-1 text-[10px] sm:text-xs font-sans font-semibold tracking-[0.06em] text-byte-cyan leading-tight">
+                      ESPECIAL NATAL · {SCHEDULED_PROMO_DISCOUNT_LABEL}
+                    </div>
+                    {!promoTimer.expired && (
+                      <div className="inline-flex items-center gap-1.5 text-[11px] font-medium text-white/75 tabular-nums">
+                        <Clock3 size={12} className="text-byte-cyan shrink-0" />
+                        <span>
+                          Até 25/12 às 23h ·{' '}
+                          <strong className="text-white font-semibold">
+                            {promoTimer.days}d {String(promoTimer.hours).padStart(2, '0')}h {String(promoTimer.minutes).padStart(2, '0')}m {String(promoTimer.seconds).padStart(2, '0')}s
+                          </strong>
+                        </span>
+                      </div>
+                    )}
                   </div>
                 )}
 
@@ -183,7 +204,7 @@ export const Payment: React.FC<PaymentProps> = ({ isMercadoPago }) => {
                   </div>
                 )}
 
-                {/* Preço unificado em branco sólido com símbolo e centavos mais discretos (opacity 0.65) */}
+                {/* Preço com número em branco sólido e símbolo/centavos em ciano (#00F0FF) */}
                 <div
                   className="font-black text-white tracking-tight leading-none flex items-baseline justify-center mb-2.5"
                   style={{
@@ -194,15 +215,15 @@ export const Payment: React.FC<PaymentProps> = ({ isMercadoPago }) => {
                 >
                   {isBrazilOffer ? (
                     <>
-                      <span className="text-xl sm:text-2xl font-bold text-white/65 mr-1.5">R$</span>
+                      <span className="text-xl sm:text-2xl font-black text-byte-cyan mr-1.5">R$</span>
                       <span>{pricing.promoInt}</span>
-                      <span className="-ml-0.5 text-xl sm:text-2xl font-bold text-white/65">{pricing.promoDec}</span>
+                      <span className="-ml-0.5 text-xl sm:text-2xl font-black text-byte-cyan">{pricing.promoDec}</span>
                     </>
                   ) : (
                     <>
-                      <span className="text-xl sm:text-2xl font-bold text-white/65 mr-1.5">{pricing.symbol}</span>
+                      <span className="text-xl sm:text-2xl font-black text-byte-cyan mr-1.5">{pricing.symbol}</span>
                       <span>{pricing.promoInt}</span>
-                      <span className="text-xl sm:text-2xl font-bold text-white/65">{pricing.promoDec}</span>
+                      <span className="text-xl sm:text-2xl font-black text-byte-cyan">{pricing.promoDec}</span>
                     </>
                   )}
                 </div>

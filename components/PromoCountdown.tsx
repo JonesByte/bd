@@ -1,7 +1,7 @@
 import { useLanguage } from '../i18n/LanguageContext';
 import React, { useEffect, useState } from 'react';
 import { Clock3, Ticket } from 'lucide-react';
-import { PROMOTION_END_ISO, PROMOTION_START_ISO } from '../constants';
+import { PROMOTION_ENABLED, PROMOTION_END_ISO, PROMOTION_START_ISO, SCHEDULED_PROMO_DISCOUNT_LABEL } from '../constants';
 
 export type CountdownPhase = 'upcoming' | 'active' | 'ended';
 
@@ -28,6 +28,16 @@ const toParts = (distance: number) => {
 };
 
 export const getCountdown = (): CountdownState => {
+  if (!PROMOTION_ENABLED) {
+    return {
+      ...toParts(0),
+      phase: 'ended',
+      label: 'Promoção encerrada',
+      badge: 'Promoção encerrada',
+      expired: true
+    };
+  }
+
   const now = Date.now();
   const startTime = new Date(PROMOTION_START_ISO).getTime();
   const endTime = new Date(PROMOTION_END_ISO).getTime();
@@ -36,8 +46,8 @@ export const getCountdown = (): CountdownState => {
     return {
       ...toParts(startTime - now),
       phase: 'upcoming',
-      label: 'Começa em 10/12/2026 · 00:00 (Brasília)',
-      badge: 'OFERTA BRASIL · 49% OFF',
+      label: 'Começa em 14/12/2026 · 00:00 (Brasília)',
+      badge: `ESPECIAL NATAL · ${SCHEDULED_PROMO_DISCOUNT_LABEL}`,
       expired: false
     };
   }
@@ -46,8 +56,8 @@ export const getCountdown = (): CountdownState => {
     return {
       ...toParts(endTime - now),
       phase: 'active',
-      label: 'Termina em 13/12/2026 · 00:00 (Brasília)',
-      badge: 'OFERTA BRASIL · 49% OFF',
+      label: 'Especial Natal · Até 25/12 às 23h',
+      badge: `ESPECIAL NATAL · ${SCHEDULED_PROMO_DISCOUNT_LABEL}`,
       expired: false
     };
   }

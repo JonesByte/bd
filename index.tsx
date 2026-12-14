@@ -5,7 +5,7 @@ import App from './App';
 import { LanguageProvider } from './i18n/LanguageContext';
 import { isPromotionActive } from './constants';
 
-const PROMO_HOTMART_LINK = 'https://pay.hotmart.com/S104243634I?offDiscount=BYTE48,56';
+const PROMO_HOTMART_LINK = 'https://pay.hotmart.com/S104243634I?offDiscount=BYTE69,18';
 const REGULAR_HOTMART_LINK = 'https://pay.hotmart.com/S104243634I';
 const getTargetHotmartLink = () => (isPromotionActive() ? PROMO_HOTMART_LINK : REGULAR_HOTMART_LINK);
 const hasExplicitHotmartDiscount = (link: HTMLAnchorElement) => {

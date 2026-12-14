@@ -5,13 +5,14 @@ import { X } from 'lucide-react';
 import { PromoCountdown, getCountdown } from './PromoCountdown';
 
 export const FloatingPromoCountdown: React.FC = () => {
-  const { tr } = useLanguage();
+  const { lang, tr } = useLanguage();
   const [show, setShow] = useState(true);
   const [dismissed, setDismissed] = useState(false);
   const [expired, setExpired] = useState(() => getCountdown().expired);
+  const isBrazilLocale = lang === 'pt-BR';
 
   useEffect(() => {
-    if (expired) return;
+    if (expired || !isBrazilLocale) return;
     const check = window.setInterval(() => {
       if (getCountdown().expired) {
         setExpired(true);
@@ -19,23 +20,41 @@ export const FloatingPromoCountdown: React.FC = () => {
       }
     }, 1000);
     return () => window.clearInterval(check);
-  }, [expired]);
+  }, [expired, isBrazilLocale]);
 
   useEffect(() => {
-    if (expired) return;
-    const pricing = document.getElementById('pricing');
-    if (!pricing) return;
+    if (expired || !isBrazilLocale) return;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => setShow(!entry.isIntersecting),
-      { threshold: 0.18 }
-    );
+    let observer: IntersectionObserver | null = null;
+    let pollTimer: number | null = null;
 
-    observer.observe(pricing);
-    return () => observer.disconnect();
-  }, [expired]);
+    const attach = () => {
+      const pricing = document.getElementById('pricing');
+      if (!pricing) return false;
+      observer = new IntersectionObserver(
+        ([entry]) => setShow(!entry.isIntersecting),
+        { threshold: 0.18 }
+      );
+      observer.observe(pricing);
+      return true;
+    };
 
-  if (dismissed || expired) return null;
+    if (!attach()) {
+      pollTimer = window.setInterval(() => {
+        if (attach() && pollTimer !== null) {
+          window.clearInterval(pollTimer);
+          pollTimer = null;
+        }
+      }, 300);
+    }
+
+    return () => {
+      observer?.disconnect();
+      if (pollTimer !== null) window.clearInterval(pollTimer);
+    };
+  }, [expired, isBrazilLocale]);
+
+  if (!isBrazilLocale || dismissed || expired) return null;
 
   return (
     <AnimatePresence>

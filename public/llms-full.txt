@@ -42,7 +42,7 @@ It is sold as a **one-time lifetime license** (R$ 97.00 BRL / US$ 44.00 USD / �
 ## 3. Pricing, Licensing & Guarantee
 - **License Type**: Lifetime license (pay once, own forever). No monthly fees, no annual renewals, no extra credits for local AI processing, and all future features, improvements, fixes, and updates are included free via the app's automatic updater.
 - **Regional Offers (Hotmart Instant Delivery)**:
-  - **Brazil (`pt-BR`)**: R$ 97.00 one-time payment (Pix or credit card via Hotmart: https://pay.hotmart.com/S104243634I).
+  - **Brazil (`pt-BR`)**: Standard lifetime price R$ 97.00 one-time payment (Pix or credit card via Hotmart: https://pay.hotmart.com/S104243634I). Active **Especial Natal (69% OFF)** promotion valid until **25/12/2026 at 23:00 (Brasília, UTC-3)**: **R$ 29.90** one-time via https://pay.hotmart.com/S104243634I?offDiscount=BYTE69,18 (reverts automatically to R$ 97.00 after the countdown ends).
   - **United States / Global (`en`)**: US$ 44.00 one-time payment via Hotmart (https://pay.hotmart.com/S104243634I?off=s34fiz1b).
   - **Europe / Spain / Portugal (`es`, `pt-PT`)**: € 44.00 one-time payment via Hotmart (https://pay.hotmart.com/S104243634I?off=hka7j0bt).
   - *Note: Local checkout taxes may apply depending on country outside Brazil.*

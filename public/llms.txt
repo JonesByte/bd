@@ -20,7 +20,7 @@
 
 ## Pricing, Licensing & Guarantee
 - **License Model**: One-time payment, lifetime ownership, no monthly subscriptions, no usage credits, all future improvements/fixes/updates included free via built-in auto-updater.
-- **Brazil (PT-BR)**: R$ 97.00 one-time via Hotmart (Pix or card).
+- **Brazil (PT-BR)**: Standard lifetime price R$ 97.00 one-time via Hotmart (Pix or card). Active Christmas Special (**Especial Natal · 69% OFF** until Dec 25, 2026 at 23:00 BRT): **R$ 29.90** one-time using coupon `BYTE69,18`.
 - **International (EN)**: US$ 44.00 one-time via Hotmart.
 - **Europe (ES / PT-PT)**: € 44.00 one-time via Hotmart.
 - **Guarantee**: 7-day risk-free money-back guarantee (100% refund via Hotmart).

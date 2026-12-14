@@ -686,6 +686,11 @@ export const TEXT_TRANSLATIONS: Record<string, Record<Exclude<Language, 'pt-BR'>
     "es": "¿Por qué es un pago único sin mensualidades?",
     "pt-PT": "Por que tem pagamento único sem mensalidade?"
   },
+  "Por que custa R$ 29,90 sem mensalidade?": {
+    "en": "Why is it a $44 one-time payment with no monthly fees?",
+    "es": "¿Por qué es un pago único sin mensualidades?",
+    "pt-PT": "Por que tem pagamento único sem mensalidade?"
+  },
   "Por que custa R$ 49,90 sem mensalidade?": {
     "en": "Why is it a $44 one-time payment with no monthly fees?",
     "es": "¿Por qué es un pago único sin mensualidades?",

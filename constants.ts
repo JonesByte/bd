@@ -5,7 +5,7 @@ export const APP_VERSION = "5.0.8";
 
 // Preços
 export const PRICE_ORIGINAL = { value: 97.00, display: "97,00" };
-export const PRICE_PROMO = 49.90; 
+export const PRICE_PROMO = 29.90; 
 
 export const FEATURES: Feature[] = [
   {
@@ -273,7 +273,7 @@ export const PLUGIN_NATIVE_THEME = {
 };
 export const getFaqs = (isMercadoPago = false, brazilPromoActive = true) => [
   {
-    question: brazilPromoActive ? "Por que custa R$ 49,90 sem mensalidade?" : "Por que custa R$ 97,00 sem mensalidade?",
+    question: brazilPromoActive ? "Por que custa R$ 29,90 sem mensalidade?" : "Por que custa R$ 97,00 sem mensalidade?",
     answer: "Porque o processamento pesado (cortes, conversões, áudio e Upscale) roda direto no seu próprio computador, sem depender de servidores pagos na nuvem pra cada uso. Em vez de cobrar assinatura mensal como a maioria das ferramentas de edição, você paga uma única vez pela licença vitalícia, com updates incluídos e 7 dias de garantia pela Hotmart."
   },
   {
@@ -584,13 +584,14 @@ export const FEEDBACKS: FeedbackItem[] = [
 ];
 
 export const PAYMENT_LINK_BASE = "https://pay.hotmart.com/S104243634I";
-export const DISCOUNT_CODE = "BYTE48,56";
+export const DISCOUNT_CODE = "BYTE69,18";
 export const SCHEDULED_PROMO_PRICE = PRICE_PROMO;
-export const SCHEDULED_PROMO_DISCOUNT_LABEL = "49% OFF";
-export const SCHEDULED_PROMO_DISCOUNT_PHRASE = "49% de desconto";
-export const PROMOTION_START_ISO = "2026-12-10T00:00:00-03:00";
-export const PROMOTION_END_ISO = "2026-12-13T00:00:00-03:00";
-export const PROMOTION_ENABLED = false;
+export const SCHEDULED_PROMO_DISCOUNT_LABEL = "69% OFF";
+export const SCHEDULED_PROMO_DISCOUNT_PHRASE = "69% de desconto";
+export const PROMOTION_START_ISO = "2026-12-14T00:00:00-03:00";
+export const PROMOTION_END_ISO = "2026-12-25T23:00:00-03:00";
+export const PROMOTION_ENABLED = true;
+export const PROMOTION_ALWAYS_ACTIVE = false;
 
 export type OfferPhase = 'upcoming' | 'active' | 'ended';
 
@@ -604,16 +605,17 @@ export type OfferState = {
 };
 
 export const isPromotionActive = (now = Date.now()): boolean => {
+  if (!PROMOTION_ENABLED) return false;
+  if (PROMOTION_ALWAYS_ACTIVE) return true;
   const startTime = new Date(PROMOTION_START_ISO).getTime();
   const endTime = new Date(PROMOTION_END_ISO).getTime();
-  return PROMOTION_ENABLED && now >= startTime && now < endTime;
+  return now >= startTime && now < endTime;
 };
 
 export const getCurrentOffer = (now = Date.now()): OfferState => {
   const startTime = new Date(PROMOTION_START_ISO).getTime();
-  const endTime = new Date(PROMOTION_END_ISO).getTime();
 
-  if (PROMOTION_ENABLED && now < startTime) {
+  if (PROMOTION_ENABLED && !PROMOTION_ALWAYS_ACTIVE && now < startTime) {
     return {
       phase: 'upcoming',
       promoPrice: PRICE_ORIGINAL.value,
