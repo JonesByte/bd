@@ -115,7 +115,7 @@ export const Payment: React.FC<PaymentProps> = ({ isMercadoPago }) => {
                   <ul className="space-y-3.5">
                     {[
                       {
-                        lead: tr("App Windows 10/11 + Plugin Premiere Pro e After Effects"),
+                        lead: tr("App Windows 10/11 e macOS 13+ + Plugin Premiere Pro e After Effects"),
                         rest: tr(" (arquivos compatíveis com CapCut, DaVinci e Vegas)"),
                       },
                       {

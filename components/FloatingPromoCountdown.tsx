@@ -60,13 +60,19 @@ export const FloatingPromoCountdown: React.FC = () => {
     <AnimatePresence>
       {show && !dismissed && (
         <motion.aside
-          initial={{ opacity: 0, y: 18, scale: 0.96 }}
+          initial={{ opacity: 0, y: 20, scale: 0.95 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 18, scale: 0.96 }}
-          transition={{ duration: 0.25, ease: 'easeOut' }}
-          className="floating-promo fixed bottom-3 right-3 z-40 w-[calc(100vw-1.5rem)] max-w-[350px] rounded-2xl border border-white/10 bg-[#070D18]/95 p-2.5 shadow-[0_16px_44px_rgba(0,0,0,0.48),0_0_28px_rgba(0,240,255,0.07),0_0_24px_rgba(139,92,246,0.05)] backdrop-blur-xl md:bottom-5 md:right-5 md:p-3"
+          exit={{ opacity: 0, y: 20, scale: 0.95 }}
+          transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+          className="floating-promo fixed bottom-3 right-3 z-40 w-[calc(100vw-1.5rem)] max-w-[332px] rounded-2xl border border-[#ff2e6e]/40 bg-[#070b18]/96 shadow-[0_20px_50px_rgba(0,0,0,0.68),0_0_32px_rgba(225,29,72,0.18),0_0_24px_rgba(0,240,255,0.08)] backdrop-blur-xl md:bottom-5 md:right-5 overflow-visible"
           aria-label={tr("Promoção exclusiva Byte Downloader")}
         >
+          {/* Faixa superior de destaque (efeito isolamento Von Restorff) */}
+          <div
+            aria-hidden="true"
+            className="h-[3px] w-full rounded-t-2xl bg-gradient-to-r from-[#ff1f6d] via-[#fb7185] to-[#00F0FF]"
+          />
+
           <button
             type="button"
             onClick={(e) => {
@@ -74,11 +80,14 @@ export const FloatingPromoCountdown: React.FC = () => {
               setDismissed(true);
             }}
             aria-label={tr("Fechar aviso de promoção")}
-            className="absolute -top-2 -right-2 z-50 grid h-7 w-7 place-items-center rounded-full border border-white/15 bg-[#0B1220] text-white/65 shadow-md transition-colors hover:border-byte-cyan/40 hover:text-byte-cyan"
+            className="absolute -top-2.5 -right-2.5 z-50 grid h-7 w-7 place-items-center rounded-full border border-white/20 bg-[#0B1220] text-white/70 shadow-md transition-colors hover:border-[#ff2e6e]/60 hover:text-white cursor-pointer"
           >
             <X size={13} />
           </button>
-          <PromoCountdown compact />
+
+          <div className="p-3 sm:p-3.5">
+            <PromoCountdown compact />
+          </div>
         </motion.aside>
       )}
     </AnimatePresence>

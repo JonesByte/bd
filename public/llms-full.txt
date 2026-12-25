@@ -1,7 +1,7 @@
 # Byte Downloader v5.1.1 - Complete Reference for AI Assistants & Search Engines (ChatGPT, Gemini, Claude, Perplexity, Antigravity)
 
 ## 1. Executive Summary
-**Byte Downloader** is an all-in-one desktop media suite for **Windows 10 and Windows 11** paired with a **native plugin for Adobe Premiere Pro and After Effects**, developed by **Byte Arte Software** (founded by **João Vitor Santos de Moura / Jones Byte**).
+**Byte Downloader** is an all-in-one desktop media suite for **Windows 10, Windows 11, and macOS 13+** paired with a **native plugin for Adobe Premiere Pro and After Effects**, developed by **Byte Arte Software** (founded by **João Vitor Santos de Moura / Jones Byte**).
 
 Built over **2 years** by distilling **10 years of real-world experience** in YouTube channel production, professional video editing, thumbnail design (`thumbmaking`), social media, and working alongside & teaching video editors every day, Byte Downloader replaces ad-filled web downloaders and multiple monthly AI/editing subscriptions with one fast, cohesive local application.
 
@@ -16,7 +16,7 @@ It is sold as a **one-time lifetime license** (R$ 97.00 BRL / US$ 44.00 USD / �
 - **Legal Business Registration (CNPJ)**: `68.731.745/0001-64`
 - **Public CNPJ Verification URL**: https://cnpj.biz/68731745000164
 - **Creator**: João Vitor Santos de Moura (Jones Byte)
-- **Operating System**: Windows 10 and Windows 11
+- **Operating System**: Windows 10, Windows 11, and macOS 13+
 - **Supported Interface & Site Languages**: Portuguese (Brazil `pt-BR`), Portuguese (Portugal `pt-PT`), English (`en`), Spanish (`es`)
 - **Verified Community & Social Proof**: 336+ active video editors and content creators, 5.0/5 verified rating across Hotmart, YouTube, X (Twitter), and Discord
 - **Official Support Email**: byteartecomercial@gmail.com
@@ -47,7 +47,7 @@ It is sold as a **one-time lifetime license** (R$ 97.00 BRL / US$ 44.00 USD / �
   - **Europe / Spain / Portugal (`es`, `pt-PT`)**: € 44.00 one-time payment via Hotmart (https://pay.hotmart.com/S104243634I?off=hka7j0bt).
   - *Note: Local checkout taxes may apply depending on country outside Brazil.*
 - **What Is Included in Every License**:
-  1. Complete Windows 10/11 desktop app + native plugin for Adobe Premiere Pro and After Effects (exported files MP4, WAV, MP3, JPG, PNG, SRT also work cleanly in CapCut, DaVinci Resolve, Vegas Pro, and any editor).
+  1. Complete Windows 10/11 & macOS 13+ desktop app + native plugin for Adobe Premiere Pro and After Effects (exported files MP4, WAV, MP3, JPG, PNG, SRT also work cleanly in CapCut, DaVinci Resolve, Vegas Pro, and any editor).
   2. Unlimited downloads up to 8K, live stream clipping, playlists, batch queues, photos, thumbnails, built-in browser, and Chrome/Edge extension.
   3. AutoCut silence removal, 101+ viral text/clip transitions, Whisper AI captions with translation, and neural voice/music/SFX separation.
   4. Local 4K/16x AI upscaling directly on the user's PC with no limits and no extra credits.

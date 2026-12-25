@@ -451,8 +451,7 @@ html.lenis, html.lenis body {
     bottom: 0.75rem !important;
     width: auto !important;
     max-width: none !important;
-    border-radius: 1.2rem !important;
-    padding: 0.7rem !important;
+    border-radius: 1rem !important;
   }
 }
 

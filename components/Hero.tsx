@@ -973,22 +973,27 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
           }}
           className="w-full mx-auto mt-3 sm:mt-3.5 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 md:gap-3 2xl:gap-5"
         >
-          {/* Esquerda: Windows primeiro (maior) + Usuários */}
-          <div className="flex items-center justify-center md:justify-start gap-3.5 2xl:gap-6 order-2 md:order-1">
-            <div className="inline-flex items-center gap-2 2xl:gap-2.5 text-white font-tech font-extrabold text-[13px] 2xl:text-base tracking-[0.1em] 2xl:tracking-[0.14em] uppercase whitespace-nowrap">
+          {/* Esquerda: Windows 10/11 | macOS 13+ */}
+          <div className="flex items-center justify-center md:justify-start gap-3.5 2xl:gap-5 order-2 md:order-1 text-white font-tech font-bold text-[13px] 2xl:text-base tracking-[0.1em] 2xl:tracking-[0.14em] whitespace-nowrap">
+            <span className="inline-flex items-center gap-2 2xl:gap-2.5">
               <img
                 src="/bd/windows-11.svg"
-                alt="Windows 11"
+                alt="Windows 10/11"
                 className="w-5 h-5 2xl:w-6 2xl:h-6 shrink-0 object-contain"
                 loading="eager"
               />
-              <span>{t.hero.badgeWin}</span>
-            </div>
+              <span className="uppercase">{t.hero.badgeWin}</span>
+            </span>
             <div className="h-7 2xl:h-8 w-px bg-white/15 shrink-0"></div>
-            <div className="flex flex-col items-center md:items-start">
-              <span className="text-byte-cyan font-black text-xl 2xl:text-[28px] leading-none">336+</span>
-              <span className="text-[10px] 2xl:text-[11px] text-gray-300 font-tech uppercase tracking-[0.1em] font-bold whitespace-nowrap mt-1">{t.hero.usersCount}</span>
-            </div>
+            <span className="inline-flex items-center gap-2 2xl:gap-2.5">
+              <img
+                src="/bd/macos.svg"
+                alt="macOS 13+"
+                className="w-5 h-5 2xl:w-6 2xl:h-6 shrink-0 object-contain -translate-y-[1px]"
+                loading="eager"
+              />
+              <span>macOS 13+</span>
+            </span>
           </div>
 
           {/* Centro: Botão de descoberta (Ciano #00F0FF para baixa resistência / curiosidade, reservando #FF0070 para o checkout final) */}
@@ -1024,7 +1029,15 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
                   <Star key={index} className="w-3.5 h-3.5 2xl:w-4.5 2xl:h-4.5 text-yellow-400 fill-yellow-400" />
                 ))}
               </span>
-              <span className="text-[10px] 2xl:text-[11px] text-gray-300 group-hover/fb:text-byte-cyan underline underline-offset-4 decoration-white/30 group-hover/fb:decoration-byte-cyan font-tech uppercase tracking-[0.1em] font-bold mt-1 transition-colors">{tr("Feedback")}</span>
+              <span className="mt-1 inline-flex items-center gap-1.5 whitespace-nowrap">
+                <span className="text-[13px] 2xl:text-[15px] text-byte-cyan font-black tracking-[0.04em] leading-none">
+                  336+
+                </span>
+                <span className="text-white/25 text-[10px] leading-none" aria-hidden="true">·</span>
+                <span className="text-[10px] 2xl:text-[11px] text-gray-300 group-hover/fb:text-byte-cyan underline underline-offset-4 decoration-white/30 group-hover/fb:decoration-byte-cyan font-tech uppercase tracking-[0.1em] font-bold transition-colors leading-none">
+                  {tr("Feedback")}
+                </span>
+              </span>
             </button>
             <div className="h-7 2xl:h-8 w-px bg-white/15 shrink-0"></div>
             <a

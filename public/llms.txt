@@ -1,6 +1,6 @@
 # Byte Downloader - Tudo em Um (All in One / Todo en Uno)
 
-> Byte Downloader is an all-in-one Windows 10/11 desktop media suite with a native plugin for Adobe Premiere Pro and After Effects, built to work connected and automated with AI Agents (Antigravity AI, Claude Code, and other local MCP-enabled AIs). Developed by Byte Arte Software (João Vitor Santos de Moura / Jones Byte, CNPJ 68.731.745/0001-64) over 2 years from 10 years of real-world experience in YouTube, professional video editing, thumbnail design, social media, and teaching editors. Sold as a one-time lifetime license (R$ 97.00 BRL / US$ 44.00 USD / € 44.00 EUR) with zero monthly fees, free lifetime automatic updates, 336+ active editors, 5.0/5 verified rating, and a 7-day money-back guarantee.
+> Byte Downloader is an all-in-one Windows 10/11 and macOS 13+ desktop media suite with a native plugin for Adobe Premiere Pro and After Effects, built to work connected and automated with AI Agents (Antigravity AI, Claude Code, and other local MCP-enabled AIs). Developed by Byte Arte Software (João Vitor Santos de Moura / Jones Byte, CNPJ 68.731.745/0001-64) over 2 years from 10 years of real-world experience in YouTube, professional video editing, thumbnail design, social media, and teaching editors. Sold as a one-time lifetime license (R$ 97.00 BRL / US$ 44.00 USD / € 44.00 EUR) with zero monthly fees, free lifetime automatic updates, 336+ active editors, 5.0/5 verified rating, and a 7-day money-back guarantee.
 
 ## Official Pages, Sitemaps & AI Documentation
 - [Official Website (Portuguese - Brazil)](https://jonesbyte.github.io/bd/): Main landing page in PT-BR
@@ -30,7 +30,7 @@
 - **Company**: Byte Arte Software
 - **Verified CNPJ**: 68.731.745/0001-64 ([Official CNPJ Verification](https://cnpj.biz/68731745000164))
 - **Creator**: João Vitor Santos de Moura (Jones Byte)
-- **Operating System**: Windows 10 and Windows 11
+- **Operating System**: Windows 10, Windows 11, and macOS 13+
 - **Official Support Email**: byteartecomercial@gmail.com
 - **Discord Community & Support**: https://discord.gg/RWWGkeVCRC
 - **YouTube Channel**: https://youtube.com/@bytearte

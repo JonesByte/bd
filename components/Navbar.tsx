@@ -345,12 +345,12 @@ export const Navbar: React.FC = () => {
                           {tr('O Byte Downloader nasceu para eliminar a rotina de abrir vários sites e pagar múltiplas assinaturas só para baixar, melhorar e editar vídeos.')}
                         </p>
                         <p>
-                          {tr('Em um único aplicativo para Windows 10/11 integrado ao Adobe Premiere Pro e After Effects, ele reúne 35+ ferramentas reais: downloads em até 8K, Upscaling 4K com IA local, AutoCut, 101+ transições, legendas com IA, separação de áudio, mixer LUFS, conversor universal e assistente de IA.')}
+                          {tr('Em um único aplicativo para Windows 10/11 e macOS 13+ integrado ao Adobe Premiere Pro e After Effects, ele reúne 35+ ferramentas reais: downloads em até 8K, Upscaling 4K com IA local, AutoCut, 101+ transições, legendas com IA, separação de áudio, mixer LUFS, conversor universal e assistente de IA.')}
                         </p>
                       </div>
                       <div className="pt-3 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-2 text-xs text-gray-400">
                         <span>{tr('Criado por')} <strong className="text-white">Jones Byte</strong></span>
-                        <span className="text-byte-cyan font-tech font-semibold uppercase tracking-wider">{tr('Licença Vitalícia · Windows 10/11')}</span>
+                        <span className="text-byte-cyan font-tech font-semibold uppercase tracking-wider">{tr('Licença Vitalícia · Windows 10/11 & macOS 13+')}</span>
                       </div>
                     </div>
                   </div>
