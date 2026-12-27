@@ -1,6 +1,6 @@
 # Byte Downloader - Tudo em Um (All in One / Todo en Uno)
 
-> Byte Downloader is an all-in-one Windows 10/11 and macOS 13+ desktop media suite with a native plugin for Adobe Premiere Pro and After Effects, built to work connected and automated with AI Agents (Antigravity AI, Claude Code, and other local MCP-enabled AIs). Developed by Byte Arte Software (João Vitor Santos de Moura / Jones Byte, CNPJ 68.731.745/0001-64) over 2 years from 10 years of real-world experience in YouTube, professional video editing, thumbnail design, social media, and teaching editors. Sold as a one-time lifetime license (R$ 97.00 BRL / US$ 44.00 USD / € 44.00 EUR) with zero monthly fees, free lifetime automatic updates, 336+ active editors, 5.0/5 verified rating, and a 7-day money-back guarantee.
+> Byte Downloader is an all-in-one Windows 10/11 and macOS 13+ desktop media suite with a native plugin for Adobe Premiere Pro and After Effects, built to work connected and automated with AI Agents (Antigravity AI, Claude Code, and other local MCP-enabled AIs). Developed by Byte Arte Software (João Vitor Santos de Moura / Jones Byte, CNPJ 68.731.745/0001-64) over 2 years from 10 years of real-world experience in YouTube, professional video editing, thumbnail design, social media, and teaching editors. Sold as a one-time lifetime license (R$ 89.96 BRL from R$ 147.00 / $44.40 USD from $74.00 / €44.40 EUR from €74.00) with zero monthly fees, free lifetime automatic updates, 336+ active editors, 5.0/5 verified rating, and a 7-day money-back guarantee.
 
 ## Official Pages, Sitemaps & AI Documentation
 - [Official Website (Portuguese - Brazil)](https://jonesbyte.github.io/bd/): Main landing page in PT-BR
@@ -20,9 +20,9 @@
 
 ## Pricing, Licensing & Guarantee
 - **License Model**: One-time payment, lifetime ownership, no monthly subscriptions, no usage credits, all future improvements/fixes/updates included free via built-in auto-updater.
-- **Brazil (PT-BR)**: Standard lifetime price R$ 97.00 one-time via Hotmart (Pix or card). Active Christmas Special (**Especial Natal · 69% OFF** until Dec 25, 2026 at 23:00 BRT): **R$ 29.90** one-time using coupon `BYTE69,18`.
-- **International (EN)**: US$ 44.00 one-time via Hotmart.
-- **Europe (ES / PT-PT)**: € 44.00 one-time via Hotmart.
+- **Brazil (PT-BR)**: From R$ 147.00 to **R$ 89.96** (38,8% OFF) one-time via Hotmart (Pix or card, coupon `BYTE38,80`).
+- **International (EN)**: From $74.00 to **$44.40** (40% OFF) one-time via Hotmart (coupon `BYTE40`).
+- **Europe (ES / PT-PT)**: From €74.00 to **€44.40** (40% OFF) one-time via Hotmart (coupon `BYTE40`).
 - **Guarantee**: 7-day risk-free money-back guarantee (100% refund via Hotmart).
 - **Editor Compatibility**: Native plugin for Adobe Premiere Pro and After Effects; exported media (MP4, WAV, MP3, JPG, PNG, SRT) also works in CapCut, DaVinci Resolve, Vegas Pro, and any video editor.
 

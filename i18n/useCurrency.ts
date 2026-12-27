@@ -1,6 +1,14 @@
 import { useEffect, useState } from 'react';
 import { useLanguage } from './LanguageContext';
-import { PRICE_ORIGINAL, PRICE_PROMO, isPromotionActive } from '../constants';
+import {
+  PRICE_ORIGINAL,
+  PRICE_PROMO,
+  PRICE_INTL_ORIGINAL,
+  PRICE_INTL_PROMO,
+  SCHEDULED_PROMO_DISCOUNT_LABEL,
+  INTL_DISCOUNT_LABEL,
+  isPromotionActive,
+} from '../constants';
 
 export interface ConvertedPrice {
   currency: 'BRL' | 'USD' | 'EUR';
@@ -11,6 +19,7 @@ export interface ConvertedPrice {
   original: string;
   competitor: string;
   saveText: string;
+  discountLabel: string;
   isConverted: boolean;
   conversionNotice: string;
   hasDiscount: boolean;
@@ -79,21 +88,24 @@ export const useCurrency = (): ConvertedPrice => {
   });
 
   // Preços fixos por oferta na Hotmart:
-  // - Brasil (pt-BR): R$ 97,00 (ou R$ 49,90 durante promoção ativa)
-  // - EUA / Global (en): US$ 44,00 (?off=s34fiz1b)
-  // - Espanha / Europa (es, pt-PT): € 44,00 (?off=hka7j0bt)
+  // - Brasil (pt-BR): De R$ 147,00 por R$ 89,96 (38,8% OFF, cupom BYTE38,80)
+  // - EUA / Global (en): De $74.00 por $44.40 (40% OFF, ?off=s34fiz1b&offDiscount=BYTE40)
+  // - Espanha / Europa (es, pt-PT): De €74.00 por €44.40 (40% OFF, ?off=hka7j0bt&offDiscount=BYTE40)
   const promoActive = isPromotionActive();
-  const basePrice = lang === 'pt-BR' ? PRICE_ORIGINAL.value : 44.00;
+  const basePrice = lang === 'pt-BR' ? PRICE_ORIGINAL.value : PRICE_INTL_ORIGINAL;
   const promo = lang === 'pt-BR'
     ? (promoActive ? PRICE_PROMO : PRICE_ORIGINAL.value)
-    : 44.00;
+    : (promoActive ? PRICE_INTL_PROMO : PRICE_INTL_ORIGINAL);
   const original = basePrice;
   const hasDiscount = promo < original;
   const parts = formatter.formatToParts(promo);
   const number = (type: Intl.NumberFormatPartTypes) => parts.filter(p => p.type === type).map(p => p.value).join('');
   const isConverted = currency !== 'BRL';
+  const discountLabel = hasDiscount
+    ? (lang === 'pt-BR' ? SCHEDULED_PROMO_DISCOUNT_LABEL : INTL_DISCOUNT_LABEL)
+    : '';
   const discount = hasDiscount
-    ? new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format((1 - promo / original) * 100)
+    ? (lang === 'pt-BR' ? '38,8' : '40')
     : '0';
   const conversionNotice = isConverted
     ? tr('Impostos locais podem ser aplicados no checkout conforme o seu país.')
@@ -112,6 +124,7 @@ export const useCurrency = (): ConvertedPrice => {
     original: formatter.format(original),
     competitor: `${formatter.format(competitorMoVal)}${tr('/mês')} (${formatter.format(competitorYearVal)}${tr('/ano')})`,
     saveText,
+    discountLabel,
     isConverted,
     conversionNotice,
     hasDiscount,

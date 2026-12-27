@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { MERCADO_PAGO_PAYMENT_LINK, SCHEDULED_PROMO_DISCOUNT_LABEL, isMercadoPagoRoute, getPaymentLink } from '../constants';
-import { CheckCircle, Lock, Zap, ShieldCheck, ArrowRight, X, AlertCircle, ExternalLink, HelpCircle, MessageCircle, Clock3 } from 'lucide-react';
-import { getCountdown } from './PromoCountdown';
+import { MERCADO_PAGO_PAYMENT_LINK, isMercadoPagoRoute, getPaymentLink } from '../constants';
+import { CheckCircle, Lock, Zap, ShieldCheck, ArrowRight, X, AlertCircle, ExternalLink, MessageCircle } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '../i18n/LanguageContext';
 import { useCurrency } from '../i18n/useCurrency';
@@ -15,16 +14,9 @@ export const Payment: React.FC<PaymentProps> = ({ isMercadoPago }) => {
   const pricing = useCurrency();
   const [showModal, setShowModal] = useState(false);
   const [countdown, setCountdown] = useState(3);
-  const [promoTimer, setPromoTimer] = useState(() => getCountdown());
 
   const activeIsMercadoPago = isMercadoPago ?? isMercadoPagoRoute();
   const isBrazilOffer = lang === 'pt-BR' && !activeIsMercadoPago;
-
-  useEffect(() => {
-    if (!isBrazilOffer) return;
-    const timer = window.setInterval(() => setPromoTimer(getCountdown()), 1000);
-    return () => window.clearInterval(timer);
-  }, [isBrazilOffer]);
   const paymentLink = activeIsMercadoPago
     ? MERCADO_PAGO_PAYMENT_LINK
     : getPaymentLink(undefined, lang);
@@ -170,28 +162,15 @@ export const Payment: React.FC<PaymentProps> = ({ isMercadoPago }) => {
 
                 <span className="text-xs font-tech font-semibold uppercase tracking-[0.24em] text-byte-cyan mb-2.5">
                   {activeIsMercadoPago
-                    ? `Mercado Pago · ${pricing.saveText}`
-                    : isBrazilOffer
-                      ? 'LICENÇA VITALÍCIA'
-                      : pricing.saveText}
+                    ? `Mercado Pago · ${pricing.discountLabel || tr('LICENÇA VITALÍCIA')}`
+                    : tr('LICENÇA VITALÍCIA')}
                 </span>
 
-                {isBrazilOffer && pricing.hasDiscount && (
+                {!activeIsMercadoPago && pricing.hasDiscount && pricing.discountLabel && (
                   <div className="mb-2.5 flex flex-col items-center gap-1.5">
                     <div className="max-w-full rounded-full border border-byte-cyan/35 bg-byte-cyan/[0.08] px-3 py-1 text-[10px] sm:text-xs font-sans font-semibold tracking-[0.06em] text-byte-cyan leading-tight">
-                      ESPECIAL NATAL · {SCHEDULED_PROMO_DISCOUNT_LABEL}
+                      {pricing.discountLabel}
                     </div>
-                    {!promoTimer.expired && (
-                      <div className="inline-flex items-center gap-1.5 text-[11px] font-medium text-white/75 tabular-nums">
-                        <Clock3 size={12} className="text-byte-cyan shrink-0" />
-                        <span>
-                          Até 25/12 às 23h ·{' '}
-                          <strong className="text-white font-semibold">
-                            {promoTimer.days}d {String(promoTimer.hours).padStart(2, '0')}h {String(promoTimer.minutes).padStart(2, '0')}m {String(promoTimer.seconds).padStart(2, '0')}s
-                          </strong>
-                        </span>
-                      </div>
-                    )}
                   </div>
                 )}
 
@@ -200,7 +179,7 @@ export const Payment: React.FC<PaymentProps> = ({ isMercadoPago }) => {
                     className={`text-white/45 text-base sm:text-lg font-bold tracking-tight mb-1 ${isBrazilOffer ? '' : 'line-through decoration-white/40 decoration-2'}`}
                     style={{ fontFamily: "'Montserrat', sans-serif" }}
                   >
-                    {isBrazilOffer ? <>De <span className="line-through decoration-white/40 decoration-2">R$ 97,00</span> por</> : pricing.original}
+                    {isBrazilOffer ? <>De <span className="line-through decoration-white/40 decoration-2">{pricing.original}</span> por</> : pricing.original}
                   </div>
                 )}
 

@@ -3,22 +3,25 @@ import ReactDOM from 'react-dom/client';
 import './index.css';
 import App from './App';
 import { LanguageProvider } from './i18n/LanguageContext';
-import { isPromotionActive } from './constants';
+import { DISCOUNT_CODE, DISCOUNT_CODE_INTL, isPromotionActive, withHotmartDiscount } from './constants';
 
-const PROMO_HOTMART_LINK = 'https://pay.hotmart.com/S104243634I?offDiscount=BYTE69,18';
-const REGULAR_HOTMART_LINK = 'https://pay.hotmart.com/S104243634I';
-const getTargetHotmartLink = () => (isPromotionActive() ? PROMO_HOTMART_LINK : REGULAR_HOTMART_LINK);
-const hasExplicitHotmartDiscount = (link: HTMLAnchorElement) => {
-  const params = new URL(link.href).searchParams;
-  return params.has('off') || params.has('offDiscount');
+const applyHotmartCouponIfNeeded = (href: string): string => {
+  try {
+    const url = new URL(href);
+    if (!isPromotionActive()) return href;
+    if (url.searchParams.has('offDiscount')) return href;
+    const code = url.searchParams.has('off') ? DISCOUNT_CODE_INTL : DISCOUNT_CODE;
+    return withHotmartDiscount(href, code);
+  } catch {
+    return href;
+  }
 };
 
-// Preserve localized and explicit coupon links; only supply the scheduled fallback to bare Hotmart links.
+// Preserve localized offer codes (?off=...) and explicit coupons; apply region coupon cleanly without duplicating offDiscount.
 if (typeof document !== 'undefined') {
   const updateHotmartLinks = (node: ParentNode) => {
     node.querySelectorAll<HTMLAnchorElement>('a[href*="pay.hotmart.com/S104243634I"]').forEach((link) => {
-      if (hasExplicitHotmartDiscount(link)) return;
-      const targetUrl = getTargetHotmartLink();
+      const targetUrl = applyHotmartCouponIfNeeded(link.href);
       if (link.href !== targetUrl) link.href = targetUrl;
     });
   };
@@ -27,7 +30,10 @@ if (typeof document !== 'undefined') {
     const target = event.target;
     if (!(target instanceof Element)) return;
     const link = target.closest<HTMLAnchorElement>('a[href*="pay.hotmart.com/S104243634I"]');
-    if (link && !hasExplicitHotmartDiscount(link)) link.href = getTargetHotmartLink();
+    if (link) {
+      const targetUrl = applyHotmartCouponIfNeeded(link.href);
+      if (link.href !== targetUrl) link.href = targetUrl;
+    }
   }, true);
 
   if (document.readyState === 'loading') {

@@ -4,8 +4,10 @@ export const APP_NAME = "Byte Downloader";
 export const APP_VERSION = "5.0.8"; 
 
 // Preços
-export const PRICE_ORIGINAL = { value: 97.00, display: "97,00" };
-export const PRICE_PROMO = 29.90; 
+export const PRICE_ORIGINAL = { value: 147.00, display: "147,00" };
+export const PRICE_PROMO = 89.96;
+export const PRICE_INTL_ORIGINAL = 74.00;
+export const PRICE_INTL_PROMO = 44.40;
 
 export const FEATURES: Feature[] = [
   {
@@ -273,7 +275,7 @@ export const PLUGIN_NATIVE_THEME = {
 };
 export const getFaqs = (isMercadoPago = false, brazilPromoActive = true) => [
   {
-    question: brazilPromoActive ? "Por que custa R$ 29,90 sem mensalidade?" : "Por que custa R$ 97,00 sem mensalidade?",
+    question: brazilPromoActive ? "Por que custa R$ 89,96 sem mensalidade?" : "Por que custa R$ 147,00 sem mensalidade?",
     answer: "Porque o processamento pesado (cortes, conversões, áudio e Upscale) roda direto no seu próprio computador, sem depender de servidores pagos na nuvem pra cada uso. Em vez de cobrar assinatura mensal como a maioria das ferramentas de edição, você paga uma única vez pela licença vitalícia, com updates incluídos e 7 dias de garantia pela Hotmart."
   },
   {
@@ -584,14 +586,16 @@ export const FEEDBACKS: FeedbackItem[] = [
 ];
 
 export const PAYMENT_LINK_BASE = "https://pay.hotmart.com/S104243634I";
-export const DISCOUNT_CODE = "BYTE69,18";
+export const DISCOUNT_CODE = "BYTE38,80";
+export const DISCOUNT_CODE_INTL = "BYTE40";
 export const SCHEDULED_PROMO_PRICE = PRICE_PROMO;
-export const SCHEDULED_PROMO_DISCOUNT_LABEL = "69% OFF";
-export const SCHEDULED_PROMO_DISCOUNT_PHRASE = "69% de desconto";
+export const SCHEDULED_PROMO_DISCOUNT_LABEL = "38,8% OFF";
+export const SCHEDULED_PROMO_DISCOUNT_PHRASE = "38,8% de desconto";
+export const INTL_DISCOUNT_LABEL = "40% OFF";
 export const PROMOTION_START_ISO = "2026-12-14T00:00:00-03:00";
 export const PROMOTION_END_ISO = "2026-12-25T23:00:00-03:00";
 export const PROMOTION_ENABLED = true;
-export const PROMOTION_ALWAYS_ACTIVE = false;
+export const PROMOTION_ALWAYS_ACTIVE = true;
 
 export type OfferPhase = 'upcoming' | 'active' | 'ended';
 
@@ -655,10 +659,27 @@ export const getDiscountPhrase = () => getCurrentOffer().discountPhrase;
 export const PAYMENT_LINK_EN = "https://pay.hotmart.com/S104243634I?off=s34fiz1b";
 export const PAYMENT_LINK_ES = "https://pay.hotmart.com/S104243634I?off=hka7j0bt";
 
-export const getPaymentLink = (code = getCurrentOffer().discountCode, lang?: string) => {
-  if (lang === 'en') return PAYMENT_LINK_EN;
-  if (lang === 'es' || lang === 'pt-PT') return PAYMENT_LINK_ES;
-  return code ? `${PAYMENT_LINK_BASE}?offDiscount=${code}` : `${PAYMENT_LINK_BASE}?`;
+export const withHotmartDiscount = (baseUrl: string, code?: string | null): string => {
+  const url = new URL(baseUrl);
+  if (code) {
+    url.searchParams.set("offDiscount", code);
+  } else {
+    url.searchParams.delete("offDiscount");
+  }
+  return url.toString();
+};
+
+export const getPaymentLink = (code?: string | null, lang?: string) => {
+  if (lang === 'en') {
+    const intlCode = code !== undefined ? code : (isPromotionActive() ? DISCOUNT_CODE_INTL : null);
+    return withHotmartDiscount(PAYMENT_LINK_EN, intlCode);
+  }
+  if (lang === 'es' || lang === 'pt-PT') {
+    const intlCode = code !== undefined ? code : (isPromotionActive() ? DISCOUNT_CODE_INTL : null);
+    return withHotmartDiscount(PAYMENT_LINK_ES, intlCode);
+  }
+  const brCode = code !== undefined ? code : getCurrentOffer().discountCode;
+  return withHotmartDiscount(PAYMENT_LINK_BASE, brCode);
 };
 
 export const PAYMENT_LINK = getPaymentLink();

@@ -53,8 +53,8 @@ export const getCountdown = (): CountdownState => {
     return {
       ...toParts(startTime - now),
       phase: 'upcoming',
-      label: 'Começa em 14/12 às 00h',
-      badge: `ESPECIAL NATAL · ${SCHEDULED_PROMO_DISCOUNT_LABEL}`,
+      label: 'Oferta programada',
+      badge: `OFERTA · ${SCHEDULED_PROMO_DISCOUNT_LABEL}`,
       expired: false,
     };
   }
@@ -63,8 +63,8 @@ export const getCountdown = (): CountdownState => {
     return {
       ...toParts(endTime - now),
       phase: 'active',
-      label: 'Acaba 25/12 às 23h · depois volta a R$ 97',
-      badge: `ESPECIAL NATAL · ${SCHEDULED_PROMO_DISCOUNT_LABEL}`,
+      label: `Depois volta a R$ ${PRICE_ORIGINAL.display}`,
+      badge: `OFERTA · ${SCHEDULED_PROMO_DISCOUNT_LABEL}`,
       expired: false,
     };
   }
@@ -150,7 +150,7 @@ export const PromoCountdown: React.FC<PromoCountdownProps> = ({ compact = false 
         </span>
       </div>
 
-      {/* 2. Ancoragem imediata de preço (De R$ 97,00 -> R$ 29,90 vitalício) */}
+      {/* 2. Ancoragem imediata de preço (De R$ 147,00 -> R$ 89,96 vitalício) */}
       <div className="flex items-baseline justify-between gap-2 mb-2 px-0.5">
         <div className="flex items-baseline gap-1.5">
           <span className="text-[11px] font-semibold text-white/45 line-through decoration-[#ff4d79]/80 decoration-2">

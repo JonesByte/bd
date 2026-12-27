@@ -681,20 +681,30 @@ export const TEXT_TRANSLATIONS: Record<string, Record<Exclude<Language, 'pt-BR'>
     "es": "CONSEGUIR MI ACCESO DE POR VIDA",
     "pt-PT": "OBTER O MEU ACESSO VITALÍCIO"
   },
+  "Por que custa R$ 147,00 sem mensalidade?": {
+    "en": "Why is it a $44.40 one-time payment with no monthly fees?",
+    "es": "¿Por qué es un pago único de 44,40 € sin mensualidades?",
+    "pt-PT": "Por que custa 44,40 € sem mensalidade?"
+  },
+  "Por que custa R$ 89,96 sem mensalidade?": {
+    "en": "Why is it a $44.40 one-time payment with no monthly fees?",
+    "es": "¿Por qué es un pago único de 44,40 € sin mensualidades?",
+    "pt-PT": "Por que custa 44,40 € sem mensalidade?"
+  },
   "Por que custa R$ 97,00 sem mensalidade?": {
-    "en": "Why is it a $44 one-time payment with no monthly fees?",
-    "es": "¿Por qué es un pago único sin mensualidades?",
-    "pt-PT": "Por que tem pagamento único sem mensalidade?"
+    "en": "Why is it a $44.40 one-time payment with no monthly fees?",
+    "es": "¿Por qué es un pago único de 44,40 € sin mensualidades?",
+    "pt-PT": "Por que custa 44,40 € sem mensalidade?"
   },
   "Por que custa R$ 29,90 sem mensalidade?": {
-    "en": "Why is it a $44 one-time payment with no monthly fees?",
-    "es": "¿Por qué es un pago único sin mensualidades?",
-    "pt-PT": "Por que tem pagamento único sem mensalidade?"
+    "en": "Why is it a $44.40 one-time payment with no monthly fees?",
+    "es": "¿Por qué es un pago único de 44,40 € sin mensualidades?",
+    "pt-PT": "Por que custa 44,40 € sem mensalidade?"
   },
   "Por que custa R$ 49,90 sem mensalidade?": {
-    "en": "Why is it a $44 one-time payment with no monthly fees?",
-    "es": "¿Por qué es un pago único sin mensualidades?",
-    "pt-PT": "Por que tem pagamento único sem mensalidade?"
+    "en": "Why is it a $44.40 one-time payment with no monthly fees?",
+    "es": "¿Por qué es un pago único de 44,40 € sin mensualidades?",
+    "pt-PT": "Por que custa 44,40 € sem mensalidade?"
   },
   "Porque o processamento pesado (cortes, conversões, áudio e Upscale) roda direto no seu próprio computador, sem depender de servidores pagos na nuvem pra cada uso. Em vez de cobrar assinatura mensal como a maioria das ferramentas de edição, você paga uma única vez pela licença vitalícia, com updates incluídos e 7 dias de garantia pela Hotmart.": {
     "en": "Because the heavy processing (clipping, conversions, audio, and Upscaling) runs directly on your own PC instead of expensive cloud servers. Instead of locking you into a monthly subscription, you pay once for a lifetime license with free updates and a 7-day Hotmart guarantee.",
