@@ -17,6 +17,14 @@ export interface ConvertedPrice {
   promoDec: string;
   promoFormatted: string;
   original: string;
+  installmentSuffix: string;
+  installmentSymbol: string;
+  installmentPrefixTight: boolean;
+  installmentInt: string;
+  installmentDec: string;
+  cashLead: string;
+  cashAmount: string;
+  cashTail: string;
   competitor: string;
   saveText: string;
   discountLabel: string;
@@ -88,9 +96,9 @@ export const useCurrency = (): ConvertedPrice => {
   });
 
   // Preços fixos por oferta na Hotmart:
-  // - Brasil (pt-BR): De R$ 147,00 por R$ 89,96 (38,8% OFF, cupom BYTE38,80)
-  // - EUA / Global (en): De $74.00 por $44.40 (40% OFF, ?off=s34fiz1b&offDiscount=BYTE40)
-  // - Espanha / Europa (es, pt-PT): De €74.00 por €44.40 (40% OFF, ?off=hka7j0bt&offDiscount=BYTE40)
+  // - Brasil (pt-BR): De R$ 147,00 por 12x de R$ 9,30 ou R$ 89,96 à vista (38,8% OFF, ?off=r4wl4sf9&offDiscount=BYTE38%2C80)
+  // - EUA / Global (en): De $74.00 por 5x of $10.04 or $44.40 one-time (40% OFF, ?off=c2xepkb5&offDiscount=BYTE40)
+  // - Espanha / Europa (es, pt-PT): De € 74,00 por 5x de € 10,04 o € 44,40 pago único (40% OFF, ?off=ao1lb9ly&offDiscount=BYTE40)
   const promoActive = isPromotionActive();
   const basePrice = lang === 'pt-BR' ? PRICE_ORIGINAL.value : PRICE_INTL_ORIGINAL;
   const promo = lang === 'pt-BR'
@@ -115,13 +123,49 @@ export const useCurrency = (): ConvertedPrice => {
   const saveText = hasDiscount
     ? tr('{discount}% OFF (ECONOMIZE {amount})', { discount, amount: formatter.format(original - promo) })
     : tr('LICENÇA VITALÍCIA');
+
+  const installmentSuffix =
+    currency === 'BRL'
+      ? 'em 12x'
+      : lang === 'en'
+      ? 'in 5x'
+      : lang === 'es'
+      ? 'en 5x'
+      : 'em 5x';
+  const installmentSymbol =
+    currency === 'BRL' ? 'R$' : currency === 'USD' ? '$' : '€';
+  const installmentPrefixTight = currency === 'USD';
+  const installmentInt = currency === 'BRL' ? '9' : '10';
+  const installmentDec = currency === 'BRL' ? ',30' : currency === 'USD' ? '.04' : ',04';
+  const cashLead = lang === 'es' ? 'o' : lang === 'en' ? 'or' : 'ou';
+  const cashAmount =
+    currency === 'BRL' ? 'R$ 89,96' : currency === 'USD' ? '$44.40' : '€ 44,40';
+  const cashTail =
+    lang === 'pt-BR'
+      ? 'à vista'
+      : lang === 'es'
+      ? 'pago único'
+      : lang === 'en'
+      ? 'one-time'
+      : 'pagamento único';
+  const originalFormatted =
+    currency === 'EUR' ? '€ 74,00' : formatter.format(original);
+
   return {
     currency,
     symbol: number('currency'),
     promoInt: number('integer'),
     promoDec: number('decimal') + number('fraction'),
-    promoFormatted: formatter.format(promo),
-    original: formatter.format(original),
+    promoFormatted: currency === 'EUR' ? '€ 44,40' : formatter.format(promo),
+    original: originalFormatted,
+    installmentSuffix,
+    installmentSymbol,
+    installmentPrefixTight,
+    installmentInt,
+    installmentDec,
+    cashLead,
+    cashAmount,
+    cashTail,
     competitor: `${formatter.format(competitorMoVal)}${tr('/mês')} (${formatter.format(competitorYearVal)}${tr('/ano')})`,
     saveText,
     discountLabel,

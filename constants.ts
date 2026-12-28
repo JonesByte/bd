@@ -611,7 +611,7 @@ export const FEEDBACKS: FeedbackItem[] = [
   }
 ];
 
-export const PAYMENT_LINK_BASE = "https://pay.hotmart.com/S104243634I";
+export const PAYMENT_LINK_BASE = "https://pay.hotmart.com/S104243634I?off=r4wl4sf9";
 export const DISCOUNT_CODE = "BYTE38,80";
 export const DISCOUNT_CODE_INTL = "BYTE40";
 export const SCHEDULED_PROMO_PRICE = PRICE_PROMO;
@@ -682,8 +682,8 @@ export const getPromoPrice = () => getCurrentOffer().promoPrice;
 export const getDiscountLabel = () => getCurrentOffer().discountLabel;
 export const getDiscountPhrase = () => getCurrentOffer().discountPhrase;
 
-export const PAYMENT_LINK_EN = "https://pay.hotmart.com/S104243634I?off=s34fiz1b";
-export const PAYMENT_LINK_ES = "https://pay.hotmart.com/S104243634I?off=hka7j0bt";
+export const PAYMENT_LINK_EN = "https://pay.hotmart.com/S104243634I?off=c2xepkb5";
+export const PAYMENT_LINK_ES = "https://pay.hotmart.com/S104243634I?off=ao1lb9ly";
 
 export const withHotmartDiscount = (baseUrl: string, code?: string | null): string => {
   const url = new URL(baseUrl);

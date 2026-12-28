@@ -58,7 +58,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       secureNoticeSub: '*O download do instalador é liberado logo após o pagamento. Atualizações automáticas inclusas.',
       otherApps: 'Outros apps:',
       monthSub: '(assinaturas)',
-      oneTimePay: 'Pagamento único · Pix ou cartão pela Hotmart',
+      oneTimePay: 'Pagamento único · Pix ou cartão em até 12x pela Hotmart',
       guarantee: 'Garantia incondicional de 7 dias.',
     },
     faq: {
@@ -130,7 +130,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       secureNoticeSub: '*A transferência do instalador é disponibilizada logo após o pagamento. Atualizações automáticas incluídas.',
       otherApps: 'Outras aplicações:',
       monthSub: '(assinaturas)',
-      oneTimePay: 'Pagamento único · Cartão ou Pix pela Hotmart',
+      oneTimePay: 'Pagamento único · Cartão até 5x pela Hotmart',
       guarantee: 'Garantia incondicional de 7 dias.',
     },
     faq: {
@@ -202,7 +202,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       secureNoticeSub: '*Installer download is instantly available after payment. Automatic updates included.',
       otherApps: 'Other apps:',
       monthSub: '(monthly plans)',
-      oneTimePay: 'One-time payment · Instant checkout via Hotmart',
+      oneTimePay: 'One-time payment · Up to 5x via Hotmart',
       guarantee: '7-day 100% money back guarantee.',
     },
     faq: {
@@ -274,7 +274,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       secureNoticeSub: '*La descarga del instalador se habilita inmediatamente tras el pago. Actualizaciones automáticas.',
       otherApps: 'Otras apps:',
       monthSub: '(suscripciones)',
-      oneTimePay: 'Pago único · Checkout inmediato vía Hotmart',
+      oneTimePay: 'Pago único · Tarjeta hasta 5x vía Hotmart',
       guarantee: 'Garantía incondicional de 7 días.',
     },
     faq: {

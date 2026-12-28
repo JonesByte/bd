@@ -10,7 +10,9 @@ const applyHotmartCouponIfNeeded = (href: string): string => {
     const url = new URL(href);
     if (!isPromotionActive()) return href;
     if (url.searchParams.has('offDiscount')) return href;
-    const code = url.searchParams.has('off') ? DISCOUNT_CODE_INTL : DISCOUNT_CODE;
+    const off = url.searchParams.get('off');
+    const isIntlOff = off === 'c2xepkb5' || off === 'ao1lb9ly';
+    const code = isIntlOff ? DISCOUNT_CODE_INTL : DISCOUNT_CODE;
     return withHotmartDiscount(href, code);
   } catch {
     return href;
