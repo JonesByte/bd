@@ -302,7 +302,7 @@ export const getFaqs = (isMercadoPago = false, brazilPromoActive = true) => [
   },
   {
     question: "Não dá pra criar essas ferramentas de graça usando IA?",
-    answer: "Dá, sim — e pra uma tarefa bem simples isso até quebra um galho. O problema é o que ninguém conta antes de começar: **gerar o código é a parte fácil; deixar tudo estável e funcionando no meio de um projeto real é o que consome dias.**\n\nQuando você tem prazo de cliente estourando, um script improvisado vira mais uma dor de cabeça pra consertar: bug que aparece do nada, ferramenta que para de funcionar quando o Premiere ou o After Effects atualizam e até o risco de travar ou corromper um projeto importante na hora de entregar.\n\nNo Byte Downloader, eu já fiz essa parte pesada de engenharia, testes e correções por você. Em vez de perder tempo criando 1 ou 2 funções isoladas, você paga **uma única vez** pra já ter dezenas de recursos integrados no mesmo lugar, testados no dia a dia e sempre evoluindo — é instalar e focar no que realmente te traz retorno: editar mais rápido e entregar no prazo."
+    answer: "Até dá pra fazer algo bem básico, mas **gerar o código é a parte fácil. Difícil é deixar funcionando com qualidade sem quebrar no meio de um projeto.** Além do tempo perdido corrigindo bugs e atualizações do Premiere e After Effects, fazer algo nesse nível até com IA exige investir muito dinheiro em planos e créditos.\n\nNo Byte Downloader eu já banquei esse tempo e esse custo por você, sem repassar isso pro preço do acesso. Você paga **uma única vez**, por uma fração do que custou pra construir tudo isso, pra já ter 40+ recursos testados no mesmo lugar e focar só em editar e entregar mais rápido."
   },
   {
     question: "Como funciona a Licença Vitalícia?",

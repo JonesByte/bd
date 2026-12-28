@@ -107,12 +107,12 @@ export const Payment: React.FC<PaymentProps> = ({ isMercadoPago }) => {
                   <ul className="space-y-3.5">
                     {[
                       {
-                        lead: tr("App Windows 10/11 e macOS 13+ + Plugin Premiere Pro e After Effects"),
-                        rest: tr(" (arquivos compatíveis com CapCut, DaVinci e Vegas)"),
+                        lead: tr("App Windows e macOS + Plugin Premiere Pro e After Effects"),
+                        rest: tr(" (downloads compatíveis com CapCut, DaVinci e Vegas)"),
                       },
                       {
-                        lead: tr("Plugin Plus: Byte 3D Studio, Motion Tracker 60fps e Navegador HLS"),
-                        rest: tr(" (cenas 3D com render Alpha, rastreio de câmera e downloads no editor)"),
+                        lead: tr("Plugin Plus: Byte 3D Studio"),
+                        rest: tr(", Downloads dentro do Editor, Motion Tracker e Navegador no Plugin"),
                       },
                       {
                         lead: tr("Downloads em até 8K"),
