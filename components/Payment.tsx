@@ -91,7 +91,9 @@ export const Payment: React.FC<PaymentProps> = ({ isMercadoPago }) => {
             }}
             className="text-xs sm:text-sm md:text-[15.5px] text-white/80 max-w-2xl leading-relaxed"
           >
-            {tr("Enquanto você perde horas baixando, cortando e pagando assinaturas, 352+ editores já entregam mais rápido com tudo pronto no PC.")}
+            {tr("Enquanto você perde horas vibecodando, baixando, cortando e pagando assinaturas...")}
+            <br />
+            {tr("352+ editores já entregam mais rápido.")}
           </p>
 
           {/* 2. Bloco único unificado: 1 coluna no celular (< 768px) e 2 colunas adaptáveis a partir de md: (768px+) */}

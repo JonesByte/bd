@@ -71,7 +71,7 @@ const PLUS_MODES: PreviewTab[] = [
     id: 'builder3d',
     accent: '#FF5CA8',
     label: 'Byte 3D Studio',
-    desc: 'Editor 3D completo integrado ao seu editor: monte cenas, ilumine em PBR, anime na timeline de keyframes e renderize com fundo transparente direto pro Premiere e After.',
+    desc: 'Editor 3D integrado ao seu editor: monte cenas, ilumine, anime na timeline de keyframes e renderize direto pro Premiere e After.',
     img: `/bd/screenshots/v508/plugin/vice-week/15_builder3d_studio.webp?v=${PLUS_V}`,
   },
   {
@@ -133,7 +133,7 @@ const STUDIO_MODES: PreviewTab[] = [
     id: 'chat',
     accent: '#BD93F9',
     label: 'Assistente de IA',
-    desc: 'Programa e plugin conectados em tempo real via MCP: você pede em linguagem natural e a IA corta, aplica efeitos, ajusta áudio e executa comandos direto na timeline do Premiere e After Effects.',
+    desc: 'Programa e plugin conectados via MCP: você pede e a IA corta, aplica efeitos, ajusta áudio e executa comandos direto no Premiere e After Effects.',
     img: `/bd/screenshots/v508/programa/dracula/04_chat.webp?v=${BENTO_V}`,
   },
   {
