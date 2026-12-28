@@ -111,6 +111,10 @@ export const Payment: React.FC<PaymentProps> = ({ isMercadoPago }) => {
                         rest: tr(" (arquivos compatíveis com CapCut, DaVinci e Vegas)"),
                       },
                       {
+                        lead: tr("Plugin Plus: Byte 3D Studio, Motion Tracker 60fps e Navegador HLS"),
+                        rest: tr(" (cenas 3D com render Alpha, rastreio de câmera e downloads no editor)"),
+                      },
+                      {
                         lead: tr("Downloads em até 8K"),
                         rest: tr(", cortes de live e fila em lote"),
                       },
@@ -217,8 +221,8 @@ export const Payment: React.FC<PaymentProps> = ({ isMercadoPago }) => {
                 <p className="text-white/95 text-[13.5px] sm:text-[15px] font-medium leading-relaxed">
                   {t.pricing.oneTimePay}
                 </p>
-                <p className="text-xs sm:text-[13px] text-white/60 font-medium mt-1 mb-6 leading-snug">
-                  {tr("Menos que 2 meses de plugins por assinatura")}
+                <p className="text-xs sm:text-[13px] text-white/65 font-medium mt-1 mb-6 max-w-md leading-snug">
+                  {tr("Substitui 6+ ferramentas pagas (3D, Tracker, AutoCut, Upscale e Downloader) por um único valor")}
                 </p>
 
                 {/* Botão principal CTA: WCAG AA (>= 4.5:1), sans-serif Sentence case, 12px radius, 54px altura */}

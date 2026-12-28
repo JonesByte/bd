@@ -112,7 +112,12 @@ One of Byte Downloader's flagship capabilities is its **real-time bridge between
     - **Surgical Pre-Render (Turbo Dock)**: Pre-renders heavy timeline sections for smooth real-time playback (reversible in After Effects).
     - **Frame Snapshot PNG & Auto-Save**: Instant PNG frame export and automatic project saving.
 11. **Smart Import Hub (`11_importar`)**: Displays recent tasks from the Byte Downloader desktop app for 1-click import into organized project bins.
-12. **7 Plugin Visual Themes**: All 6 Byte themes (`Byte`, `Black`, `Red Laki`, `Hacker`, `Dracula`, `Vice Week`) plus a 7th exclusive **Native Premiere Pro (`Nativo`)** theme that blends seamlessly into Adobe's native UI.
+12. **Byte Downloader Plus Plugin & Fullscreen Byte 3D Studio (Included in the Same Lifetime License)**:
+    - **Embedded Multi-Tab Browser (`12_plus_navegar`)**: Full embedded Chromium browser inside Premiere Pro / After Effects with 4K HLS (`.m3u8`) / MP4 / photo / 3D model detection, gallery picker, cookies, and 1-click auto-import into organized timeline bins.
+    - **60fps AI Motion Tracker (`13_plus_tracker`)**: Ultra-precise sub-pixel & AI object motion tracking right inside Premiere/AE with 1-click presets (`Follow & Center`, `Smooth Cinema`, `Lock-On`, `Pin Layer/Text/Logo`, `Stabilize`, `Censor / Blur`), camera zoom, edge clamp, anchor pinning, and direct Byte 3D tracking sync.
+    - **Byte 3D Live Camera Preview & Project Hub (`14_plus_byte3d`)**: Real-time camera feed synced from Byte 3D Studio plus an organized 3D asset & PBR texture manager inside the editor.
+    - **Fullscreen Byte 3D Studio (`15_builder3d_studio`)**: Complete offline WebGL 3D studio built directly for video editors with 7 workspaces (`Model`, `Rig`, `Texture`, `Lighting`, `Animate`, `Smooth Curves`, `Render`), PCSS/HBAO+/SMAA/SSR/Bloom PBR rendering, 3D models & devices, video/image screen textures, Premiere-style multi-track keyframe timeline, `.GLB/.GLTF/.OBJ/.STL/.PLY` export, and direct Alpha transparency render straight to the Premiere/AE timeline.
+13. **7 Plugin Visual Themes (Main Plugin, Plus & Byte 3D Studio)**: All 6 Byte themes (`Byte`, `Black`, `Red Laki`, `Hacker`, `Dracula`, `Vice Week`) plus a 7th exclusive **Native Premiere Pro (`Nativo`)** theme that blends seamlessly into Adobe's native UI.
 
 ---
 

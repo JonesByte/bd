@@ -20,6 +20,7 @@ export interface ThemeData {
   description: string;
   screenshots: Screenshot[];
   pluginScreenshots: Screenshot[];
+  plusScreenshots: Screenshot[];
 }
 
 export interface ChatMessage {

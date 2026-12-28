@@ -205,6 +205,13 @@ const PLUGIN_SCREENS: ReadonlyArray<{ file: string; label: string; caption: stri
   { file: '11_importar', label: 'Importar', caption: 'Aba Importar Atualizada: Lista das últimas tarefas do app para importar direto no projeto.' }
 ];
 
+const PLUS_SCREENS: ReadonlyArray<{ file: string; label: string; caption: string }> = [
+  { file: '15_builder3d_studio', label: 'Byte 3D Studio', caption: 'Byte 3D Studio: editor 3D completo com luzes PBR, timeline de keyframes, Rig e render Alpha direto pro Premiere.' },
+  { file: '13_plus_tracker', label: 'Motion Tracker', caption: 'Motion Tracker IA: rastreamento 60fps com Seguir Câmera, Lock-On, Fixar Camada e Censura em 1 clique.' },
+  { file: '12_plus_navegar', label: 'Navegador Plus', caption: 'Navegador no Editor: navegue no YouTube e na web dentro do Premiere com detecção HLS 4K e auto-importação.' },
+  { file: '14_plus_byte3d', label: 'Byte 3D no Editor', caption: 'Byte 3D ao Vivo: prévia da câmera 3D sincronizada em tempo real dentro do Premiere e After Effects.' }
+];
+
 const createProgramScreenshots = (slug: string, idPrefix: string): Screenshot[] =>
   PROGRAM_SCREENS.map((item) => ({
     id: `${idPrefix}-prog-${item.file}`,
@@ -221,49 +228,63 @@ const createPluginScreenshots = (slug: string, idPrefix: string): Screenshot[] =
     caption: item.caption
   }));
 
-// Temas oficiais v5.0.8 (Programa Desktop + Plugin Premiere Pro 2026)
+const createPlusScreenshots = (slug: string, idPrefix: string): Screenshot[] =>
+  PLUS_SCREENS.map((item) => ({
+    id: `${idPrefix}-plus-${item.file}`,
+    url: `/bd/screenshots/v508/plugin/${slug}/${item.file}.webp?v=20261228-plus-3d-v2`,
+    label: item.label,
+    caption: item.caption
+  }));
+
+// Temas oficiais (Programa Desktop + Plugin Premiere Pro 2026 + Plugin Plus & Byte 3D Studio)
 export const THEMES: ThemeData[] = [
   {
     name: 'Byte',
     accent: '#00F0FF',
     description: 'A Identidade Principal. Azul marinho profundo com destaques em Ciano Neon e Roxo Elétrico.',
     screenshots: createProgramScreenshots('byte', 'byte'),
-    pluginScreenshots: createPluginScreenshots('byte', 'byte')
+    pluginScreenshots: createPluginScreenshots('byte', 'byte'),
+    plusScreenshots: createPlusScreenshots('byte', 'byte')
   },
   {
     name: 'Black',
     accent: '#E2E8F0',
     description: 'O Modo Noturno Puro. Preto absoluto com contornos limpos e foco total na mídia.',
     screenshots: createProgramScreenshots('black', 'black'),
-    pluginScreenshots: createPluginScreenshots('black', 'black')
+    pluginScreenshots: createPluginScreenshots('black', 'black'),
+    plusScreenshots: createPlusScreenshots('black', 'black')
   },
   {
     name: 'Red Laki',
     accent: '#FF2E4C',
     description: 'O Agressivo. Escuro intenso rasgado por contornos e ações em Vermelho Carmesim.',
     screenshots: createProgramScreenshots('red-laki', 'red'),
-    pluginScreenshots: createPluginScreenshots('red-laki', 'red')
+    pluginScreenshots: createPluginScreenshots('red-laki', 'red'),
+    plusScreenshots: createPlusScreenshots('red-laki', 'red')
   },
   {
     name: 'Hacker',
     accent: '#00FF66',
     description: 'Clássico Terminal. Fundo preto com contraste cirúrgico em Verde Neon.',
     screenshots: createProgramScreenshots('hacker', 'hacker'),
-    pluginScreenshots: createPluginScreenshots('hacker', 'hacker')
+    pluginScreenshots: createPluginScreenshots('hacker', 'hacker'),
+    plusScreenshots: createPlusScreenshots('hacker', 'hacker')
   },
   {
     name: 'Dracula',
     accent: '#BD93F9',
     description: 'O Queridinho dos Devs. Cinza-azulado profundo com acentos roxos e pastéis equilibrados.',
     screenshots: createProgramScreenshots('dracula', 'dracula'),
-    pluginScreenshots: createPluginScreenshots('dracula', 'dracula')
+    pluginScreenshots: createPluginScreenshots('dracula', 'dracula'),
+    plusScreenshots: createPlusScreenshots('dracula', 'dracula')
   },
   {
     name: 'Vice Week',
     accent: '#FF5CA8',
     description: 'Edição especial inspirada em GTA 6, com neon rosa, coral e roxo cinematográfico.',
     screenshots: createProgramScreenshots('vice-week', 'vice'),
-    pluginScreenshots: createPluginScreenshots('vice-week', 'vice')
+    pluginScreenshots: createPluginScreenshots('vice-week', 'vice'),
+    plusScreenshots: createPlusScreenshots('vice-week', 'vice')
   }
 ];
 
@@ -271,7 +292,8 @@ export const PLUGIN_NATIVE_THEME = {
   name: 'Nativo',
   accent: '#2D8CEB',
   description: 'Tema Nativo do Premiere Pro. Adapta-se exatamente às cores originais da interface do editor.',
-  pluginScreenshots: createPluginScreenshots('nativo', 'nativo')
+  pluginScreenshots: createPluginScreenshots('nativo', 'nativo'),
+  plusScreenshots: createPlusScreenshots('nativo', 'nativo')
 };
 export const getFaqs = (isMercadoPago = false, brazilPromoActive = true) => [
   {
@@ -298,7 +320,7 @@ export const getFaqs = (isMercadoPago = false, brazilPromoActive = true) => [
   },
   {
     question: "Serve para Premiere, After Effects, Resolve e Vegas?",
-    answer: "Sim! O Byte tem um plugin dedicado para Adobe Premiere Pro e After Effects (corte automático, 101+ transições, legendas e importação direta na timeline). Os arquivos gerados (MP4, WAV, MP3, JPG, PNG) também funcionam no DaVinci Resolve, Vegas, CapCut e qualquer editor."
+    answer: "Sim! O Byte inclui o Plugin Principal e o Plugin Plus para Adobe Premiere Pro e After Effects (AutoCut, 101+ transições, legendas, Motion Tracker 60fps, Navegador HLS e Byte 3D Studio com render Alpha, tudo incluso sem custo extra). Os arquivos gerados (MP4, MOV Alpha, WAV, MP3, JPG, PNG, GLB) também funcionam no DaVinci Resolve, Vegas, CapCut e qualquer editor."
   }
 ];
 

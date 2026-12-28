@@ -788,7 +788,7 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
             style={{ textWrap: 'balance' }}
             className="mx-auto mt-1.5 sm:mt-2 w-full max-w-[900px] text-[14px] sm:text-[16px] lg:text-[18.5px] leading-snug text-[#CBD5E1] px-2 lg:px-0"
           >
-            {tr("Downloads 8K, Upscale 4K, edição otimizada e com agentes de IA.")}{' '}
+            {tr("Downloads 8K, Upscale 4K, Motion Tracker, 3D Studio e agentes de IA.")}{' '}
             <span className="font-semibold text-white">{tr("Sem mensalidades.")}</span>
           </motion.p>
         </motion.div>

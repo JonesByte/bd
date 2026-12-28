@@ -12,6 +12,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { localizeScreenshotUrl } from '../constants';
 
 const BENTO_V = '20261214-upscale-v2';
+const PLUS_V = '20261228-plus-3d-v2';
 
 interface PreviewTab {
   id: string;
@@ -23,7 +24,7 @@ interface PreviewTab {
 
 type LightboxState =
   | { type: 'image'; title: string; desc: string; img: string; badge: string }
-  | { type: 'tabs'; group: 'plugin' | 'studio'; badge: string; index: number }
+  | { type: 'tabs'; group: 'plugin' | 'plus' | 'studio'; badge: string; index: number }
   | { type: 'upscale'; badge: string; title: string; desc: string }
   | null;
 
@@ -62,6 +63,37 @@ const PLUGIN_MODES: PreviewTab[] = [
     label: 'Áudio & Importação',
     desc: 'Baixe para a timeline, marque batidas, detecte momentos virais e mixe em LUFS no editor.',
     img: `/bd/screenshots/v508/plugin/red-laki/08_mixer.webp?v=${BENTO_V}`,
+  },
+];
+
+const PLUS_MODES: PreviewTab[] = [
+  {
+    id: 'builder3d',
+    accent: '#FF5CA8',
+    label: 'Byte 3D Studio',
+    desc: 'Editor 3D completo integrado ao seu editor: monte cenas, ilumine em PBR, anime na timeline de keyframes e renderize com fundo transparente direto pro Premiere e After.',
+    img: `/bd/screenshots/v508/plugin/vice-week/15_builder3d_studio.webp?v=${PLUS_V}`,
+  },
+  {
+    id: 'tracker',
+    accent: '#00F0FF',
+    label: 'Motion Tracker 60fps',
+    desc: 'Rastreie pessoas e objetos em 60fps com 1 clique: Seguir Câmera, Cinema Suave, Lock-On, Fixar Texto/Logo, Estabilizar e Censura automática.',
+    img: `/bd/screenshots/v508/plugin/byte/13_plus_tracker.webp?v=${PLUS_V}`,
+  },
+  {
+    id: 'navegar',
+    accent: '#BD93F9',
+    label: 'Navegador no Editor',
+    desc: 'Navegador completo com abas dentro do Premiere: detecta vídeos HLS em 4K, fotos e modelos 3D e baixa direto para sua timeline.',
+    img: `/bd/screenshots/v508/plugin/dracula/12_plus_navegar.webp?v=${PLUS_V}`,
+  },
+  {
+    id: 'byte3d-live',
+    accent: '#FF2E4C',
+    label: 'Prévia 3D ao Vivo',
+    desc: 'Acompanhe a câmera do Byte 3D Studio em tempo real dentro do Premiere, organize modelos 3D e texturas no Projeto e envie renders Alpha em 1 clique.',
+    img: `/bd/screenshots/v508/plugin/red-laki/14_plus_byte3d.webp?v=${PLUS_V}`,
   },
 ];
 
@@ -289,6 +321,7 @@ const SectionAccent: React.FC<{ accent: string; minimal?: boolean }> = ({ accent
 export const Features: React.FC = () => {
   const { lang, tr } = useLanguage();
   const [activePluginIdx, setActivePluginIdx] = useState(0);
+  const [activePlusIdx, setActivePlusIdx] = useState(0);
   const [activeMediaIdx, setActiveMediaIdx] = useState(0);
   const [activeStudioIdx, setActiveStudioIdx] = useState(0);
   const [downloadSlide, setDownloadSlide] = useState<0 | 1>(0);
@@ -297,6 +330,10 @@ export const Features: React.FC = () => {
 
   const pluginModes = useMemo(
     () => PLUGIN_MODES.map((m) => ({ ...m, img: localizeScreenshotUrl(m.img, lang) })),
+    [lang]
+  );
+  const plusModes = useMemo(
+    () => PLUS_MODES.map((m) => ({ ...m, img: localizeScreenshotUrl(m.img, lang) })),
     [lang]
   );
   const mediaModes = useMemo(
@@ -310,8 +347,18 @@ export const Features: React.FC = () => {
   const videos8kImg = localizeScreenshotUrl(`/bd/screenshots/v508/programa/byte/01_videos.webp?v=${BENTO_V}`, lang);
 
   const activePlugin = pluginModes[activePluginIdx];
+  const activePlus = plusModes[activePlusIdx];
   const activeMedia = mediaModes[activeMediaIdx];
   const activeStudio = studioModes[activeStudioIdx];
+
+  const getLightboxTabList = (group: 'plugin' | 'plus' | 'studio') =>
+    group === 'plugin' ? pluginModes : group === 'plus' ? plusModes : studioModes;
+
+  const setGroupTabIdx = (group: 'plugin' | 'plus' | 'studio', idx: number) => {
+    if (group === 'plugin') setActivePluginIdx(idx);
+    else if (group === 'plus') setActivePlusIdx(idx);
+    else setActiveStudioIdx(idx);
+  };
 
   useEffect(() => {
     if (!lightbox) return;
@@ -326,12 +373,11 @@ export const Features: React.FC = () => {
       if (e.key === 'Escape') {
         setLightbox(null);
       } else if (lightbox.type === 'tabs' && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
-        const list = lightbox.group === 'plugin' ? pluginModes : studioModes;
+        const list = getLightboxTabList(lightbox.group);
         const delta = e.key === 'ArrowRight' ? 1 : -1;
         const nextIdx = (lightbox.index + delta + list.length) % list.length;
         setLightbox({ ...lightbox, index: nextIdx });
-        if (lightbox.group === 'plugin') setActivePluginIdx(nextIdx);
-        else setActiveStudioIdx(nextIdx);
+        setGroupTabIdx(lightbox.group, nextIdx);
       }
     };
 
@@ -347,11 +393,10 @@ export const Features: React.FC = () => {
 
   const navigateLightboxTab = (delta: number) => {
     if (!lightbox || lightbox.type !== 'tabs') return;
-    const list = lightbox.group === 'plugin' ? pluginModes : studioModes;
+    const list = getLightboxTabList(lightbox.group);
     const nextIdx = (lightbox.index + delta + list.length) % list.length;
     setLightbox({ ...lightbox, index: nextIdx });
-    if (lightbox.group === 'plugin') setActivePluginIdx(nextIdx);
-    else setActiveStudioIdx(nextIdx);
+    setGroupTabIdx(lightbox.group, nextIdx);
   };
 
   return (
@@ -506,10 +551,10 @@ export const Features: React.FC = () => {
       </div>
 
       {/* =========================================================
-          02 — 4K & DOWNLOADS (Mesma estrutura modular de 01 e 03: 8 cols palco gigante + 4 cols módulos)
+          02 — PLUGIN PLUS & BYTE 3D STUDIO (8 cols mídia gigante à esquerda + 4 cols módulos à direita)
          ========================================================= */}
-      <div className="relative py-10 md:py-14 overflow-hidden" style={{ backgroundColor: '#0a0716' }}>
-        <SectionAccent accent={activeMedia.accent} minimal />
+      <div id="plus-3d" className="relative py-10 md:py-14 overflow-hidden" style={{ backgroundColor: '#070917' }}>
+        <SectionAccent accent={activePlus.accent} minimal />
 
         <div className="w-full max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-14 2xl:px-20 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-12 items-start lg:items-center">
@@ -520,6 +565,169 @@ export const Features: React.FC = () => {
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.6 }}
               className="lg:col-span-8 min-w-0 order-2 lg:order-1 space-y-3"
+            >
+              <div
+                onClick={() =>
+                  setLightbox({
+                    type: 'tabs',
+                    group: 'plus',
+                    badge: tr('02 · Plugin Plus & 3D Studio'),
+                    index: activePlusIdx,
+                  })
+                }
+                className="group/media relative w-full aspect-video rounded-lg overflow-hidden ring-1 ring-white/10 bg-[#040914] cursor-zoom-in"
+                style={{ borderColor: `${activePlus.accent}35`, transition: 'border-color .6s ease' }}
+              >
+                <AnimatePresence initial={false}>
+                  <motion.img
+                    key={activePlus.id}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.28, ease: [0.25, 0.46, 0.45, 0.94] }}
+                    src={activePlus.img}
+                    alt={tr(activePlus.label)}
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 w-full h-full object-cover block"
+                  />
+                </AnimatePresence>
+
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setLightbox({
+                      type: 'tabs',
+                      group: 'plus',
+                      badge: tr('02 · Plugin Plus & 3D Studio'),
+                      index: activePlusIdx,
+                    });
+                  }}
+                  className="absolute top-4 right-4 w-10 h-10 rounded-full bg-[#050C16]/75 hover:bg-byte-cyan hover:text-[#050C16] border border-white/15 hover:border-byte-cyan text-white flex items-center justify-center backdrop-blur-md opacity-80 group-hover/media:opacity-100 transition-all duration-200 cursor-pointer"
+                  aria-label={tr('Ver imagem em tela cheia')}
+                  title={tr('Tela cheia')}
+                >
+                  <Maximize2 className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="grid grid-cols-4 gap-2">
+                {plusModes.map((m, idx) => {
+                  const selected = idx === activePlusIdx;
+                  return (
+                    <button
+                      key={m.id}
+                      type="button"
+                      onClick={() => setActivePlusIdx(idx)}
+                      style={selected ? ({ ['--tw-ring-color' as string]: m.accent } as React.CSSProperties) : undefined}
+                      className={`relative aspect-video rounded overflow-hidden transition-all duration-200 cursor-pointer ${
+                        selected
+                          ? 'ring-2 opacity-100'
+                          : 'ring-1 ring-white/10 opacity-40 hover:opacity-80'
+                      }`}
+                      aria-label={tr(m.label)}
+                    >
+                      <img src={m.img} alt={tr(m.label)} loading="lazy" className="w-full h-full object-cover" />
+                    </button>
+                  );
+                })}
+              </div>
+            </motion.div>
+
+            {/* Texto + 4 módulos clicáveis à direita (4 cols) */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.55 }}
+              className="lg:col-span-4 min-w-0 order-1 lg:order-2 space-y-5 xl:space-y-6"
+            >
+              <div style={{ containerType: 'inline-size' }}>
+                <span className="block text-[11px] sm:text-xs xl:text-[13px] font-tech font-semibold uppercase tracking-[0.18em] xl:tracking-[0.22em] mb-2.5 xl:mb-3 transition-colors duration-500" style={{ color: activePlus.accent }}>
+                  {tr('02 · Plugin Plus & 3D Studio')}
+                </span>
+                <h2
+                  style={{ fontSize: 'clamp(1.75rem, 11cqi, 3.2rem)' }}
+                  className="font-tech font-black text-white uppercase tracking-tight leading-[1.02] mb-3 xl:mb-4 break-words"
+                >
+                  {tr('3D & TRACKER')}
+                </h2>
+                <div className="grid">
+                  {plusModes.map((m, idx) => (
+                    <p
+                      key={m.id}
+                      aria-hidden={idx !== activePlusIdx}
+                      className={`col-start-1 row-start-1 text-sm sm:text-[15px] xl:text-[17px] text-gray-400 leading-relaxed transition-opacity duration-200 ${
+                        idx === activePlusIdx ? 'opacity-100' : 'opacity-0 pointer-events-none select-none'
+                      }`}
+                    >
+                      {tr(m.desc)}
+                    </p>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex lg:flex-col gap-5 lg:gap-0 lg:space-y-0.5 xl:space-y-1 pt-1 overflow-x-auto lg:overflow-visible no-scrollbar border-b border-white/10 lg:border-b-0 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0 touch-pan-x">
+                {plusModes.map((m, idx) => {
+                  const selected = idx === activePlusIdx;
+                  return (
+                    <button
+                      key={m.id}
+                      type="button"
+                      onClick={(e) => {
+                        setActivePlusIdx(idx);
+                        if (window.innerWidth < 1024) {
+                          e.currentTarget.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                        }
+                      }}
+                      style={selected ? { borderColor: m.accent } : undefined}
+                      className={`shrink-0 whitespace-nowrap lg:whitespace-normal lg:w-full pb-2.5 lg:pb-0 lg:py-2.5 xl:py-3 lg:pl-3.5 xl:pl-4 -mb-px lg:mb-0 text-left text-[14.5px] sm:text-[15px] xl:text-[17px] font-semibold border-b-2 lg:border-b-0 lg:border-l-2 transition-all duration-200 cursor-pointer ${
+                        selected
+                          ? 'text-white'
+                          : 'border-transparent lg:border-white/10 text-gray-500 hover:text-gray-200 lg:hover:border-white/30'
+                      }`}
+                    >
+                      {tr(m.label)}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="grid grid-cols-3 gap-2 sm:gap-4 pt-3.5 xl:pt-4 border-t border-white/10">
+                <div className="min-w-0">
+                  <span className="block text-xl sm:text-2xl xl:text-3xl font-tech font-black text-[#ff5ea8] leading-none">3D</span>
+                  <span className="text-[11px] text-gray-500 mt-1 block">{tr('Render Alpha')}</span>
+                </div>
+                <div className="min-w-0">
+                  <span className="block text-xl sm:text-2xl xl:text-3xl font-tech font-black text-byte-cyan leading-none">60fps</span>
+                  <span className="text-[11px] text-gray-500 mt-1 block">{tr('Tracker IA')}</span>
+                </div>
+                <div className="min-w-0">
+                  <span className="block text-xl sm:text-2xl xl:text-3xl font-tech font-black text-white leading-none">100%</span>
+                  <span className="text-[11px] text-gray-500 mt-1 block">{tr('Incluso')}</span>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </div>
+
+      {/* =========================================================
+          03 — 4K & DOWNLOADS (4 cols módulos à esquerda + 8 cols palco gigante à direita — alternando com 02)
+         ========================================================= */}
+      <div className="relative py-10 md:py-14 overflow-hidden" style={{ backgroundColor: '#0a0716' }}>
+        <SectionAccent accent={activeMedia.accent} minimal />
+
+        <div className="w-full max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-14 2xl:px-20 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-12 items-start lg:items-center">
+            {/* Mídia gigante (8 cols) à direita — alternando com 02 */}
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.6 }}
+              className="lg:col-span-8 min-w-0 order-2 lg:order-2 space-y-3"
             >
               {/* Legenda do criador acima do palco (altura reservada fixa para 0px de pulo ao alternar módulos) */}
               <div
@@ -553,7 +761,7 @@ export const Features: React.FC = () => {
                   onOpenFullscreen={() =>
                     setLightbox({
                       type: 'upscale',
-                      badge: tr('02 · Downloads 8K & 4K por IA'),
+                      badge: tr('03 · Downloads 8K & 4K por IA'),
                       title: tr('4K POR IA'),
                       desc: tr('Arraste para comparar a imagem original (400p) com o resultado em 16x IA + Nitidez Pro.'),
                     })
@@ -675,7 +883,7 @@ export const Features: React.FC = () => {
                       e.stopPropagation();
                       setLightbox({
                         type: 'image',
-                        badge: tr('02 · Downloads 8K & 4K por IA'),
+                        badge: tr('03 · Downloads 8K & 4K por IA'),
                         title: tr('DOWNLOADS 8K'),
                         desc: tr('Vários links em fila, recorte de lives ao vivo, fotos em lote e navegador integrado para sites com login.'),
                         img: videos8kImg,
@@ -695,7 +903,7 @@ export const Features: React.FC = () => {
                   onClick={() =>
                     setLightbox({
                       type: 'image',
-                      badge: tr('02 · Downloads 8K & 4K por IA'),
+                      badge: tr('03 · Downloads 8K & 4K por IA'),
                       title: tr(activeMedia.label),
                       desc: tr(activeMedia.desc),
                       img: activeMedia.img,
@@ -717,7 +925,7 @@ export const Features: React.FC = () => {
                       e.stopPropagation();
                       setLightbox({
                         type: 'image',
-                        badge: tr('02 · Downloads 8K & 4K por IA'),
+                        badge: tr('03 · Downloads 8K & 4K por IA'),
                         title: tr(activeMedia.label),
                         desc: tr(activeMedia.desc),
                         img: activeMedia.img,
@@ -756,17 +964,17 @@ export const Features: React.FC = () => {
               </div>
             </motion.div>
 
-            {/* Texto + módulos clicáveis à direita (4 cols — igual 01 e 03) */}
+            {/* Texto + módulos clicáveis à esquerda (4 cols — alternando com 02) */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.55 }}
-              className="lg:col-span-4 min-w-0 order-1 lg:order-2 space-y-5 xl:space-y-6"
+              className="lg:col-span-4 min-w-0 order-1 lg:order-1 space-y-5 xl:space-y-6"
             >
               <div style={{ containerType: 'inline-size' }}>
                 <span className="block text-[11px] sm:text-xs xl:text-[13px] font-tech font-semibold uppercase tracking-[0.18em] xl:tracking-[0.22em] mb-2.5 xl:mb-3 transition-colors duration-500" style={{ color: activeMedia.accent }}>
-                  {tr('02 · Downloads 8K & 4K por IA')}
+                  {tr('03 · Downloads 8K & 4K por IA')}
                 </span>
                 <h2
                   style={{ fontSize: 'clamp(1.7rem, 10cqi, 3.1rem)' }}
@@ -835,23 +1043,23 @@ export const Features: React.FC = () => {
       </div>
 
       {/* =========================================================
-          03 — ESTÚDIO & IA (4 cols módulos à esquerda + 8 cols tela gigante à direita — alternando com 02)
+          04 — ESTÚDIO & IA (8 cols mídia gigante à esquerda + 4 cols módulos à direita — alternando com 03)
          ========================================================= */}
       <div id="studio-ai" className="relative pt-10 md:pt-14 pb-5 md:pb-6 overflow-hidden" style={{ backgroundColor: '#080a1e' }}>
         <SectionAccent accent={activeStudio.accent} />
         <div className="w-full max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-14 2xl:px-20 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-12 items-start lg:items-center">
-            {/* Texto + módulos à esquerda (4 cols) */}
+            {/* Texto + módulos à direita (4 cols) */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.55 }}
-              className="lg:col-span-4 min-w-0 space-y-5 xl:space-y-6"
+              className="lg:col-span-4 min-w-0 order-1 lg:order-2 space-y-5 xl:space-y-6"
             >
               <div style={{ containerType: 'inline-size' }}>
                 <span className="block text-[11px] sm:text-xs xl:text-[13px] font-tech font-semibold uppercase tracking-[0.18em] xl:tracking-[0.22em] mb-2.5 xl:mb-3 transition-colors duration-500" style={{ color: activeStudio.accent }}>
-                  {tr('03 · Estúdio integrado')}
+                  {tr('04 · Estúdio integrado')}
                 </span>
                 <h2
                   style={{ fontSize: 'clamp(1.85rem, 11.5cqi, 3.4rem)' }}
@@ -901,20 +1109,20 @@ export const Features: React.FC = () => {
               </div>
             </motion.div>
 
-            {/* Mídia gigante (8 cols) à direita */}
+            {/* Mídia gigante (8 cols) à esquerda */}
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.6 }}
-              className="lg:col-span-8 min-w-0 space-y-3"
+              className="lg:col-span-8 min-w-0 order-2 lg:order-1 space-y-3"
             >
               <div
                 onClick={() =>
                   setLightbox({
                     type: 'tabs',
                     group: 'studio',
-                    badge: tr('03 · Estúdio integrado'),
+                    badge: tr('04 · Estúdio integrado'),
                     index: activeStudioIdx,
                   })
                 }
@@ -942,7 +1150,7 @@ export const Features: React.FC = () => {
                     setLightbox({
                       type: 'tabs',
                       group: 'studio',
-                      badge: tr('03 · Estúdio integrado'),
+                      badge: tr('04 · Estúdio integrado'),
                       index: activeStudioIdx,
                     });
                   }}
@@ -1012,10 +1220,7 @@ export const Features: React.FC = () => {
                       </span>
                       <h3 className="text-base sm:text-2xl font-tech font-black uppercase tracking-wide text-white truncate">
                         {lightbox.type === 'tabs'
-                          ? tr(
-                              (lightbox.group === 'plugin' ? pluginModes : studioModes)[lightbox.index]
-                                .label
-                            )
+                          ? tr(getLightboxTabList(lightbox.group)[lightbox.index].label)
                           : lightbox.title}
                       </h3>
                     </div>
@@ -1043,7 +1248,7 @@ export const Features: React.FC = () => {
                   )}
 
                   {lightbox.type === 'tabs' && (() => {
-                    const list = lightbox.group === 'plugin' ? pluginModes : studioModes;
+                    const list = getLightboxTabList(lightbox.group);
                     const current = list[lightbox.index];
                     return (
                       <div className="flex flex-col gap-2.5 min-h-0">
@@ -1080,8 +1285,7 @@ export const Features: React.FC = () => {
                                 type="button"
                                 onClick={() => {
                                   setLightbox({ ...lightbox, index: idx });
-                                  if (lightbox.group === 'plugin') setActivePluginIdx(idx);
-                                  else setActiveStudioIdx(idx);
+                                  setGroupTabIdx(lightbox.group, idx);
                                 }}
                                 className={`px-3 py-1.5 rounded-sm text-xs font-tech font-bold uppercase tracking-wider border transition-all cursor-pointer ${
                                   selected
@@ -1100,10 +1304,7 @@ export const Features: React.FC = () => {
 
                   <p className="text-xs sm:text-sm text-gray-300 leading-relaxed max-w-3xl shrink-0">
                     {lightbox.type === 'tabs'
-                      ? tr(
-                          (lightbox.group === 'plugin' ? pluginModes : studioModes)[lightbox.index]
-                            .desc
-                        )
+                      ? tr(getLightboxTabList(lightbox.group)[lightbox.index].desc)
                       : lightbox.desc}
                   </p>
                 </motion.div>

@@ -2,7 +2,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { THEMES, PLUGIN_NATIVE_THEME, localizeScreenshots } from '../constants';
-import { ChevronLeft, ChevronRight, Maximize2, Monitor, Download, Play, Image as ImageIcon, Cpu, Settings, Search, CheckCircle2, X, Layers, Clapperboard, Palette } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Maximize2, Monitor, Download, Play, Image as ImageIcon, Cpu, Settings, Search, CheckCircle2, X, Layers, Clapperboard, Palette, Box } from 'lucide-react';
 import { motion, AnimatePresence, useInView } from 'framer-motion';
 import { useAppVersion } from '../hooks/useAppVersion';
 
@@ -189,7 +189,7 @@ const UISimulation: React.FC<{ index: number }> = ({ index }) => {
 
 export const Showcase: React.FC<{ currentThemeIndex: number, setCurrentThemeIndex: (index: number) => void }> = ({ currentThemeIndex, setCurrentThemeIndex }) => {
   const { lang, tr } = useLanguage();
-  const [viewMode, setViewMode] = useState<'programa' | 'plugin'>('programa');
+  const [viewMode, setViewMode] = useState<'programa' | 'plugin' | 'plus'>('programa');
   const [useNativePluginTheme, setUseNativePluginTheme] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [imageErrors, setImageErrors] = useState<Record<string, boolean>>({});
@@ -202,14 +202,19 @@ export const Showcase: React.FC<{ currentThemeIndex: number, setCurrentThemeInde
 
   const safeThemeIndex = currentThemeIndex < THEMES.length ? currentThemeIndex : 0;
   const desktopTheme = THEMES[safeThemeIndex];
-  const isNativeActive = viewMode === 'plugin' && useNativePluginTheme;
+  const supportsNativeTheme = viewMode === 'plugin' || viewMode === 'plus';
+  const isNativeActive = supportsNativeTheme && useNativePluginTheme;
   const activeAccent = isNativeActive ? PLUGIN_NATIVE_THEME.accent : desktopTheme.accent;
   const currentScreenshots = localizeScreenshots(
     viewMode === 'programa'
       ? desktopTheme.screenshots
-      : isNativeActive
-        ? PLUGIN_NATIVE_THEME.pluginScreenshots
-        : desktopTheme.pluginScreenshots,
+      : viewMode === 'plus'
+        ? isNativeActive
+          ? PLUGIN_NATIVE_THEME.plusScreenshots
+          : desktopTheme.plusScreenshots
+        : isNativeActive
+          ? PLUGIN_NATIVE_THEME.pluginScreenshots
+          : desktopTheme.pluginScreenshots,
     lang
   );
   const safeIndex = currentIndex < currentScreenshots.length ? currentIndex : 0;
@@ -337,7 +342,7 @@ export const Showcase: React.FC<{ currentThemeIndex: number, setCurrentThemeInde
     setUseNativePluginTheme(true);
   };
 
-  const handleModeChange = (mode: 'programa' | 'plugin') => {
+  const handleModeChange = (mode: 'programa' | 'plugin' | 'plus') => {
     if (mode === viewMode) return;
     setViewMode(mode);
     if (mode === 'programa') setUseNativePluginTheme(false);
@@ -388,17 +393,17 @@ export const Showcase: React.FC<{ currentThemeIndex: number, setCurrentThemeInde
         >
           {/* Barra superior minimalista — em 1 linha limpa no desktop */}
           <div className="flex flex-col lg:flex-row items-center justify-between gap-3 mb-4 px-1">
-            <div className="inline-flex items-center gap-4 sm:gap-5 shrink-0">
+            <div className="flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-5 gap-y-2 shrink-0">
               <button
                 type="button"
                 onClick={() => handleModeChange('programa')}
-                className={`inline-flex items-center gap-2 text-sm font-bold tracking-wide whitespace-nowrap transition-colors duration-200 cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 text-sm font-bold tracking-wide whitespace-nowrap transition-colors duration-200 cursor-pointer ${
                   viewMode === 'programa'
                     ? 'text-byte-cyan'
                     : 'text-white/50 hover:text-white'
                 }`}
               >
-                <Layers size={17} className="shrink-0" />
+                <Layers size={16} className="shrink-0" />
                 <span>{tr("Programa")}</span>
                 <span className={`font-mono text-xs ${viewMode === 'programa' ? 'text-byte-cyan/75' : 'text-white/35'}`}>
                   {desktopTheme.screenshots.length}
@@ -408,23 +413,39 @@ export const Showcase: React.FC<{ currentThemeIndex: number, setCurrentThemeInde
               <button
                 type="button"
                 onClick={() => handleModeChange('plugin')}
-                className={`inline-flex items-center gap-2 text-sm font-bold tracking-wide whitespace-nowrap transition-colors duration-200 cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 text-sm font-bold tracking-wide whitespace-nowrap transition-colors duration-200 cursor-pointer ${
                   viewMode === 'plugin'
                     ? 'text-byte-cyan'
                     : 'text-white/50 hover:text-white'
                 }`}
               >
-                <Clapperboard size={17} className="shrink-0" />
-                <span>{tr("Plugin Premiere & AE")}</span>
+                <Clapperboard size={16} className="shrink-0" />
+                <span>{tr("Plugin")}</span>
                 <span className={`font-mono text-xs ${viewMode === 'plugin' ? 'text-byte-cyan/75' : 'text-white/35'}`}>
                   {desktopTheme.pluginScreenshots.length}
+                </span>
+              </button>
+              <span className="w-px h-4 bg-white/15 shrink-0" aria-hidden="true" />
+              <button
+                type="button"
+                onClick={() => handleModeChange('plus')}
+                className={`inline-flex items-center gap-1.5 text-sm font-bold tracking-wide whitespace-nowrap transition-colors duration-200 cursor-pointer ${
+                  viewMode === 'plus'
+                    ? 'text-byte-cyan'
+                    : 'text-white/75 hover:text-white'
+                }`}
+              >
+                <Box size={16} className={`shrink-0 ${viewMode === 'plus' ? 'text-byte-cyan' : 'text-[#FF5CA8]'}`} />
+                <span>{tr("Plus & 3D Studio")}</span>
+                <span className={`font-mono text-xs ${viewMode === 'plus' ? 'text-byte-cyan/75' : 'text-[#FF5CA8]/80'}`}>
+                  {desktopTheme.plusScreenshots.length}
                 </span>
               </button>
             </div>
 
             {/* Seletor de temas limpo — pills clicáveis em linha única */}
             <div className="flex flex-wrap lg:flex-nowrap items-center justify-center gap-1.5">
-              {viewMode === 'plugin' && (
+              {supportsNativeTheme && (
                 <button
                   type="button"
                   onClick={handleSelectNativePluginTheme}
