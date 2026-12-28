@@ -301,6 +301,10 @@ export const getFaqs = (isMercadoPago = false, brazilPromoActive = true) => [
     answer: "Porque o processamento pesado (cortes, conversões, áudio e Upscale) roda direto no seu próprio computador, sem depender de servidores pagos na nuvem pra cada uso. Em vez de cobrar assinatura mensal como a maioria das ferramentas de edição, você paga uma única vez pela licença vitalícia, com updates incluídos e 7 dias de garantia pela Hotmart."
   },
   {
+    question: "Não dá pra criar essas ferramentas de graça usando IA?",
+    answer: "Dá, sim — e pra uma tarefa bem simples isso até quebra um galho. O problema é o que ninguém conta antes de começar: **gerar o código é a parte fácil; deixar tudo estável e funcionando no meio de um projeto real é o que consome dias.**\n\nQuando você tem prazo de cliente estourando, um script improvisado vira mais uma dor de cabeça pra consertar: bug que aparece do nada, ferramenta que para de funcionar quando o Premiere ou o After Effects atualizam e até o risco de travar ou corromper um projeto importante na hora de entregar.\n\nNo Byte Downloader, eu já fiz essa parte pesada de engenharia, testes e correções por você. Em vez de perder tempo criando 1 ou 2 funções isoladas, você paga **uma única vez** pra já ter dezenas de recursos integrados no mesmo lugar, testados no dia a dia e sempre evoluindo — é instalar e focar no que realmente te traz retorno: editar mais rápido e entregar no prazo."
+  },
+  {
     question: "Como funciona a Licença Vitalícia?",
     answer: "Você paga uma única vez e o Byte Downloader é seu para sempre. Não há mensalidades, cobranças recorrentes ou taxas extras para futuras atualizações."
   },

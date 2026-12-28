@@ -16,6 +16,31 @@ export const FAQ: React.FC<FAQProps> = ({ isMercadoPago }) => {
   const faqs = getFaqs(activeIsMercadoPago, lang !== 'pt-BR' || pricing.hasDiscount);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
+  const renderInlineBold = (text: string) =>
+    text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
+      part.startsWith('**') && part.endsWith('**') ? (
+        <strong key={i} className="font-semibold text-gray-200">
+          {part.slice(2, -2)}
+        </strong>
+      ) : (
+        <React.Fragment key={i}>{part}</React.Fragment>
+      )
+    );
+
+  const renderAnswerContent = (rawAnswer: string) => {
+    const paragraphs = rawAnswer.split(/\n\n+/);
+    if (paragraphs.length === 1) {
+      return renderInlineBold(tr(rawAnswer));
+    }
+    return (
+      <div className="space-y-4">
+        {paragraphs.map((paragraph, pIdx) => (
+          <p key={pIdx}>{renderInlineBold(tr(paragraph))}</p>
+        ))}
+      </div>
+    );
+  };
+
   return (
     <section id="faq" className="py-10 md:py-14 bg-[#050C16] relative overflow-hidden">
       <div className="w-full max-w-3xl mx-auto px-4 sm:px-6 relative z-10">
@@ -72,7 +97,7 @@ export const FAQ: React.FC<FAQProps> = ({ isMercadoPago }) => {
                       className="overflow-hidden"
                     >
                       <div className="pb-6 sm:pb-7 pr-8 text-gray-400 text-base sm:text-[17px] leading-relaxed whitespace-pre-line">
-                        {tr(faq.answer)}
+                        {renderAnswerContent(faq.answer)}
                         {faq.sources && (
                           <span className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs sm:text-sm">
                             {faq.sources
