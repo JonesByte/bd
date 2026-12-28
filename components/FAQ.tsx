@@ -125,7 +125,7 @@ export const FAQ: React.FC<FAQProps> = ({ isMercadoPago }) => {
         </div>
 
         {/* Fechamento final pós-FAQ (empurrão decisivo sem sair da identidade da marca) */}
-        <div className="mt-12 pt-10 border-t border-white/[0.08] text-center flex flex-col items-center">
+        <div className="mt-12 sm:mt-14 text-center flex flex-col items-center">
           <h3
             style={{ textWrap: 'balance' }}
             className="font-tech font-black text-white uppercase tracking-tight leading-[1.08] text-2xl sm:text-3xl md:text-[34px] max-w-2xl mb-3"
