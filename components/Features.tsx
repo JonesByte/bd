@@ -77,7 +77,7 @@ const PLUS_MODES: PreviewTab[] = [
   {
     id: 'tracker',
     accent: '#00F0FF',
-    label: 'Motion Tracker 60fps',
+    label: 'Motion Tracker',
     desc: 'Rastreie pessoas e objetos em 60fps com 1 clique: Seguir Câmera, Cinema Suave, Lock-On, Fixar Texto/Logo, Estabilizar e Censura automática.',
     img: `/bd/screenshots/v508/plugin/byte/13_plus_tracker.webp?v=${PLUS_V}`,
   },

@@ -262,7 +262,7 @@ export const Payment: React.FC<PaymentProps> = ({ isMercadoPago }) => {
 
                   <div className="mt-[10px] inline-flex items-center justify-center gap-[6px] px-[12px] py-[6px] rounded-[8px] bg-white/[0.03] border border-white/[0.08] text-xs text-white/80 font-medium leading-snug">
                     <ShieldCheck size={14} className="text-byte-cyan shrink-0" />
-                    <span>{tr("7 dias de garantia — reembolso 100% sem burocracia")}</span>
+                    <span>{tr("7 Dias de Garantia, teste ou reembolso 100%")}</span>
                   </div>
                 </div>
 

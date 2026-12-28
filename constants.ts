@@ -155,7 +155,7 @@ export const FEATURES: Feature[] = [
     icon: 'box'
   }
 ];
-const SCREENSHOT_ASSET_VERSION = '20261208-header-align';
+const SCREENSHOT_ASSET_VERSION = '20261228-fx-group-turbo';
 
 export const localizeScreenshotUrl = (url: string, lang?: string): string => {
   if (lang === 'en' || lang === 'es') {
