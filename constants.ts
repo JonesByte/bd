@@ -206,10 +206,10 @@ const PLUGIN_SCREENS: ReadonlyArray<{ file: string; label: string; caption: stri
 ];
 
 const PLUS_SCREENS: ReadonlyArray<{ file: string; label: string; caption: string }> = [
-  { file: '15_builder3d_studio', label: 'Byte 3D Studio', caption: 'Byte 3D Studio: editor 3D completo com luzes PBR, timeline de keyframes, Rig e render Alpha direto pro Premiere.' },
-  { file: '13_plus_tracker', label: 'Motion Tracker', caption: 'Motion Tracker IA: rastreamento 60fps com Seguir Câmera, Lock-On, Fixar Camada e Censura em 1 clique.' },
   { file: '12_plus_navegar', label: 'Navegador Plus', caption: 'Navegador no Editor: navegue no YouTube e na web dentro do Premiere com detecção HLS 4K e auto-importação.' },
-  { file: '14_plus_byte3d', label: 'Byte 3D no Editor', caption: 'Byte 3D ao Vivo: prévia da câmera 3D sincronizada em tempo real dentro do Premiere e After Effects.' }
+  { file: '13_plus_tracker', label: 'Motion Tracker', caption: 'Motion Tracker IA: rastreamento 60fps com Seguir Câmera, Lock-On, Fixar Camada e Censura em 1 clique.' },
+  { file: '14_plus_byte3d', label: 'Byte 3D no Editor', caption: 'Byte 3D ao Vivo: prévia da câmera 3D sincronizada em tempo real dentro do Premiere e After Effects.' },
+  { file: '15_builder3d_studio', label: 'Byte 3D Studio', caption: 'Byte 3D Studio: editor 3D completo com luzes PBR, timeline de keyframes, Rig e render Alpha direto pro Premiere.' }
 ];
 
 const createProgramScreenshots = (slug: string, idPrefix: string): Screenshot[] =>
@@ -306,7 +306,7 @@ export const getFaqs = (isMercadoPago = false, brazilPromoActive = true) => [
   },
   {
     question: "Como funciona a Licença Vitalícia?",
-    answer: "Você paga uma única vez e o Byte Downloader é seu para sempre. Não há mensalidades, cobranças recorrentes ou taxas extras para futuras atualizações."
+    answer: "Você compra uma única vez (à vista ou parcelado) e o Byte Downloader é seu para sempre. Não há assinatura recorrente nem taxas extras para futuras atualizações."
   },
   {
     question: "O Upscale de IA precisa de internet ou placa cara?",

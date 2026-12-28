@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
-  ChevronDown, Minus, Plus, RotateCcw, Search, ShieldCheck, Sparkles, Star, Play, Volume2, X
+  Minus, Plus, RotateCcw, Search, ShieldCheck, Sparkles, Star, Play, Volume2, X
 } from 'lucide-react';
 import { motion, useScroll, useTransform, useInView } from 'framer-motion';
 import { THEMES, localizeScreenshotUrl } from '../constants';
@@ -155,7 +155,6 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
   });
 
   const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
-  const arrowOpacity = useTransform(scrollYProgress, [0, 0.12], [1, 0]);
 
   const viceTheme = THEMES.find((th) => /vice/i.test(th.name));
   const defaultPreview = localizeScreenshotUrl((viceTheme || THEMES[currentThemeIndex]).screenshots[0].url, lang);
@@ -729,7 +728,7 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
   };
 
   return (
-    <section id="hero" ref={containerRef} className="hero-section snap-section relative min-h-[100svh] flex flex-col justify-between pt-14 sm:pt-16 lg:pt-[22px] pb-6 sm:pb-7 overflow-hidden bg-[#050c18]">
+    <section id="hero" ref={containerRef} className="hero-section snap-section relative min-h-[100svh] flex flex-col justify-between pt-14 sm:pt-16 lg:pt-[22px] pb-4 sm:pb-5 overflow-hidden bg-[#050c18]">
       {/* ===== Fundo minimalista da marca ===== */}
       <div
         className="absolute inset-0 pointer-events-none"
@@ -796,7 +795,7 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
         {/* Foco principal: Print centralizada do Byte Downloader (Vice Week) */}
         <motion.div
           className="hero-preview min-w-0 relative w-full mx-auto group"
-          style={{ maxWidth: isMobile ? '100%' : `min(1560px, 94vw, max(320px, calc((100svh - ${SHOW_DEMO_VIDEO ? 286 : 302}px) * ${heroScreenshotAspect})))` }}
+          style={{ maxWidth: isMobile ? '100%' : `min(1560px, 94vw, max(320px, calc((100svh - ${SHOW_DEMO_VIDEO ? 294 : 310}px) * ${heroScreenshotAspect})))` }}
         >
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -964,129 +963,121 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
           </motion.div>
         </motion.div>
 
-        {/* Barra inferior organizada em 3 colunas alinhada pixel a pixel com as bordas da print principal */}
+        {/* Barra inferior organizada em 3 colunas a partir de lg (1024px+): minmax(max-content, 1fr) impede qualquer sobreposição com as laterais em todas as telas */}
         <div
           style={{
             maxWidth: isMobile
               ? '100%'
-              : `min(1560px, 94vw, max(320px, calc((100svh - ${SHOW_DEMO_VIDEO ? 286 : 302}px) * ${heroScreenshotAspect})))`,
+              : `min(1560px, 94vw, max(920px, calc((100svh - ${SHOW_DEMO_VIDEO ? 294 : 310}px) * ${heroScreenshotAspect})))`,
           }}
-          className="w-full mx-auto mt-3 sm:mt-3.5 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 md:gap-3 2xl:gap-5"
+          className="w-full mx-auto mt-4 sm:mt-3.5 grid grid-cols-1 lg:grid-cols-[minmax(max-content,1fr)_auto_minmax(max-content,1fr)] items-center lg:items-start gap-3.5 lg:gap-3 xl:gap-4 2xl:gap-5"
         >
           {/* Esquerda: Windows 10/11 | macOS 13+ */}
-          <div className="flex items-center justify-center md:justify-start gap-3.5 2xl:gap-5 order-2 md:order-1 text-white font-tech font-bold text-[13px] 2xl:text-base tracking-[0.1em] 2xl:tracking-[0.14em] whitespace-nowrap">
-            <span className="inline-flex items-center gap-2 2xl:gap-2.5">
+          <div className="flex items-center justify-center lg:justify-start lg:pt-[10px] xl:pt-[12px] 2xl:pt-[14px] gap-2.5 xl:gap-3.5 2xl:gap-5 order-2 lg:order-1 text-white font-tech font-bold text-[12px] xl:text-[13px] 2xl:text-base tracking-[0.08em] xl:tracking-[0.1em] 2xl:tracking-[0.14em] whitespace-nowrap">
+            <span className="inline-flex items-center gap-1.5 xl:gap-2 2xl:gap-2.5">
               <img
                 src="/bd/windows-11.svg"
                 alt="Windows 10/11"
-                className="w-5 h-5 2xl:w-6 2xl:h-6 shrink-0 object-contain"
+                className="w-4 h-4 xl:w-5 xl:h-5 2xl:w-6 2xl:h-6 shrink-0 object-contain"
                 loading="eager"
               />
               <span className="uppercase">{t.hero.badgeWin}</span>
             </span>
-            <div className="h-7 2xl:h-8 w-px bg-white/15 shrink-0"></div>
-            <span className="inline-flex items-center gap-2 2xl:gap-2.5">
+            <div className="h-6 xl:h-7 2xl:h-8 w-px bg-white/15 shrink-0"></div>
+            <span className="inline-flex items-center gap-1.5 xl:gap-2 2xl:gap-2.5">
               <img
                 src="/bd/macos.svg"
                 alt="macOS 13+"
-                className="w-5 h-5 2xl:w-6 2xl:h-6 shrink-0 object-contain -translate-y-[1px]"
+                className="w-4 h-4 xl:w-5 xl:h-5 2xl:w-6 2xl:h-6 shrink-0 object-contain -translate-y-[1px]"
                 loading="eager"
               />
               <span>macOS 13+</span>
             </span>
           </div>
 
-          {/* Centro: Botão de descoberta (Ciano #00F0FF para baixa resistência / curiosidade, reservando #FF0070 para o checkout final) */}
-          <div className="flex flex-col items-center order-1 md:order-2">
-            <button
-              type="button"
-              onClick={() => scrollTo('#features')}
-              style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 900 }}
-              className="group relative overflow-hidden inline-flex items-center justify-center px-9 py-3.5 sm:px-11 sm:py-3.5 2xl:px-12 2xl:py-4 rounded-full bg-[#00F0FF] hover:bg-[#33F4FF] text-[#050C16] font-black text-[15px] sm:text-base 2xl:text-lg tracking-[0.08em] uppercase transition-all duration-300 transform hover:-translate-y-0.5 cursor-pointer border border-white/45 whitespace-nowrap"
+          {/* Centro: Dois botões lado a lado (CTA principal preenchido -> #pricing + botão secundário ghost/outline -> #features) + linha informativa abaixo */}
+          <div className="flex flex-col items-center order-1 lg:order-2 min-w-0">
+            <div className="flex flex-wrap items-center justify-center gap-2.5 xl:gap-3 2xl:gap-3.5">
+              <button
+                type="button"
+                onClick={() => scrollTo('#pricing')}
+                style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 900 }}
+                className="group relative overflow-hidden inline-flex items-center justify-center h-[44px] xl:h-[48px] 2xl:h-[52px] px-5 sm:px-6 xl:px-7 2xl:px-8 rounded-full bg-[#00F0FF] hover:bg-[#33F4FF] text-[#050C16] font-black text-[13px] xl:text-[14.5px] 2xl:text-[15.5px] tracking-[0.07em] uppercase transition-all duration-300 transform hover:-translate-y-0.5 cursor-pointer border border-white/45 whitespace-nowrap"
+              >
+                <div className="absolute inset-0 overflow-hidden pointer-events-none rounded-full">
+                  <div className="absolute top-0 bottom-0 w-24 bg-gradient-to-r from-transparent via-white/55 to-transparent animate-btn-reflex pointer-events-none" />
+                  <div className="btn-hover-sweep" />
+                </div>
+                <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/75 to-transparent pointer-events-none" />
+                <span className="relative z-10 font-black">
+                  {tr("QUERO USAR")}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => scrollTo('#features')}
+                data-scroll-arrow="true"
+                className="group/explore inline-flex items-center justify-center gap-1.5 h-[44px] xl:h-[48px] 2xl:h-[52px] px-4 sm:px-5 xl:px-6 2xl:px-7 rounded-full border-[1.5px] border-byte-cyan/45 hover:border-byte-cyan bg-byte-cyan/[0.06] hover:bg-byte-cyan/[0.15] text-white font-sans font-bold text-[12.5px] xl:text-[14px] 2xl:text-[15px] tracking-[0.06em] uppercase transition-all duration-200 hover:-translate-y-0.5 cursor-pointer whitespace-nowrap"
+              >
+                <span>{tr("EXPLORAR")}</span>
+                <span
+                  aria-hidden="true"
+                  className="text-byte-cyan inline-block transition-transform duration-200 group-hover/explore:translate-y-0.5"
+                >
+                  ↓
+                </span>
+              </button>
+            </div>
+
+            <p
+              data-creator-note="true"
+              style={{ textWrap: 'balance' }}
+              className="mt-2.5 xl:mt-3 max-w-[355px] sm:max-w-[440px] text-center text-[11px] xl:text-[12px] font-normal text-[#94A3B8] leading-snug"
             >
-              <div className="absolute inset-0 overflow-hidden pointer-events-none rounded-full">
-                <div className="absolute top-0 bottom-0 w-24 bg-gradient-to-r from-transparent via-white/55 to-transparent animate-btn-reflex pointer-events-none" />
-                <div className="btn-hover-sweep" />
-              </div>
-              <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/75 to-transparent pointer-events-none" />
-              <span className="relative z-10 font-black">
-                {tr("EXPLORAR")}
-              </span>
-            </button>
+              {tr("Acesso imediato · Suporte no Discord/Email")}
+            </p>
           </div>
 
           {/* Direita: Estrelas 5/5 + Garantia 7 dias */}
-          <div className="flex items-center justify-center md:justify-end gap-3.5 2xl:gap-6 order-3">
+          <div className="flex items-center justify-center lg:justify-end lg:pt-[2px] xl:pt-[3px] 2xl:pt-[4px] gap-2.5 xl:gap-3.5 2xl:gap-6 order-3">
             <button
               type="button"
               onClick={() => scrollTo('#feedbacks')}
               aria-label={tr("Ver depoimentos reais, nota 5 de 5")}
-              className="group/fb flex flex-col items-center md:items-end cursor-pointer"
+              className="group/fb flex flex-col items-center lg:items-end cursor-pointer"
             >
               <span className="flex items-center gap-0.5 2xl:gap-1 leading-none" aria-hidden="true">
-                <span className="mr-1 text-white font-tech font-black text-lg 2xl:text-2xl tracking-wider">5/5</span>
+                <span className="mr-1 text-white font-tech font-black text-base xl:text-lg 2xl:text-2xl tracking-wider">5/5</span>
                 {[...Array(5)].map((_, index) => (
-                  <Star key={index} className="w-3.5 h-3.5 2xl:w-4.5 2xl:h-4.5 text-yellow-400 fill-yellow-400" />
+                  <Star key={index} className="w-3 h-3 xl:w-3.5 xl:h-3.5 2xl:w-4.5 2xl:h-4.5 text-yellow-400 fill-yellow-400" />
                 ))}
               </span>
               <span className="mt-1 inline-flex items-center gap-1.5 whitespace-nowrap">
-                <span className="text-[13px] 2xl:text-[15px] text-byte-cyan font-black tracking-[0.04em] leading-none">
+                <span className="text-[12px] xl:text-[13px] 2xl:text-[15px] text-byte-cyan font-black tracking-[0.04em] leading-none">
                   352+
                 </span>
                 <span className="text-white/25 text-[10px] leading-none" aria-hidden="true">·</span>
-                <span className="text-[10px] 2xl:text-[11px] text-gray-300 group-hover/fb:text-byte-cyan underline underline-offset-4 decoration-white/30 group-hover/fb:decoration-byte-cyan font-tech uppercase tracking-[0.1em] font-bold transition-colors leading-none">
+                <span className="text-[9.5px] xl:text-[10px] 2xl:text-[11px] text-gray-300 group-hover/fb:text-byte-cyan underline underline-offset-4 decoration-white/30 group-hover/fb:decoration-byte-cyan font-tech uppercase tracking-[0.1em] font-bold transition-colors leading-none">
                   {tr("Feedback")}
                 </span>
               </span>
             </button>
-            <div className="h-7 2xl:h-8 w-px bg-white/15 shrink-0"></div>
+            <div className="h-6 xl:h-7 2xl:h-8 w-px bg-white/15 shrink-0"></div>
             <a
               href="https://hotmart.com/pt-br/marketplace/produtos/byte-downloader/S104243634I"
               target="_blank"
               rel="noopener noreferrer"
               aria-label={tr("Ver garantia blindada de 7 dias")}
-              className="group/gt flex flex-col items-center md:items-end cursor-pointer hover:opacity-90 transition-opacity"
+              className="group/gt flex flex-col items-center lg:items-end cursor-pointer hover:opacity-90 transition-opacity"
             >
-              <span className="text-white font-black text-lg 2xl:text-2xl leading-none flex items-center gap-1 2xl:gap-1.5 whitespace-nowrap">
-                {tr("7 dias")} <ShieldCheck className="w-4 h-4 2xl:w-5.5 2xl:h-5.5 text-green-400" />
+              <span className="text-white font-black text-base xl:text-lg 2xl:text-2xl leading-none flex items-center gap-1 2xl:gap-1.5 whitespace-nowrap">
+                {tr("7 dias")} <ShieldCheck className="w-3.5 h-3.5 xl:w-4 xl:h-4 2xl:w-5.5 2xl:h-5.5 text-green-400" />
               </span>
-              <span className="text-[10px] 2xl:text-[11px] text-gray-300 group-hover/gt:text-byte-cyan underline underline-offset-4 decoration-white/30 group-hover/gt:decoration-byte-cyan font-tech uppercase tracking-[0.1em] font-bold mt-1 transition-colors">{tr("Garantia")}</span>
+              <span className="text-[9.5px] xl:text-[10px] 2xl:text-[11px] text-gray-300 group-hover/gt:text-byte-cyan underline underline-offset-4 decoration-white/30 group-hover/gt:decoration-byte-cyan font-tech uppercase tracking-[0.1em] font-bold mt-1 transition-colors">{tr("Garantia")}</span>
             </a>
           </div>
         </div>
-      </div>
-
-      {/* Setinha sutil para baixo + linha de confiança (sem texto redundante "VER MAIS") */}
-      <div className="relative z-20 mx-auto mt-1.5 sm:mt-2 shrink-0 flex flex-col items-center justify-center px-4">
-        <motion.button
-          type="button"
-          onClick={() => scrollTo('#features')}
-          style={{ opacity: arrowOpacity }}
-          aria-label={tr('EXPLORAR')}
-          data-scroll-arrow="true"
-          className="group flex items-center justify-center cursor-pointer text-white/75 hover:text-byte-cyan transition-colors"
-        >
-          <span className="relative flex items-center justify-center w-8 h-5">
-            <span
-              aria-hidden="true"
-              className={`pointer-events-none absolute w-8 h-8 rounded-full ${isHeroInView ? 'hero-chevron-glow' : 'opacity-0'}`}
-              style={{
-                background: 'radial-gradient(circle, rgba(255, 255, 255, 0.22) 0%, rgba(0, 240, 255, 0.14) 38%, transparent 68%)',
-              }}
-            />
-            <span className={`relative block ${isHeroInView ? 'hero-chevron-bounce' : ''}`}>
-              <ChevronDown className="w-5 h-5" strokeWidth={2.2} />
-            </span>
-          </span>
-        </motion.button>
-
-        <p
-          data-creator-note="true"
-          style={{ textWrap: 'balance' }}
-          className="mt-1 max-w-[355px] sm:max-w-[1050px] text-center text-[10.5px] sm:text-[12px] font-normal text-[#94A3B8] leading-snug"
-        >
-          {tr("Acesso imediato · Suporte no Discord/Email")}
-        </p>
       </div>
 
       {/* Modal tela cheia adaptável a qualquer formato + zoom (2 dedos, mouse, botões) e bloqueio total da página */}

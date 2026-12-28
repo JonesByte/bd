@@ -51,7 +51,7 @@ export const Payment: React.FC<PaymentProps> = ({ isMercadoPago }) => {
   }, [showModal]);
 
   return (
-    <section id="pricing" className="snap-section py-10 md:py-14 flex flex-col justify-center bg-[#060b18] relative overflow-hidden">
+    <section id="pricing" className="snap-section py-8 md:py-10 flex flex-col justify-center bg-[#060b18] relative overflow-hidden">
       {/* Imagem de fundo sutil com fade orgânico nas bordas */}
       <div
         className="absolute inset-0 bg-cover bg-center pointer-events-none opacity-12"
@@ -71,29 +71,23 @@ export const Payment: React.FC<PaymentProps> = ({ isMercadoPago }) => {
           transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
           className="flex flex-col items-center"
         >
-          {/* 1. Headline anti-procrastinação + subheadline de alto contraste */}
-          <h2
-            className="font-tech font-black text-white uppercase tracking-tight leading-[1.06] max-w-4xl mb-3"
-            style={{
-              fontSize: 'clamp(1.65rem, min(3.8vw, 4.6svh), 2.95rem)',
-            }}
-          >
-            <span className="block">{tr("PARE DE PERDER TEMPO.")}</span>
-            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-byte-cyan to-[#8b5cf6]">
-              {tr("EDITE EM OUTRO NÍVEL.")}
-            </span>
+          {/* 1. Logo Byte Downloader em alta resolução (3930×370) centralizada acima do card */}
+          <h2 className="sr-only">
+            Byte Downloader — {tr('LICENÇA VITALÍCIA')}
           </h2>
-          <p
-            style={{
-              textWrap: 'balance',
-              marginBottom: 'clamp(1.5rem, 3.5svh, 2.4rem)',
-            }}
-            className="text-xs sm:text-sm md:text-[15.5px] text-white/80 max-w-2xl leading-relaxed"
-          >
-            {tr("Enquanto você perde horas vibecodando, baixando, cortando e pagando assinaturas...")}
-            <br />
-            {tr("352+ editores já entregam mais rápido.")}
-          </p>
+          <div className="mb-4 sm:mb-5 flex items-center justify-center">
+            <img
+              src="/bd/bd-logo-expand-crisp.png"
+              alt={tr('Byte Downloader Logo')}
+              width={3930}
+              height={370}
+              loading="lazy"
+              decoding="async"
+              className="h-7 sm:h-8 md:h-9 w-auto max-w-[78vw] sm:max-w-[380px] object-contain select-none"
+              style={{ imageRendering: '-webkit-optimize-contrast' }}
+              referrerPolicy="no-referrer"
+            />
+          </div>
 
           {/* 2. Bloco único unificado: 1 coluna no celular (< 768px) e 2 colunas adaptáveis a partir de md: (768px+) */}
           <div className="relative w-full max-w-[540px] md:max-w-none mx-auto rounded-2xl sm:rounded-3xl border border-white/15 bg-[#050a16]/95 backdrop-blur-md perf-no-mobile-blur overflow-hidden">
@@ -172,105 +166,109 @@ export const Payment: React.FC<PaymentProps> = ({ isMercadoPago }) => {
                 </span>
 
                 {!activeIsMercadoPago && pricing.hasDiscount && pricing.discountLabel && (
-                  <div className="mb-2.5 flex flex-col items-center gap-1.5">
+                  <div className="mb-3.5 flex flex-col items-center gap-1.5">
                     <div className="max-w-full rounded-full border border-byte-cyan/35 bg-byte-cyan/[0.08] px-3 py-1 text-[10px] sm:text-xs font-sans font-semibold tracking-[0.06em] text-byte-cyan leading-tight">
                       {pricing.discountLabel}
                     </div>
                   </div>
                 )}
 
-                {pricing.hasDiscount && (
-                  <div
-                    className={`text-white/50 text-sm sm:text-[15px] font-semibold tracking-tight mb-2.5 ${lang === 'en' ? 'line-through decoration-white/40 decoration-2' : ''}`}
-                    style={{ fontFamily: "'Montserrat', sans-serif" }}
-                  >
-                    {lang === 'en' ? (
-                      pricing.original
-                    ) : (
-                      <>
-                        De <span className="line-through decoration-white/40 decoration-2">{pricing.original}</span> por
-                      </>
-                    )}
-                  </div>
-                )}
-
-                {/* Destaque principal: R$ no topo esquerdo + dígito grande branco + centavos no topo direito e "em 12x" / "en 5x" / "in 5x" alinhado na base direita */}
-                {!activeIsMercadoPago ? (
-                  <>
+                {/* Sub-container interno do bloco de preço (do preço antigo riscado até o valor à vista) */}
+                <div className="w-full max-w-md rounded-2xl border border-white/[0.08] bg-[#030712]/70 px-5 py-3.5 sm:px-6 sm:py-4 mb-3.5 flex flex-col items-center justify-center">
+                  {pricing.hasDiscount && (
                     <div
-                      className="inline-flex items-stretch justify-center whitespace-nowrap max-w-full mb-3 select-none"
+                      className="text-white/45 text-sm sm:text-[15px] font-semibold line-through decoration-white/40 decoration-[1.5px] tracking-tight mb-1.5"
                       style={{ fontFamily: "'Montserrat', sans-serif" }}
                     >
-                      <span
-                        className={`self-start text-[22px] sm:text-[26px] lg:text-[28px] font-black text-byte-cyan leading-none pt-0.5 sm:pt-1 ${
-                          pricing.installmentPrefixTight ? 'mr-0.5 sm:mr-1' : 'mr-1 sm:mr-1.5'
-                        }`}
-                      >
-                        {pricing.installmentSymbol}
-                      </span>
-                      <span
-                        className="font-black text-white leading-[0.82] tracking-[-0.04em]"
-                        style={{
-                          fontWeight: 900,
-                          fontSize: 'clamp(4.25rem, min(14vw, 10.5svh), 5.85rem)',
-                        }}
-                      >
-                        {pricing.installmentInt}
-                      </span>
-                      <div className="flex flex-col items-start justify-between ml-1 sm:ml-1.5 py-[2px] sm:py-[3px] text-left">
-                        <span className="text-[24px] sm:text-[28px] lg:text-[32px] font-black text-byte-cyan leading-none tracking-tight">
-                          {pricing.installmentDec}
-                        </span>
-                        <span className="text-[12.5px] sm:text-[14px] lg:text-[15px] font-bold text-white/90 leading-none tracking-normal whitespace-nowrap mt-1.5">
-                          {pricing.installmentSuffix}
-                        </span>
-                      </div>
+                      {pricing.original}
                     </div>
+                  )}
 
-                    {/* Valor à vista discreto, limpo e legível logo abaixo */}
-                    <p className="text-[13px] sm:text-sm text-white/70 font-normal tracking-normal leading-snug mb-3">
-                      {pricing.cashLead} {pricing.cashAmount} {pricing.cashTail}
-                    </p>
-                  </>
-                ) : (
-                  <div
-                    className="font-black text-white tracking-tight leading-none flex items-baseline justify-center mb-2.5"
-                    style={{
-                      fontFamily: "'Montserrat', sans-serif",
-                      fontWeight: 900,
-                      fontSize: 'clamp(3.35rem, min(11vw, 9.5svh), 5.3rem)',
-                    }}
-                  >
-                    <span className="text-xl sm:text-2xl font-black text-byte-cyan mr-1.5">R$</span>
-                    <span>{pricing.promoInt}</span>
-                    <span className="-ml-0.5 text-xl sm:text-2xl font-black text-byte-cyan">{pricing.promoDec}</span>
-                  </div>
-                )}
+                  {!activeIsMercadoPago ? (
+                    <>
+                      <span className="text-xs sm:text-[13px] font-medium text-white/75 tracking-tight leading-none mb-1.5">
+                        {pricing.forOnlyLabel}
+                      </span>
 
-                {/* Linha de pagamento */}
+                      {/* Destaque principal compacto: símbolo colado no topo esquerdo + número branco com glow ciano discreto + centavos compactos e "em 12x" / "en 5x" / "in 5x" na base */}
+                      <div
+                        className="inline-flex items-stretch justify-center whitespace-nowrap max-w-full mb-2.5 select-none"
+                        style={{ fontFamily: "'Montserrat', sans-serif" }}
+                      >
+                        <span
+                          className={`self-start text-[21px] sm:text-[25px] lg:text-[27px] font-black text-byte-cyan leading-none pt-[2px] sm:pt-[3px] ${
+                            pricing.installmentPrefixTight ? 'mr-0' : 'mr-0.5'
+                          }`}
+                        >
+                          {pricing.installmentSymbol}
+                        </span>
+                        <span
+                          className="relative font-black text-white leading-[0.80] tracking-[-0.05em]"
+                          style={{
+                            fontWeight: 900,
+                            fontSize: 'clamp(4.4rem, min(14vw, 10.5svh), 5.9rem)',
+                            textShadow: '0 0 16px rgba(0, 240, 255, 0.10)',
+                          }}
+                        >
+                          {pricing.installmentInt}
+                        </span>
+                        <div className="flex flex-col items-start justify-between ml-0.5 py-[1px] sm:py-[2px] text-left">
+                          <span className="text-[24px] sm:text-[28px] lg:text-[31px] font-black text-byte-cyan leading-[0.88] tracking-[-0.04em]">
+                            {pricing.installmentDec}
+                          </span>
+                          <span className="text-[12.5px] sm:text-[13.5px] lg:text-[14.5px] font-bold text-white/90 leading-none tracking-tight whitespace-nowrap pl-0.5">
+                            {pricing.installmentSuffix}
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Valor à vista com leitura limpa (branco suave + valor em semibold) */}
+                      <p className="text-[13.5px] sm:text-[14.5px] text-white/75 font-normal tracking-tight leading-snug">
+                        {pricing.cashLead}{' '}
+                        <span className="font-semibold text-white/95">{pricing.cashAmount}</span>{' '}
+                        {pricing.cashTail}
+                      </p>
+                    </>
+                  ) : (
+                    <div
+                      className="font-black text-white tracking-tight leading-none flex items-baseline justify-center"
+                      style={{
+                        fontFamily: "'Montserrat', sans-serif",
+                        fontWeight: 900,
+                        fontSize: 'clamp(3.35rem, min(11vw, 9.5svh), 5.3rem)',
+                      }}
+                    >
+                      <span className="text-xl sm:text-2xl font-black text-byte-cyan mr-1.5">R$</span>
+                      <span>{pricing.promoInt}</span>
+                      <span className="-ml-0.5 text-xl sm:text-2xl font-black text-byte-cyan">{pricing.promoDec}</span>
+                    </div>
+                  )}
+                </div>
+
+                {/* Linha de apoio discreta fora da caixa interna (acima do botão CTA) */}
                 <p
-                  className={`text-white/80 text-[13px] sm:text-sm font-medium leading-relaxed max-w-md ${
-                    pricing.isConverted ? '' : 'mb-5'
+                  className={`text-white/60 text-xs sm:text-[13px] font-medium leading-snug max-w-md ${
+                    pricing.isConverted ? '' : 'mb-4'
                   }`}
                 >
                   {t.pricing.oneTimePay}
                 </p>
                 {pricing.isConverted && (
-                  <p className="text-[11px] text-white/55 max-w-xs mt-1 mb-5 leading-snug" aria-live="polite">
+                  <p className="text-[11px] text-white/45 max-w-xs mt-1 mb-4 leading-snug" aria-live="polite">
                     {pricing.conversionNotice}
                   </p>
                 )}
 
-                {/* Botão principal CTA: WCAG AA (>= 4.5:1), sans-serif Sentence case, 12px radius, 54px altura */}
+                {/* Botão principal CTA: WCAG AA (>= 4.5:1), caixa alta com leve letter-spacing, 12px radius, 54px altura */}
                 <a
                   href={paymentLink}
                   target={activeIsMercadoPago ? undefined : "_blank"}
                   rel="noopener noreferrer"
                   onClick={handlePurchaseClick}
-                  className="group w-full max-w-md h-[54px] px-5 sm:px-7 rounded-[12px] font-sans font-bold tracking-normal text-[15px] sm:text-base text-white bg-[#c40858] hover:bg-[#db0b63] active:bg-[#a9064b] shadow-sm transition-colors duration-200 flex items-center justify-center gap-2 mb-5 cursor-pointer"
+                  className="group w-full max-w-md h-[54px] px-5 sm:px-7 rounded-[12px] font-sans font-bold uppercase tracking-[0.06em] text-[14px] sm:text-[15px] text-white bg-[#c40858] hover:bg-[#db0b63] active:bg-[#a9064b] shadow-sm transition-colors duration-200 flex items-center justify-center gap-2 mb-5 cursor-pointer"
                 >
                   <span>
-                    {activeIsMercadoPago ? tr("Comprar com Mercado Pago") : tr("Garantir licença vitalícia")}
+                    {activeIsMercadoPago ? tr("Comprar com Mercado Pago") : t.pricing.ctaButton}
                   </span>
                   <ArrowRight className="text-white transition-transform duration-200 group-hover:translate-x-0.5 shrink-0" size={18} />
                 </a>

@@ -17,6 +17,7 @@ export interface ConvertedPrice {
   promoDec: string;
   promoFormatted: string;
   original: string;
+  forOnlyLabel: string;
   installmentSuffix: string;
   installmentSymbol: string;
   installmentPrefixTight: boolean;
@@ -148,6 +149,8 @@ export const useCurrency = (): ConvertedPrice => {
       : lang === 'en'
       ? 'one-time'
       : 'pagamento único';
+  const forOnlyLabel =
+    lang === 'en' ? 'For only:' : lang === 'es' ? 'Por solo:' : 'Por apenas:';
   const originalFormatted =
     currency === 'EUR' ? '€ 74,00' : formatter.format(original);
 
@@ -158,6 +161,7 @@ export const useCurrency = (): ConvertedPrice => {
     promoDec: number('decimal') + number('fraction'),
     promoFormatted: currency === 'EUR' ? '€ 44,40' : formatter.format(promo),
     original: originalFormatted,
+    forOnlyLabel,
     installmentSuffix,
     installmentSymbol,
     installmentPrefixTight,
