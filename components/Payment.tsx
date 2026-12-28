@@ -91,7 +91,7 @@ export const Payment: React.FC<PaymentProps> = ({ isMercadoPago }) => {
             }}
             className="text-xs sm:text-sm md:text-[15.5px] text-white/80 max-w-2xl leading-relaxed"
           >
-            {tr("Enquanto você perde horas baixando, cortando e pagando assinaturas, 336+ editores já entregam mais rápido com tudo pronto no PC.")}
+            {tr("Enquanto você perde horas baixando, cortando e pagando assinaturas, 352+ editores já entregam mais rápido com tudo pronto no PC.")}
           </p>
 
           {/* 2. Bloco único unificado: 1 coluna no celular (< 768px) e 2 colunas adaptáveis a partir de md: (768px+) */}
@@ -161,7 +161,7 @@ export const Payment: React.FC<PaymentProps> = ({ isMercadoPago }) => {
                 {/* Prova social verificável */}
                 <div className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 mb-3 text-xs font-medium text-white/85">
                   <span className="text-[#FFD700] tracking-[0.08em]" aria-hidden="true">★★★★★</span>
-                  <span>{tr("5,0 na Hotmart · 336+ editores ativos")}</span>
+                  <span>{tr("5,0 na Hotmart · 352+ editores ativos")}</span>
                 </div>
 
                 <span className="text-xs font-tech font-semibold uppercase tracking-[0.24em] text-byte-cyan mb-2.5">

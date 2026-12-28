@@ -241,7 +241,7 @@ export const Feedbacks: React.FC = () => {
         >
           <div className="flex flex-col items-center min-w-0">
             <span className="text-[20px] sm:text-4xl lg:text-5xl font-tech font-black text-byte-cyan tracking-tight leading-none whitespace-nowrap tabular-nums" style={{ fontVariantNumeric: 'tabular-nums' }}>
-              {metricValue(336, '+')}
+              {metricValue(352, '+')}
             </span>
             <span className="mt-2 text-[9.5px] sm:text-xs font-tech font-semibold uppercase tracking-[0.08em] sm:tracking-[0.18em] text-gray-300 leading-tight">
               {tr("Editores e Criadores")}
@@ -250,7 +250,7 @@ export const Feedbacks: React.FC = () => {
 
           <div className="flex flex-col items-center min-w-0">
             <span className="text-[20px] sm:text-4xl lg:text-5xl font-tech font-black text-white tracking-tight leading-none whitespace-nowrap tabular-nums" style={{ fontVariantNumeric: 'tabular-nums' }}>
-              {metricValue(35, '+')}
+              {metricValue(40, '+')}
             </span>
             <span className="mt-2 text-[9.5px] sm:text-xs font-tech font-semibold uppercase tracking-[0.08em] sm:tracking-[0.18em] text-gray-300 leading-tight">
               {tr("RECURSOS")}

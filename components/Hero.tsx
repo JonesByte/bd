@@ -1031,7 +1031,7 @@ export const Hero: React.FC<{ currentThemeIndex: number }> = ({ currentThemeInde
               </span>
               <span className="mt-1 inline-flex items-center gap-1.5 whitespace-nowrap">
                 <span className="text-[13px] 2xl:text-[15px] text-byte-cyan font-black tracking-[0.04em] leading-none">
-                  336+
+                  352+
                 </span>
                 <span className="text-white/25 text-[10px] leading-none" aria-hidden="true">·</span>
                 <span className="text-[10px] 2xl:text-[11px] text-gray-300 group-hover/fb:text-byte-cyan underline underline-offset-4 decoration-white/30 group-hover/fb:decoration-byte-cyan font-tech uppercase tracking-[0.1em] font-bold transition-colors leading-none">

@@ -11,7 +11,7 @@ import {
 import { useLanguage } from '../i18n/LanguageContext';
 import { localizeScreenshotUrl } from '../constants';
 
-const BENTO_V = '20261214-upscale-v2';
+const BENTO_V = '20261228-bytereal-pro-v2';
 const PLUS_V = '20261228-plus-3d-v2';
 
 interface PreviewTab {

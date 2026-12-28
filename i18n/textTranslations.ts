@@ -62,7 +62,7 @@ export const TEXT_TRANSLATIONS: Record<string, Record<Exclude<Language, 'pt-BR'>
 "Sobre o Byte Downloader": {"en":"About Byte Downloader","es":"Acerca de Byte Downloader","pt-PT":"Sobre o Byte Downloader"},
 "Sobre a Empresa": {"en":"About the Company","es":"Sobre la Empresa","pt-PT":"Sobre a Empresa"},
 "O Byte Downloader nasceu para eliminar a rotina de abrir vários sites e pagar múltiplas assinaturas só para baixar, melhorar e editar vídeos.": {"en":"Byte Downloader was built to end the routine of juggling sketchy websites and paying multiple subscriptions just to download, enhance, and edit videos.","es":"Byte Downloader nació para eliminar la rutina de abrir múltiples sitios y pagar varias suscripciones solo para descargar, mejorar y editar vídeos.","pt-PT":"O Byte Downloader nasceu para eliminar a rotina de abrir vários sites e pagar múltiplas subscrições só para transferir, melhorar e editar vídeos."},
-"Em um único aplicativo para Windows 10/11 e macOS 13+ integrado ao Adobe Premiere Pro e After Effects, ele reúne 35+ ferramentas reais: downloads em até 8K, Upscaling 4K com IA local, AutoCut, 101+ transições, legendas com IA, separação de áudio, mixer LUFS, conversor universal e assistente de IA.": {"en":"In a single Windows 10/11 & macOS 13+ app integrated with Adobe Premiere Pro and After Effects, it brings together 35+ real tools: up to 8K downloads, local AI 4K upscaling, AutoCut, 101+ transitions, AI captions, audio separation, LUFS mixer, universal converter, and an AI editing assistant.","es":"En una sola aplicación para Windows 10/11 y macOS 13+ integrada con Adobe Premiere Pro y After Effects, reúne 35+ herramientas reales: descargas hasta 8K, Upscaling 4K con IA local, AutoCut, 101+ transiciones, subtítulos con IA, separación de audio, mezclador LUFS, conversor universal y asistente de IA.","pt-PT":"Numa única aplicação para Windows 10/11 e macOS 13+ integrada com o Adobe Premiere Pro e After Effects, reúne 35+ ferramentas reais: transferências até 8K, Upscaling 4K com IA local, AutoCut, 101+ transições, legendas com IA, separação de áudio, mixer LUFS, conversor universal e assistente de IA."},
+"Em um único aplicativo para Windows 10/11 e macOS 13+ integrado ao Adobe Premiere Pro e After Effects, ele reúne 40+ ferramentas reais: downloads em até 8K, Upscaling 4K com IA local, AutoCut, 101+ transições, legendas com IA, separação de áudio, mixer LUFS, conversor universal e assistente de IA.": {"en":"In a single Windows 10/11 & macOS 13+ app integrated with Adobe Premiere Pro and After Effects, it brings together 40+ real tools: up to 8K downloads, local AI 4K upscaling, AutoCut, 101+ transitions, AI captions, audio separation, LUFS mixer, universal converter, and an AI editing assistant.","es":"En una sola aplicación para Windows 10/11 y macOS 13+ integrada con Adobe Premiere Pro y After Effects, reúne 40+ herramientas reales: descargas hasta 8K, Upscaling 4K con IA local, AutoCut, 101+ transiciones, subtítulos con IA, separación de audio, mezclador LUFS, conversor universal y asistente de IA.","pt-PT":"Numa única aplicação para Windows 10/11 e macOS 13+ integrada com o Adobe Premiere Pro e After Effects, reúne 40+ ferramentas reais: transferências até 8K, Upscaling 4K com IA local, AutoCut, 101+ transições, legendas com IA, separação de áudio, mixer LUFS, conversor universal e assistente de IA."},
 "Criado por": {"en":"Created by","es":"Creado por","pt-PT":"Criado por"},
 "Licença Vitalícia · Windows 10/11 & macOS 13+": {"en":"Lifetime License · Windows 10/11 & macOS 13+","es":"Licencia Vitalicia · Windows 10/11 y macOS 13+","pt-PT":"Licença Vitalícia · Windows 10/11 e macOS 13+"},
 "O Byte Downloader é desenvolvido e mantido oficialmente pela Byte Arte Software, focada em ferramentas de alta performance para editores e criadores de conteúdo.": {"en":"Byte Downloader is officially developed and maintained by Byte Arte Software, focused on high-performance tools for video editors and content creators.","es":"Byte Downloader es desarrollado y mantenido oficialmente por Byte Arte Software, enfocada en herramientas de alto rendimiento para editores y creadores de contenido.","pt-PT":"O Byte Downloader é desenvolvido e mantido oficialmente pela Byte Arte Software, focada em ferramentas de alta performance para editores e criadores de conteúdo."},
@@ -72,7 +72,7 @@ export const TEXT_TRANSLATIONS: Record<string, Record<Exclude<Language, 'pt-BR'>
 "Editores e Criadores": {"en":"Editors & Creators","es":"Editores y Creadores","pt-PT":"Editores e Criadores"},
 "Ferramentas Integradas": {"en":"Integrated Tools","es":"Herramientas Integradas","pt-PT":"Ferramentas Integradas"},
 "Horas de Trabalho Salvas": {"en":"Work Hours Saved","es":"Horas de Trabajo Ahorradas","pt-PT":"Horas de Trabalho Poupadas"},
-"Estimativa baseada em ~3h/semana economizadas por editor entre 336+ usuários": {"en":"Estimated at ~3h/week saved per editor across 336+ users","es":"Estimación basada en ~3h/semana ahorradas por editor entre 336+ usuarios","pt-PT":"Estimativa baseada em ~3h/semana poupadas por editor entre 336+ utilizadores"},
+"Estimativa baseada em ~3h/semana economizadas por editor entre 352+ usuários": {"en":"Estimated at ~3h/week saved per editor across 352+ users","es":"Estimación basada en ~3h/semana ahorradas por editor entre 352+ usuarios","pt-PT":"Estimativa baseada em ~3h/semana poupadas por editor entre 352+ utilizadores"},
 "Motion Designer & Editor": {"en":"Motion designer & editor","es":"Diseñador de motion y editor","pt-PT":"Motion designer e editor"},
 "So good guys, you need that!!": {"en":"So good guys, you need that!!","es":"¡Muy bueno, lo necesitáis!","pt-PT":"Muito bom, precisam disto!"},
 "{count} recurso neste fluxo": {"en":"{count} feature in this workflow","es":"{count} función en este flujo","pt-PT":"{count} funcionalidade neste fluxo"},
@@ -531,10 +531,10 @@ export const TEXT_TRANSLATIONS: Record<string, Record<Exclude<Language, 'pt-BR'>
     "es": "Consigue el Downloader y recibe",
     "pt-PT": "Obtém o Downloader e recebe"
   },
-  "35+ ferramentas GRÁTIS": {
-    "en": "35+ FREE tools",
-    "es": "35+ herramientas GRATIS",
-    "pt-PT": "35+ ferramentas GRÁTIS"
+  "40+ ferramentas GRÁTIS": {
+    "en": "40+ FREE tools",
+    "es": "40+ herramientas GRATIS",
+    "pt-PT": "40+ ferramentas GRÁTIS"
   },
   "Baixe vídeos em até 8K, corte trechos na hora, transcreva áudio e faça upscale com IA no mesmo app. Sem mensalidade.": {
     "en": "Download videos up to 8K, clip segments, transcribe audio and upscale images with AI in one app. No monthly fee.",
@@ -571,10 +571,10 @@ export const TEXT_TRANSLATIONS: Record<string, Record<Exclude<Language, 'pt-BR'>
     "es": "de por vida",
     "pt-PT": "vitalício"
   },
-  "+ 35 Ferramentas Grátis": {
-    "en": "+ 35 Free Tools",
-    "es": "+ 35 herramientas gratis",
-    "pt-PT": "+ 35 ferramentas grátis"
+  "+ 40 Ferramentas Grátis": {
+    "en": "+ 40 Free Tools",
+    "es": "+ 40 herramientas gratis",
+    "pt-PT": "+ 40 ferramentas grátis"
   },
   "Entenda o cálculo": {
     "en": "See how we calculated this",
@@ -2391,7 +2391,7 @@ export const TEXT_TRANSLATIONS: Record<string, Record<Exclude<Language, 'pt-BR'>
 "RECURSOS": {"en":"FEATURES","es":"FUNCIONES","pt-PT":"RECURSOS"},
 "UPDATES GRÁTIS": {"en":"FREE UPDATES","es":"UPDATES GRATIS","pt-PT":"UPDATES GRÁTIS"},
 "Salvas": {"en":"Saved","es":"Ahorradas","pt-PT":"Poupadas"},
-"Baixe vídeos em até 8K, melhore com IA local e acelere sua edição no Premiere e After Effects. 35+ ferramentas, sem mensalidade.": {"en":"Download videos up to 8K, upscale with local AI, and speed up editing in Premiere & After Effects. 35+ tools, no subscription.","es":"Descarga videos hasta 8K, mejora con IA local y acelera tu edición en Premiere y After Effects. 35+ herramientas, sin suscripciones.","pt-PT":"Transfere vídeos até 8K, melhora com IA local e acelera a tua edição no Premiere e After Effects. 35+ ferramentas, sem mensalidade."},
+"Baixe vídeos em até 8K, melhore com IA local e acelere sua edição no Premiere e After Effects. 40+ ferramentas, sem mensalidade.": {"en":"Download videos up to 8K, upscale with local AI, and speed up editing in Premiere & After Effects. 40+ tools, no subscription.","es":"Descarga videos hasta 8K, mejora con IA local y acelera tu edición en Premiere y After Effects. 40+ herramientas, sin suscripciones.","pt-PT":"Transfere vídeos até 8K, melhora com IA local e acelera a tua edição no Premiere e After Effects. 40+ ferramentas, sem mensalidade."},
 "Remove silêncios em segundos direto na timeline, com modos Seco, J-Cut, L-Cut e Punch-In.": {"en":"Remove silences in seconds right on the timeline, with Hard, J-Cut, L-Cut, and Punch-In modes.","es":"Elimina silencios en segundos directo en la timeline, con modos Seco, J-Cut, L-Cut y Punch-In.","pt-PT":"Remove silêncios em segundos diretamente na timeline, com modos Seco, J-Cut, L-Cut e Punch-In."},
 "Via MCP, você fala e a IA edita, corta, ajusta e conserta problemas direto no seu editor, de verdade.": {"en":"Via MCP, just ask and the AI edits, cuts, adjusts, and fixes issues directly inside your editor, for real.","es":"Vía MCP, solo pídelo y la IA edita, corta, ajusta y arregla problemas directo en tu editor, de verdad.","pt-PT":"Via MCP, pede e a IA edita, corta, ajusta e corrige problemas diretamente no teu editor, a sério."},
 "Transforme fotos e vídeos borrados em 4K com Nitidez Pro e HDR direto no seu PC, sem limites e sem pagar créditos extras.": {"en":"Turn blurry photos and videos into 4K with Pro Sharpness and HDR right on your PC, with no limits and no extra credits.","es":"Convierte fotos y videos borrosos en 4K con Nitidez Pro y HDR directo en tu PC, sin límites y sin pagar créditos extra.","pt-PT":"Transforma fotos e vídeos desfocados em 4K com Nitidez Pro e HDR diretamente no teu PC, sem limites e sem créditos extra."},
@@ -2403,7 +2403,7 @@ export const TEXT_TRANSLATIONS: Record<string, Record<Exclude<Language, 'pt-BR'>
 "OBTER": {"en":"GET","es":"OBTENER","pt-PT":"OBTER"},
 "VER NA HOTMART ↗": {"en":"VIEW ON HOTMART ↗","es":"VER EN HOTMART ↗","pt-PT":"VER NA HOTMART ↗"},
 "VER MAIS": {"en":"SEE MORE","es":"VER MÁS","pt-PT":"VER MAIS"},
-"35+ FERRAMENTAS": {"en":"35+ TOOLS","es":"35+ HERRAMIENTAS","pt-PT":"35+ FERRAMENTAS"},
+"40+ FERRAMENTAS": {"en":"40+ TOOLS","es":"40+ HERRAMIENTAS","pt-PT":"40+ FERRAMENTAS"},
 "ROLE PARA VER MAIS": {"en":"SCROLL TO SEE MORE","es":"BAJA PARA VER MÁS","pt-PT":"DESLIZA PARA VER MAIS"},
 "Role para ver mais": {"en":"Scroll to see more","es":"Baja para ver más","pt-PT":"Desliza para ver mais"},
 "Upscaling Imagem": {"en":"Image Upscaling","es":"Upscaling Imagen","pt-PT":"Upscaling Imagem"},
@@ -2476,7 +2476,7 @@ export const TEXT_TRANSLATIONS: Record<string, Record<Exclude<Language, 'pt-BR'>
 "Upscale 4K local no seu PC, sem limites e sem créditos extras": {"en":"Local 4K AI upscaling on your PC, with no limits and no extra credits","es":"Upscale 4K local en tu PC, sin límites y sin créditos extra","pt-PT":"Upscale 4K local no teu PC, sem limites e sem créditos extra"},
 "Licença vitalícia com todas as melhorias, correções e updates futuros grátis": {"en":"Lifetime license with all future improvements, fixes, and updates free","es":"Licencia vitalicia con todas las mejoras, correcciones y actualizaciones futuras gratis","pt-PT":"Licença vitalícia com todas as melhorias, correções e atualizações futuras grátis"},
 "+ Ver lista completa de todas as ferramentas": {"en":"+ See full list of all tools","es":"+ Ver lista completa de todas las herramientas","pt-PT":"+ Ver lista completa de todas as ferramentas"},
-"5,0 · 336+ editores usando": {"en":"5.0 · 336+ editors using it","es":"5,0 · 336+ editores usándolo","pt-PT":"5,0 · 336+ editores a usar"},
+"5,0 · 352+ editores usando": {"en":"5.0 · 352+ editors using it","es":"5,0 · 352+ editores usándolo","pt-PT":"5,0 · 352+ editores a usar"},
 "Menos que 2 meses de plugins por assinatura": {"en":"Less than 2 months of subscription plugins","es":"Menos que 2 meses de plugins por suscripción","pt-PT":"Menos do que 2 meses de plugins por subscrição"},
 "Compra segura pela Hotmart · Acesso imediato · Suporte no Discord/Email": {"en":"Secure checkout via Hotmart · Instant access · Discord/Email support","es":"Compra segura vía Hotmart · Acceso inmediato · Soporte por Discord/Email","pt-PT":"Compra segura pela Hotmart · Acesso imediato · Suporte no Discord/Email"},
 "Mercado Pago · Acesso imediato · Suporte no Discord/Email": {"en":"Mercado Pago · Instant access · Discord/Email support","es":"Mercado Pago · Acceso inmediato · Soporte por Discord/Email","pt-PT":"Mercado Pago · Acesso imediato · Suporte no Discord/Email"},
@@ -2526,7 +2526,7 @@ export const TEXT_TRANSLATIONS: Record<string, Record<Exclude<Language, 'pt-BR'>
 "Tema Nativo do Premiere Pro. Adapta-se exatamente às cores originais da interface do editor.": {"en":"Native Premiere Pro Theme. Matches Adobe Premiere Pro's original interface colors seamlessly.","es":"Tema Nativo de Premiere Pro. Se adapta exactamente a los colores originales de la interfaz del editor.","pt-PT":"Tema Nativo do Premiere Pro. Adapta-se exatamente às cores originais da interface do editor."},
 "PARE DE PERDER TEMPO.": {"en":"STOP WASTING TIME.","es":"DEJA DE PERDER TIEMPO.","pt-PT":"PARA DE PERDER TEMPO."},
 "EDITE EM OUTRO NÍVEL.": {"en":"EDIT ON ANOTHER LEVEL.","es":"EDITA A OTRO NIVEL.","pt-PT":"EDITA NOUTRO NÍVEL."},
-"Enquanto você perde horas baixando, cortando e pagando assinaturas, 336+ editores já entregam mais rápido com tudo pronto no PC.": {"en":"While you spend hours downloading, cutting, and paying subscriptions, 336+ editors are already delivering faster with everything ready on their PC.","es":"Mientras pierdes horas descargando, cortando y pagando suscripciones, 336+ editores ya entregan más rápido con todo listo en su PC.","pt-PT":"Enquanto perdes horas a transferir, cortar e pagar subscrições, 336+ editores já entregam mais rápido com tudo pronto no PC."},
+"Enquanto você perde horas baixando, cortando e pagando assinaturas, 352+ editores já entregam mais rápido com tudo pronto no PC.": {"en":"While you spend hours downloading, cutting, and paying subscriptions, 352+ editors are already delivering faster with everything ready on their PC.","es":"Mientras pierdes horas descargando, cortando y pagando suscripciones, 352+ editores ya entregan más rápido con todo listo en su PC.","pt-PT":"Enquanto perdes horas a transferir, cortar e pagar subscrições, 352+ editores já entregam mais rápido com tudo pronto no PC."},
 "SEU PRÓXIMO VÍDEO PODE SER": {"en":"YOUR NEXT VIDEO COULD BE","es":"TU PRÓXIMO VIDEO PUEDE SER","pt-PT":"O TEU PRÓXIMO VÍDEO PODE SER"},
 "O MELHOR QUE VOCÊ JÁ FEZ.": {"en":"THE BEST ONE YOU'VE EVER MADE.","es":"EL MEJOR QUE HAS HECHO.","pt-PT":"O MELHOR QUE JÁ FIZESTE."},
 "Pague uma única vez, baixe agora e pare de perder tempo fazendo tudo na gambiarra.": {"en":"Pay once, download right now, and stop wasting time with clunky workarounds.","es":"Paga una sola vez, descarga ahora y deja de perder tiempo con parches y trucos.","pt-PT":"Paga uma única vez, transfere agora e para de perder tempo com remendos."},
@@ -2543,7 +2543,7 @@ export const TEXT_TRANSLATIONS: Record<string, Record<Exclude<Language, 'pt-BR'>
 "(Antigravity, Claude Code e outras IAs)": {"en":"(Antigravity, Claude Code, and other AIs)","es":"(Antigravity, Claude Code y otras IAs)","pt-PT":"(Antigravity, Claude Code e outras IAs)"},
 "Licença vitalícia": {"en":"Lifetime license","es":"Licencia vitalicia","pt-PT":"Licença vitalícia"},
 "com todas as melhorias, correções e updates futuros grátis": {"en":"with all future improvements, fixes, and updates free","es":"con todas las mejoras, correcciones y actualizaciones futuras gratis","pt-PT":"com todas as melhorias, correções e atualizações futuras grátis"},
-"5,0 na Hotmart · 336+ editores ativos": {"en":"5.0 on Hotmart · 336+ active editors","es":"5,0 en Hotmart · 336+ editores activos","pt-PT":"5,0 na Hotmart · 336+ editores ativos"},
+"5,0 na Hotmart · 352+ editores ativos": {"en":"5.0 on Hotmart · 352+ active editors","es":"5,0 en Hotmart · 352+ editores activos","pt-PT":"5,0 na Hotmart · 352+ editores ativos"},
 "Comprar com Mercado Pago": {"en":"Buy with Mercado Pago","es":"Comprar con Mercado Pago","pt-PT":"Comprar com Mercado Pago"},
 "Comprar licença vitalícia": {"en":"Buy lifetime license","es":"Comprar licencia vitalicia","pt-PT":"Comprar licença vitalícia"},
 "Garantir licença vitalícia": {"en":"Get lifetime license","es":"Asegurar licencia vitalicia","pt-PT":"Garantir licença vitalícia"},
