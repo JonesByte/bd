@@ -432,12 +432,12 @@ export const Showcase: React.FC<{ currentThemeIndex: number, setCurrentThemeInde
                 className={`inline-flex items-center gap-1.5 text-sm font-bold tracking-wide whitespace-nowrap transition-colors duration-200 cursor-pointer ${
                   viewMode === 'plus'
                     ? 'text-byte-cyan'
-                    : 'text-white/75 hover:text-white'
+                    : 'text-white/50 hover:text-white'
                 }`}
               >
-                <Box size={16} className={`shrink-0 ${viewMode === 'plus' ? 'text-byte-cyan' : 'text-[#FF5CA8]'}`} />
+                <Box size={16} className="shrink-0" />
                 <span>{tr("Plus & 3D Studio")}</span>
-                <span className={`font-mono text-xs ${viewMode === 'plus' ? 'text-byte-cyan/75' : 'text-[#FF5CA8]/80'}`}>
+                <span className={`font-mono text-xs ${viewMode === 'plus' ? 'text-byte-cyan/75' : 'text-white/35'}`}>
                   {desktopTheme.plusScreenshots.length}
                 </span>
               </button>
