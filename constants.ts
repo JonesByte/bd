@@ -155,7 +155,7 @@ export const FEATURES: Feature[] = [
     icon: 'box'
   }
 ];
-const SCREENSHOT_ASSET_VERSION = '20261228-fx-group-turbo';
+const SCREENSHOT_ASSET_VERSION = '20261231-v517-plugin';
 
 export const localizeScreenshotUrl = (url: string, lang?: string): string => {
   if (lang === 'en' || lang === 'es') {
@@ -231,7 +231,7 @@ const createPluginScreenshots = (slug: string, idPrefix: string): Screenshot[] =
 const createPlusScreenshots = (slug: string, idPrefix: string): Screenshot[] =>
   PLUS_SCREENS.map((item) => ({
     id: `${idPrefix}-plus-${item.file}`,
-    url: `/bd/screenshots/v508/plugin/${slug}/${item.file}.webp?v=20261228-plus-3d-v2`,
+    url: `/bd/screenshots/v508/plugin/${slug}/${item.file}.webp?v=20261231-v517-plus-3d`,
     label: item.label,
     caption: item.caption
   }));
